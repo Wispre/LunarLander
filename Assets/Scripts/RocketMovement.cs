@@ -1,9 +1,12 @@
-using System.ComponentModel;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class RocketMovement : MonoBehaviour
 {
+    public Transform LeftThruster;
+    public Transform RightThruster;
+    public Transform RotationPivot;
+
 	private float horizontal;
 	private int moveForward;
 
@@ -41,8 +44,23 @@ public class RocketMovement : MonoBehaviour
     {
 		if (moveForward > 0)
 		{
-			rb.AddForce(transform.up * 8, ForceMode2D.Force);
-		}
+            if(horizontal < 0)
+            {
+                rb.MoveRotation(RotationPivot.rotation.eulerAngles.z + 2f);
+                rb.AddForce(transform.up * 3, ForceMode2D.Force);
+            }
+            else if (horizontal > 0)
+            {
+                rb.MoveRotation(RotationPivot.rotation.eulerAngles.z - 2f);
+                rb.AddForce(transform.up * 3, ForceMode2D.Force);
+            }
+            else
+            {
+                rb.AddForce(transform.up * 8, ForceMode2D.Force);
+            }
+
+            rb.angularVelocity = 0f;
+        }
     }
 
     private void Awake()
