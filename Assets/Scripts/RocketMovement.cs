@@ -3,14 +3,16 @@ using UnityEngine.InputSystem;
 
 public class RocketMovement : MonoBehaviour
 {
+    public float ThrusterForce = 8f;
+    public float Torque = 2f;
+
     public Transform LeftThruster;
     public Transform RightThruster;
     public Transform RotationPivot;
+    public bool inverseControls;
 
 	private float horizontal;
 	private int moveForward;
-
-    public bool inverseControls;
 
 	private Rigidbody2D rb;
 
@@ -50,27 +52,27 @@ public class RocketMovement : MonoBehaviour
             {
                 if (inverseControls)
                 {
-                    RotateAndMove(2f);
+                    RotateAndMove(Torque);
                 }
                 else
                 {
-                    RotateAndMove(-2f);
+                    RotateAndMove(-Torque);
                 }
             }
             else if (horizontal > 0)
             {
                 if (inverseControls)
                 {
-                    RotateAndMove(-2f);
+                    RotateAndMove(-Torque);
                 }
                 else
                 {
-                    RotateAndMove(2f);
+                    RotateAndMove(Torque);
                 }
             }
             else
             {
-                rb.AddForce(transform.up * 8, ForceMode2D.Force);
+                rb.AddForce(transform.up * ThrusterForce, ForceMode2D.Force);
             }
 
             rb.angularVelocity = 0f;
