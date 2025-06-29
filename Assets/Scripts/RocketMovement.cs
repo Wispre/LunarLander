@@ -10,6 +10,8 @@ public class RocketMovement : MonoBehaviour
 	private float horizontal;
 	private int moveForward;
 
+    public bool inverseControls;
+
 	private Rigidbody2D rb;
 
 	public void GetLeftThrusterInput(InputAction.CallbackContext ctx)
@@ -46,13 +48,25 @@ public class RocketMovement : MonoBehaviour
 		{
             if(horizontal < 0)
             {
-                rb.MoveRotation(RotationPivot.rotation.eulerAngles.z + 2f);
-                rb.AddForce(transform.up * 3, ForceMode2D.Force);
+                if (inverseControls)
+                {
+                    RotateAndMove(2f);
+                }
+                else
+                {
+                    RotateAndMove(-2f);
+                }
             }
             else if (horizontal > 0)
             {
-                rb.MoveRotation(RotationPivot.rotation.eulerAngles.z - 2f);
-                rb.AddForce(transform.up * 3, ForceMode2D.Force);
+                if (inverseControls)
+                {
+                    RotateAndMove(-2f);
+                }
+                else
+                {
+                    RotateAndMove(2f);
+                }
             }
             else
             {
@@ -61,6 +75,12 @@ public class RocketMovement : MonoBehaviour
 
             rb.angularVelocity = 0f;
         }
+    }
+
+    private void RotateAndMove(float degrees)
+    {
+        rb.MoveRotation(RotationPivot.rotation.eulerAngles.z - degrees);
+        rb.AddForce(transform.up * 3, ForceMode2D.Force);
     }
 
     private void Awake()
