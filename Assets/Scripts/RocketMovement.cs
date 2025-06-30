@@ -51,9 +51,29 @@ public class RocketMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-		if (moveForward > 0)
-		{
-            if(horizontal < 0)
+        ControlThrusters();
+        ClampVelocity();
+    }
+
+    private void ClampVelocity()
+    {
+        if (rb.linearVelocity.magnitude > WorldGravity.MaxVelocity)
+        {
+            rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, WorldGravity.MaxVelocity);
+        }
+    }
+
+    private void RotateAndMove(float degrees)
+    {
+        rb.MoveRotation(RotationPivot.rotation.eulerAngles.z - degrees);
+        rb.AddForce(transform.up * 3, ForceMode2D.Force);
+    }
+
+    private void ControlThrusters()
+    {
+        if (moveForward > 0)
+        {
+            if (horizontal < 0)
             {
                 if (InverseControls)
                 {
@@ -82,12 +102,6 @@ public class RocketMovement : MonoBehaviour
 
             rb.angularVelocity = 0f;
         }
-    }
-
-    private void RotateAndMove(float degrees)
-    {
-        rb.MoveRotation(RotationPivot.rotation.eulerAngles.z - degrees);
-        rb.AddForce(transform.up * 3, ForceMode2D.Force);
     }
 
     private void Awake()

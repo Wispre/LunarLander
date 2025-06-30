@@ -20004,6 +20004,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   GravityScaling: 0.15
+  TerminalVelocity: 8
 --- !u!4 &2032133984
 Transform:
   m_ObjectHideFlags: 0
