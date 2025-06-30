@@ -5,16 +5,21 @@ public class RocketMovement : MonoBehaviour
 {
     public float ThrusterForce = 8f;
     public float Torque = 2f;
+    public bool InverseControls;
 
     public Transform LeftThruster;
     public Transform RightThruster;
     public Transform RotationPivot;
-    public bool inverseControls;
 
 	private float horizontal;
 	private int moveForward;
 
 	private Rigidbody2D rb;
+
+    public void InverseThrusters(bool maybe)
+    {
+        InverseControls = maybe;
+    }
 
 	public void GetLeftThrusterInput(InputAction.CallbackContext ctx)
 	{
@@ -50,7 +55,7 @@ public class RocketMovement : MonoBehaviour
 		{
             if(horizontal < 0)
             {
-                if (inverseControls)
+                if (InverseControls)
                 {
                     RotateAndMove(Torque);
                 }
@@ -61,7 +66,7 @@ public class RocketMovement : MonoBehaviour
             }
             else if (horizontal > 0)
             {
-                if (inverseControls)
+                if (InverseControls)
                 {
                     RotateAndMove(-Torque);
                 }
