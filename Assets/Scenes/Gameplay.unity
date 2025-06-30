@@ -1854,8 +1854,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af54b1ee7c138d648947907ff1ce3abf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LeftThrusterBinding: {fileID: -7446144317595059206, guid: 10f0f469abf45e14fbed8060d6ff9cb2, type: 3}
-  RightThrusterBinding: {fileID: -328359516322385214, guid: 10f0f469abf45e14fbed8060d6ff9cb2, type: 3}
 --- !u!114 &255276855
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8949,7 +8947,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -15370,7 +15368,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontColor: {r: 1, g: 1, b: 1, a: 1}
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -19253,7 +19251,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.392}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
