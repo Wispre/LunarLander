@@ -32,13 +32,13 @@ public class RocketMovement : MonoBehaviour
 	{
         if (ctx.started)
         {
-            horizontal--;
+            horizontal++;
             moveForward++;
             OnLeftInputStarted?.Invoke();
         }
         else if (ctx.canceled)
         {
-            horizontal++;
+            horizontal--;
             moveForward--;
             OnLeftInputFinished?.Invoke();
         }
@@ -48,13 +48,13 @@ public class RocketMovement : MonoBehaviour
     {
         if (ctx.started)
         {
-            horizontal++;
+            horizontal--;
             moveForward++;
             OnRightInputStarted?.Invoke();
         }
         else if (ctx.canceled)
         {
-            horizontal--;
+            horizontal++;
             moveForward--;
             OnRightInputFinished?.Invoke();
         }
