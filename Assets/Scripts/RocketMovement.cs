@@ -1,8 +1,15 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class RocketMovement : MonoBehaviour
 {
+    public Action OnLeftInputStarted;
+    public Action OnRightInputStarted;
+    public Action OnLeftInputFinished;
+    public Action OnRightInputFinished;
+
+
     public float ThrusterForce = 8f;
     public float Torque = 2f;
     public bool InverseControls;
@@ -27,11 +34,13 @@ public class RocketMovement : MonoBehaviour
         {
             horizontal--;
             moveForward++;
+            OnLeftInputStarted?.Invoke();
         }
         else if (ctx.canceled)
         {
             horizontal++;
             moveForward--;
+            OnLeftInputFinished?.Invoke();
         }
     }
 
@@ -41,11 +50,13 @@ public class RocketMovement : MonoBehaviour
         {
             horizontal++;
             moveForward++;
+            OnRightInputStarted?.Invoke();
         }
         else if (ctx.canceled)
         {
             horizontal--;
             moveForward--;
+            OnRightInputFinished?.Invoke();
         }
     }
 
