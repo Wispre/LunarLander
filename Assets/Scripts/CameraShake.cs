@@ -18,7 +18,6 @@ public class CameraShake : MonoBehaviour
             var direction = rb.linearVelocity.normalized * 0.01f;
 
             ShakeSource.GenerateImpulseAtPositionWithVelocity(transform.position, direction);
-            Debug.Log(rb.linearVelocity);
         }
     }
 }
