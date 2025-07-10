@@ -9,7 +9,6 @@ public class RocketMovement : MonoBehaviour
     public Action OnLeftInputFinished;
     public Action OnRightInputFinished;
 
-
     public float ThrusterForce = 8f;
     public float Torque = 2f;
     public bool InverseControls;
