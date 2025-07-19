@@ -7,10 +7,11 @@ public class Passenger
     public TipTrait TipMod { get; private set; }
     public float Fare { get; private set; }
 
-    public Passenger(PassengerVisuals Visuals, Destination ArriveAt, TipTrait Trait)
+    public Passenger(PassengerVisuals Visuals, Destination ArriveAt, TipTrait Trait, float Amount)
     {
         this.ProfilePicture = Visuals.ProfilePicture;
         this.ArriveAt = ArriveAt;
         this.TipMod = Trait;
+        this.Fare = Amount;
     }
 }
