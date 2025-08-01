@@ -1,16 +1,12 @@
+using System.Collections;
 using UnityEngine;
 
 public class Destination : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public string DestinationName;
 
-    // Update is called once per frame
-    void Update()
+    public void Arrive()
     {
-        
+        Debug.Log($"Arrived at {DestinationName}");
     }
 }
