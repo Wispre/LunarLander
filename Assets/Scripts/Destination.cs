@@ -4,9 +4,15 @@ using UnityEngine;
 public class Destination : MonoBehaviour
 {
     public string DestinationName;
+    private Vector3 offset = new Vector3(0f, 0.3f, 0f);
 
     public void Arrive()
     {
         Debug.Log($"Arrived at {DestinationName}");
+    }
+
+    public Vector3 GetCoordinates()
+    {
+        return transform.position + offset;
     }
 }
