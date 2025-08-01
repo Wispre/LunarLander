@@ -3,9 +3,7 @@ using UnityEngine.AI;
 
 public class FareCalculator : MonoBehaviour
 {
-    public int GoldPerUnit = 1;
-
-    public float GetDistance(Vector3 startingSpot, Vector3 destination)
+    public float GenerateFare(Vector3 startingSpot, Vector3 destination, int goldPerUnit)
     {
         NavMeshPath path = new NavMeshPath();
 

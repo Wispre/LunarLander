@@ -1,6 +1,7 @@
 using UnityEngine;
 
-public class PassengerVisuals : MonoBehaviour
+[CreateAssetMenu(fileName = "PassengerVisualData")]
+public class PassengerVisuals : ScriptableObject
 {
     public Sprite ProfilePicture;
 }
