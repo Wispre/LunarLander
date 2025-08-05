@@ -7,6 +7,7 @@ public class HandleEndGame : MonoBehaviour
 	public RocketMovement Movement;
 	public PlayerInput PlayerIn;
     public GameObject InputCanvas;
+    public GameTimer Timer;
 
     [Space(10)]
     public GameObject EndGameCanvas;
@@ -19,6 +20,7 @@ public class HandleEndGame : MonoBehaviour
     private void OnEnable()
     {
         GameTimer.OnGameTimerFinished += ShowEndGame;
+        Timer.StartTimer();
     }
 
     private void OnDisable()

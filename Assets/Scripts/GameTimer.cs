@@ -6,7 +6,7 @@ public class GameTimer : MonoBehaviour
 {
 	public static event Action OnGameTimerFinished;
 
-	private float MaxGameTime = 180f;
+	private float MaxGameTime = 5f;
 
 	public void StartTimer()
 	{
