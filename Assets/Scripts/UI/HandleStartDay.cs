@@ -32,6 +32,6 @@ public class HandleStartDay : MonoBehaviour
 		PlayerRB.bodyType = RigidbodyType2D.Dynamic;
 		Movement.enabled = true;
 		PlayerIn.enabled = true;
-		timer.StartTimer();
+		//timer.StartTimer();
 	}
 }
