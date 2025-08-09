@@ -7,8 +7,7 @@ public class PassengerGenerator : MonoBehaviour
     public List<PassengerVisuals> Visuals = new();
     public List<TipTrait> TipTraits = new();
     [Header("Landing Spots")]
-    public Destination Home;
-    public List<Destination> Destinations = new();
+    public DestinationsHolder destinationHolder;
     [Space(5)]
     public FareCalculator Calculator;
 
@@ -18,36 +17,36 @@ public class PassengerGenerator : MonoBehaviour
 
     private void Start()
     {
-        var destination1 = Destinations.GetRandom();
+        var destination1 = destinationHolder.Locations.GetRandom();
         var one = Generate(destination1);
         Debug.Log($"Hello. I am here at {destination1.DestinationName}, but I want to be at {one.ArriveAt.DestinationName}. I will pay you {one.Fare}");
     }
 
-    public Passenger Generate(Destination Spawn)
+    public PassengerData Generate(Destination Spawn)
     {
         PassengerVisuals visual = Visuals.GetRandom();
         Destination destination = GetTargetDestination(Spawn);
         TipTrait trait = TipTraits.GetRandom();
         float fare = GenerateFare(Spawn, destination);
 
-        return new Passenger(visual, destination, trait, fare);
+        return new PassengerData(visual, destination, trait, fare);
     }
 
     private Destination GetTargetDestination(Destination from)
     {
-        if (Destinations.Count == 0 || from == null) return null;
+        if (destinationHolder.Locations.Count == 0 || from == null) return null;
 
         Destination goTo;
 
-        if (Destinations.Contains(from))
+        if (destinationHolder.Locations.Contains(from))
         {
-            Destinations.Remove(from);
-            goTo = Destinations.GetRandom();
-            Destinations.Add(from);
+            destinationHolder.Locations.Remove(from);
+            goTo = destinationHolder.Locations.GetRandom();
+            destinationHolder.Locations.Add(from);
         }
         else
         {
-            goTo = Destinations.GetRandom();
+            goTo = destinationHolder.Locations.GetRandom();
         }
 
             return goTo;

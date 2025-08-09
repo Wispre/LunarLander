@@ -4,7 +4,10 @@ using UnityEngine;
 public class Destination : MonoBehaviour
 {
     public string DestinationName;
+    public PassengerData CurrentPassenger;
+
     private Vector3 offset = new Vector3(0f, 0.3f, 0f);
+
 
     public void Arrive()
     {

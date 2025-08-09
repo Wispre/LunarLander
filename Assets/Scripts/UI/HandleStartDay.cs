@@ -23,15 +23,21 @@ public class HandleStartDay : MonoBehaviour
 
 	private IEnumerator EnableControls()
 	{
-		while(FlightButtonsGroup.alpha < 1f)
+		if (Application.isMobilePlatform)
 		{
-			FlightButtonsGroup.alpha += Time.deltaTime * 0.5f;
-			yield return null;
+			while (FlightButtonsGroup.alpha < 1f)
+			{
+				FlightButtonsGroup.alpha += Time.deltaTime * 0.5f;
+				yield return null;
+			}
+		}
+		else
+		{
+			yield return new WaitForSeconds(1);
 		}
 
-		PlayerRB.bodyType = RigidbodyType2D.Dynamic;
+        PlayerRB.bodyType = RigidbodyType2D.Dynamic;
 		Movement.enabled = true;
 		PlayerIn.enabled = true;
-		//timer.StartTimer();
 	}
 }
