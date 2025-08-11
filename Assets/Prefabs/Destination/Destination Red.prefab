@@ -125,6 +125,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   DestinationName: Red Lake
+  SpawnPoint: {fileID: 7744771637636708886}
 --- !u!212 &9212694766264683257
 SpriteRenderer:
   m_ObjectHideFlags: 0

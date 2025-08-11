@@ -15,14 +15,14 @@ public class PassengerGenerator : MonoBehaviour
     [Min(0)]
     public int TipPerUnit;
 
-    private void Start()
+    private List<Destination> destinationsListCopy;
+
+    private void Awake()
     {
-        var destination1 = destinationHolder.Locations.GetRandom();
-        var one = Generate(destination1);
-        Debug.Log($"Hello. I am here at {destination1.DestinationName}, but I want to be at {one.ArriveAt.DestinationName}. I will pay you {one.Fare}");
+        destinationsListCopy = new List<Destination>(destinationHolder.Locations);
     }
 
-    public PassengerData Generate(Destination Spawn)
+    public PassengerData GenerateData(Destination Spawn)
     {
         PassengerVisuals visual = Visuals.GetRandom();
         Destination destination = GetTargetDestination(Spawn);
@@ -34,19 +34,19 @@ public class PassengerGenerator : MonoBehaviour
 
     private Destination GetTargetDestination(Destination from)
     {
-        if (destinationHolder.Locations.Count == 0 || from == null) return null;
+        if (destinationsListCopy.Count == 0 || from == null) return null;
 
         Destination goTo;
 
-        if (destinationHolder.Locations.Contains(from))
+        if (destinationsListCopy.Contains(from))
         {
-            destinationHolder.Locations.Remove(from);
-            goTo = destinationHolder.Locations.GetRandom();
-            destinationHolder.Locations.Add(from);
+            destinationsListCopy.Remove(from);
+            goTo = destinationsListCopy.GetRandom();
+            destinationsListCopy.Add(from);
         }
         else
         {
-            goTo = destinationHolder.Locations.GetRandom();
+            goTo = destinationsListCopy.GetRandom();
         }
 
             return goTo;

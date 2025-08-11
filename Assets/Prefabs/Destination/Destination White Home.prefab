@@ -94,6 +94,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   DestinationName: White House
+  SpawnPoint: {fileID: 1959605462580251120}
 --- !u!212 &6227405367734878852
 SpriteRenderer:
   m_ObjectHideFlags: 0

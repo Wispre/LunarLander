@@ -4,8 +4,8 @@ public class Passenger : MonoBehaviour
 {
     private PassengerData info;
 
-    public void CreatePassenger()
+    public void AddData(PassengerData data)
     {
-        /// attach all prefabs to this game object
+        this.info = data;
     }
 }

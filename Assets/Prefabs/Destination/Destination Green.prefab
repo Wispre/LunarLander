@@ -125,6 +125,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   DestinationName: Green Swamp
+  SpawnPoint: {fileID: 6032469720825552758}
 --- !u!212 &1402896525612890584
 SpriteRenderer:
   m_ObjectHideFlags: 0

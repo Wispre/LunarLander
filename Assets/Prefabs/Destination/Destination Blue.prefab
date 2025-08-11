@@ -94,6 +94,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   DestinationName: Blue Cove
+  SpawnPoint: {fileID: 4791432769960786703}
 --- !u!212 &7782172871887277075
 SpriteRenderer:
   m_ObjectHideFlags: 0
