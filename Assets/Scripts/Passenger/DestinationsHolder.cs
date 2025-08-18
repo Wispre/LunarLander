@@ -5,4 +5,30 @@ public class DestinationsHolder : MonoBehaviour
 {
     public Destination Home;
     public List<Destination> Locations;
+
+    public List<Destination> Occupied { get; private set; } = new();
+    public List<Destination> Vacant { get; private set; } = new();
+
+    private void Awake()
+    {
+        Vacant = new List<Destination>(Locations);
+    }
+
+    public void Occupy(Destination destination)
+    {
+        if (Vacant.Contains(destination))
+        {
+            Occupied.Add(destination);
+            Vacant.Remove(destination);
+        }
+    }
+
+    public void Unoccupy(Destination destination)
+    {
+        if (Occupied.Contains(destination))
+        {
+            Vacant.Add(destination);
+            Occupied.Remove(destination);
+        }
+    }
 }

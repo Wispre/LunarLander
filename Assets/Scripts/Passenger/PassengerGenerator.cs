@@ -29,7 +29,7 @@ public class PassengerGenerator : MonoBehaviour
         TipTrait trait = TipTraits.GetRandom();
         float fare = GenerateFare(Spawn, destination);
 
-        return new PassengerData(visual, destination, trait, fare);
+        return new PassengerData(visual, destination, Spawn, trait, fare);
     }
 
     private Destination GetTargetDestination(Destination from)

@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using UnityEngine;
-using static UnityEditor.FilePathAttribute;
 
 public class PassengerSpawner : MonoBehaviour
 {
@@ -10,6 +9,16 @@ public class PassengerSpawner : MonoBehaviour
     public Passenger PassengerPrefab;
 
     private List<Passenger> passengers = new();
+
+    private void OnEnable()
+    {
+        Passenger.OnCompletedArrival += SpawnPassenger;
+    }
+
+    private void OnDisable()
+    {
+        Passenger.OnCompletedArrival -= SpawnPassenger;
+    }
 
     private void Start()
     {
@@ -21,8 +30,15 @@ public class PassengerSpawner : MonoBehaviour
             passenger.AddData(passData);
 
             passengers.Add(passenger);
+            Destinations.Occupy(passenger.info.StartingLocation);
         }
     }
 
+    private void SpawnPassenger(Destination arrivedAt)
+    {
+        var destination = Destinations.Locations.GetRandomExcluding(arrivedAt);
+
+
+    }
 
 }
