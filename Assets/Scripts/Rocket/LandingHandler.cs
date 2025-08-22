@@ -53,7 +53,7 @@ public class LandingHandler : MonoBehaviour
 
         if (landedOn != null)
         {
-            landedOn.Arrive(landedOn);
+            landedOn.Arrive(landedOn, passenger, transform.position);
         }
     }
 

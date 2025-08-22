@@ -30,7 +30,8 @@ public class PassengerSpawner : MonoBehaviour
             passenger.AddData(passData);
 
             passengers.Add(passenger);
-            Destinations.Occupy(passenger.info.StartingLocation);
+            Destinations.Occupy(passenger.Info.StartingLocation);
+            destination.WaitingPassenger = passenger;
         }
     }
 

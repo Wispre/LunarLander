@@ -8,7 +8,7 @@ public class PassengerDeliveredHandler : MonoBehaviour
 
     public void Arrived(Passenger passenger)
     {
-        DestinationHolder.Unoccupy(passenger.info.ArriveAt);
+        DestinationHolder.Unoccupy(passenger.Info.ArriveAt);
 
     }
 
