@@ -5,10 +5,10 @@ public class LandingHandler : MonoBehaviour
 {
     public float landingDelay;
     public Passenger passenger { get; private set; }
+    public Destination landedOn { get; private set; }
 
     private Rigidbody2D rb;
     private Coroutine LandingCO;
-    private Destination landedOn;
 
     private void Awake()
     {
@@ -25,6 +25,7 @@ public class LandingHandler : MonoBehaviour
         if(LandingCO != null)
         {
             StopCoroutine(LandingCO);
+            landedOn = null;
         }
     }
 
