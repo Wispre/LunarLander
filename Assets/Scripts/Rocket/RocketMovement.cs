@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -21,6 +22,8 @@ public class RocketMovement : MonoBehaviour
 	private int moveForward;
 
 	private Rigidbody2D rb;
+    private Refuel Fuel;
+    private Coroutine fuelCO;
 
     public void InverseThrusters(bool maybe)
     {
@@ -81,8 +84,9 @@ public class RocketMovement : MonoBehaviour
 
     private void ControlThrusters()
     {
-        if (moveForward > 0)
+        if (moveForward > 0 && Fuel.Gas > 0f)
         {
+            StartFuelComsumption();
             if (horizontal < 0)
             {
                 if (InverseControls)
@@ -112,10 +116,41 @@ public class RocketMovement : MonoBehaviour
 
             rb.angularVelocity = 0f;
         }
+        else
+        {
+            StopFuelConsumption();
+        }
+    }
+
+    private void StartFuelComsumption()
+    {
+        if(fuelCO == null)
+        {
+            fuelCO = StartCoroutine(UseFuel());
+        }
+    }
+
+    private void StopFuelConsumption()
+    {
+        if(fuelCO != null)
+        {
+            StopCoroutine(fuelCO);
+            fuelCO = null;
+        }
+    }
+
+    private IEnumerator UseFuel()
+    {
+        while(Fuel.Gas > 0f)
+        {
+            Fuel.Gas -= Time.deltaTime;
+            yield return null;
+        }
     }
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        Fuel = GetComponent<Refuel>();
     }
 }

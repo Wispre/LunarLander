@@ -5,9 +5,8 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(PlayerInput))]
 public class Refuel : MonoBehaviour
 {
-
     public float Speed;
-    public float Gas { get; private set; }
+    public float Gas;
 
     private LandingHandler landingHandler;
     private bool refueling;
