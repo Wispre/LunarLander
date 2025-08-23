@@ -4,6 +4,7 @@ public class Destination : MonoBehaviour
 {
     public string DestinationName;
     public Transform SpawnPoint;
+    public bool CanRefuel;
     public Passenger WaitingPassenger { get; set; }
 
     private Vector3 offset = new Vector3(0f, 0.3f, 0f);

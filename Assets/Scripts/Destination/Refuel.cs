@@ -20,6 +20,8 @@ public class Refuel : MonoBehaviour
 
     public void HandleRefueling(InputAction.CallbackContext ctx)
     {
+        if (landingHandler.landedOn == null || !landingHandler.landedOn.CanRefuel) return;
+
         if (ctx.started && landingHandler.landedOn != null && refuelCO == null)
         {
             refueling = true;
