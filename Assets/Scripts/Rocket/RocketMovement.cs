@@ -13,6 +13,7 @@ public class RocketMovement : MonoBehaviour
     public float ThrusterForce = 8f;
     public float Torque = 2f;
     public bool InverseControls;
+    public bool AllowMovement { get; private set; } = true;
 
     public Transform LeftThruster;
     public Transform RightThruster;
@@ -24,6 +25,16 @@ public class RocketMovement : MonoBehaviour
 	private Rigidbody2D rb;
     private Refuel Fuel;
     private Coroutine fuelCO;
+    
+    public void UseMoveInputs()
+    {
+        AllowMovement = true;
+    }
+
+    public void DontUseMoveInputs()
+    {
+        AllowMovement = false;
+    }
 
     public void InverseThrusters(bool maybe)
     {
@@ -32,6 +43,8 @@ public class RocketMovement : MonoBehaviour
 
 	public void GetLeftThrusterInput(InputAction.CallbackContext ctx)
 	{
+        if (!AllowMovement) return;
+
         if (ctx.started)
         {
             horizontal++;
@@ -48,6 +61,8 @@ public class RocketMovement : MonoBehaviour
 
     public void GetRightThrusterInput(InputAction.CallbackContext ctx)
     {
+        if (!AllowMovement) return;
+
         if (ctx.started)
         {
             horizontal--;
@@ -84,6 +99,8 @@ public class RocketMovement : MonoBehaviour
 
     private void ControlThrusters()
     {
+        if (!AllowMovement) return;
+
         if (moveForward > 0 && Fuel.Gas > 0f)
         {
             StartFuelComsumption();
@@ -124,6 +141,8 @@ public class RocketMovement : MonoBehaviour
 
     private void StartFuelComsumption()
     {
+        if (!AllowMovement) return;
+
         if(fuelCO == null)
         {
             fuelCO = StartCoroutine(UseFuel());
@@ -152,5 +171,15 @@ public class RocketMovement : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         Fuel = GetComponent<Refuel>();
+    }
+
+    private void OnEnable()
+    {
+        Passenger.OnPassengerEnterShip += UseMoveInputs;
+    }
+
+    private void OnDisable()
+    {
+        Passenger.OnPassengerEnterShip -= UseMoveInputs;
     }
 }

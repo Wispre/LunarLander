@@ -4,7 +4,6 @@ using UnityEngine;
 public class LandingHandler : MonoBehaviour
 {
     public float landingDelay;
-    public Passenger passenger { get; private set; }
     public Destination landedOn { get; private set; }
 
     private Rigidbody2D rb;
@@ -52,10 +51,7 @@ public class LandingHandler : MonoBehaviour
 
         landedOn = obj.GetComponent<Destination>();
 
-        if (landedOn != null)
-        {
-            landedOn.Arrive(landedOn, passenger, transform.position);
-        }
+        //check if you have a valid destination and passenger. if so, deliver the pasenger using PassengerDeliveredHandler
     }
 
     private bool RightSideUpCheck()
@@ -68,10 +64,5 @@ public class LandingHandler : MonoBehaviour
         {
             return false;
         }
-    }
-
-    private void CheckDestination()
-    {
-
     }
 }

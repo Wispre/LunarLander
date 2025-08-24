@@ -6,10 +6,12 @@ public class PassengerDeliveredHandler : MonoBehaviour
 
     public DestinationsHolder DestinationHolder;
 
-    public void Arrived(Passenger passenger)
+    public void Arrived(Passenger passenger, Destination destination, Vector3 landingSpot)
     {
-        DestinationHolder.Unoccupy(passenger.Info.ArriveAt);
+        //if delivering at the right spot then do this
 
+        DestinationHolder.Unoccupy(passenger.Info.ArriveAt);
+        passenger.Arrive(destination, landingSpot);
     }
 
     private void Awake()

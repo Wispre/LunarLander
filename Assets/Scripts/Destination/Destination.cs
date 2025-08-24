@@ -12,8 +12,6 @@ public class Destination : MonoBehaviour
     public void Arrive(Destination arrivedAt, Passenger passenger, Vector3 landingSpot)
     {
         DeliverPassenger(passenger, arrivedAt, landingSpot);
-
-        ShowDestinationOptions();
     }
 
     public Vector3 GetCoordinates()
@@ -27,10 +25,5 @@ public class Destination : MonoBehaviour
         {
             passenger.Arrive(arrivedAt, landingSpot);
         }
-    }
-
-    private void ShowDestinationOptions()
-    {
-
     }
 }
