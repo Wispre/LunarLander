@@ -5,6 +5,7 @@ public class PassengerDeliveredHandler : MonoBehaviour
     public static PassengerDeliveredHandler Instance;
 
     public DestinationsHolder DestinationHolder;
+    public Passenger CurrentPassenger;
 
     public void Arrived(Passenger passenger, Destination destination, Vector3 landingSpot)
     {
