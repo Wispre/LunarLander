@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(LandingHandler))]
 public class PassengerPickupHandler : MonoBehaviour
 {
     private RocketMovement rocketMovement;
@@ -13,16 +14,37 @@ public class PassengerPickupHandler : MonoBehaviour
         landingHandler = GetComponent<LandingHandler>();
     }
 
+    private void OnEnable()
+    {
+        landingHandler.OnLanded += Landing;
+    }
+
+    private void OnDisable()
+    {
+        landingHandler.OnLanded -= Landing;
+    }
+
+    private void Landing(Destination destination)
+    {
+        if (PassengerPickedUp == null) return;
+
+        if (PassengerPickedUp.Info.ArriveAt == destination)
+        {
+            PassengerPickedUp.gameObject.SetActive(true);
+            PassengerPickedUp.Arrive(destination, transform.position);
+        }
+    }
+
     public void Pickup(InputAction.CallbackContext ctx)
     {
         /// be starting the input, have a destination you landed on, passenger has to be waiting to be pickedup, and currently not carrying
         /// a passenger
         if (!ctx.started) return;
-        if (landingHandler.landedOn == null) return;
-        if (landingHandler.landedOn.WaitingPassenger == null) return;
+        if (landingHandler.LandedOn == null) return;
+        if (landingHandler.LandedOn.WaitingPassenger == null) return;
         if (PassengerPickedUp != null) return;
 
-        PassengerPickedUp = landingHandler.landedOn.WaitingPassenger;
+        PassengerPickedUp = landingHandler.LandedOn.WaitingPassenger;
         rocketMovement.DontUseMoveInputs();
         PassengerPickedUp.EnterShip(transform.position);
     }

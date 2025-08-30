@@ -1,10 +1,13 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
 public class LandingHandler : MonoBehaviour
 {
-    public float landingDelay;
-    public Destination landedOn { get; private set; }
+    public event Action<Destination> OnLanded;
+
+    public float LandingDelay;
+    public Destination LandedOn { get; private set; }
 
     private Rigidbody2D rb;
     private Coroutine LandingCO;
@@ -16,7 +19,10 @@ public class LandingHandler : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        LandingCO = StartCoroutine(CheckIfLanded(collision.collider.gameObject));
+        if(collision.collider.gameObject.TryGetComponent<Destination>(out Destination destinationLandedOn))
+        {
+            LandingCO = StartCoroutine(CheckIfLanded(destinationLandedOn));
+        }
     }
 
     private void OnCollisionExit2D(Collision2D collision)
@@ -24,13 +30,13 @@ public class LandingHandler : MonoBehaviour
         if(LandingCO != null)
         {
             StopCoroutine(LandingCO);
-            landedOn = null;
+            LandedOn = null;
         }
     }
 
-    private IEnumerator CheckIfLanded(GameObject obj)
+    private IEnumerator CheckIfLanded(Destination destination)
     {
-        var timer = landingDelay;
+        var timer = LandingDelay;
 
         while(timer > 0f)
         {
@@ -42,16 +48,16 @@ public class LandingHandler : MonoBehaviour
                 }
                 else
                 {
-                    timer = landingDelay;
+                    timer = LandingDelay;
                 }
             }
 
             yield return null;
         }
 
-        landedOn = obj.GetComponent<Destination>();
 
-        //check if you have a valid destination and passenger. if so, deliver the pasenger using PassengerDeliveredHandler
+        LandedOn = destination;
+        OnLanded?.Invoke(LandedOn);
     }
 
     private bool RightSideUpCheck()
