@@ -5129,6 +5129,8 @@ GameObject:
   - component: {fileID: 7954706744462808754}
   - component: {fileID: 2809146677174518178}
   - component: {fileID: 4505065328894021096}
+  - component: {fileID: 7220255116099382411}
+  - component: {fileID: 4910512933164823795}
   m_Layer: 0
   m_Name: Rocket
   m_TagString: Player
@@ -5224,7 +5226,19 @@ MonoBehaviour:
       m_Calls: []
   m_ActionEvents:
   - m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4910512933164823795}
+        m_TargetAssemblyTypeName: PassengerPickupHandler, Assembly-CSharp
+        m_MethodName: Pickup
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
     m_ActionId: 852140f2-7766-474d-8707-702459ba45f3
     m_ActionName: 'Player/Interact[/Keyboard/e]'
   - m_PersistentCalls:
@@ -5299,6 +5313,22 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: 764829c4-092e-4067-938c-b61e84f5eb26
     m_ActionName: 'Player/RightThruster[/Keyboard/d]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 7220255116099382411}
+        m_TargetAssemblyTypeName: Refuel, Assembly-CSharp
+        m_MethodName: HandleRefueling
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 264905f0-a7e8-4e95-80f6-1aed3d4010ea
+    m_ActionName: 'Player/Refuel[/Keyboard/q]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -5407,6 +5437,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   landingDelay: 1
+--- !u!114 &7220255116099382411
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2159749650029277374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44de70c3fe28ce04387a0108b72abb7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Speed: 1
+  Gas: 0
+--- !u!114 &4910512933164823795
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2159749650029277374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a651155ada51b5949b72b56e1ceca0f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2434912415614638544
 GameObject:
   m_ObjectHideFlags: 0
@@ -10471,7 +10527,7 @@ Transform:
   m_GameObject: {fileID: 8994267353772140904}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.281, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:

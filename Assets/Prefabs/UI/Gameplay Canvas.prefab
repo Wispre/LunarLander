@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3948276264908533123}
   - component: {fileID: 4213137660698241900}
   m_Layer: 5
-  m_Name: Panel
+  m_Name: Thruster Buttons Panel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
