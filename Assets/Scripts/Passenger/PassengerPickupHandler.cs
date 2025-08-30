@@ -32,6 +32,8 @@ public class PassengerPickupHandler : MonoBehaviour
         {
             PassengerPickedUp.gameObject.SetActive(true);
             PassengerPickedUp.Arrive(destination, transform.position);
+            //destination.Arrive();
+            ReleasePassenger();
         }
     }
 
@@ -47,6 +49,7 @@ public class PassengerPickupHandler : MonoBehaviour
         PassengerPickedUp = landingHandler.LandedOn.WaitingPassenger;
         rocketMovement.DontUseMoveInputs();
         PassengerPickedUp.EnterShip(transform.position);
+        landingHandler.LandedOn.Pickup();
     }
 
     public void ReleasePassenger()
