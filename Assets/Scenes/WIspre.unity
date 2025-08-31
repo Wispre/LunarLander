@@ -2679,6 +2679,10 @@ PrefabInstance:
       propertyPath: Destinations
       value: 
       objectReference: {fileID: 1064070006}
+    - target: {fileID: 6609091577087358849, guid: 4c76793263923da4790bac513ceb007f, type: 3}
+      propertyPath: MinSpawnDistance
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6855081851660739215, guid: 4c76793263923da4790bac513ceb007f, type: 3}
       propertyPath: destinationHolder
       value: 

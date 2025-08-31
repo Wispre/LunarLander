@@ -7,6 +7,8 @@ public class PassengerSpawner : MonoBehaviour
     public DestinationsHolder Destinations;
     [Space(5)]
     public Passenger PassengerPrefab;
+    [Min(0)]
+    public float MinSpawnDistance;
 
     private List<Passenger> passengers = new();
 
@@ -35,11 +37,29 @@ public class PassengerSpawner : MonoBehaviour
         }
     }
 
-    private void SpawnPassenger(Destination arrivedAt)
+    private void SpawnPassenger(Destination arrivedAt, Passenger passenger)
     {
-        var destination = Destinations.Locations.GetRandomExcluding(arrivedAt);
+        /// I want to grab a location from a list and check its distance, if its not far enough then look for another location
+        Destination targetSpawn = null;
+        List<Destination> shrinkingList = new List<Destination>(Destinations.Vacant);
 
+        while (targetSpawn == null && shrinkingList.Count > 0)
+        {
+            var testSpawnSpot = shrinkingList.GetRandomObjectAndShorterList(out shrinkingList);
 
+            var passengerPos = passenger.gameObject.transform.position;
+            var testSpawnPos = testSpawnSpot.transform.position;
+
+            Debug.Log($"distance: {Vector3.Distance(passengerPos, testSpawnPos)}");
+
+            if (Vector3.Distance(passengerPos, testSpawnPos) >= MinSpawnDistance)
+            {
+                targetSpawn = testSpawnSpot;
+                passenger.gameObject.SetActive(true);
+                passenger.transform.position = targetSpawn.SpawnPoint.position;
+                Debug.Log($"Spawning at {targetSpawn.name}");
+            }
+        }
     }
 
 }
