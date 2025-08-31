@@ -1061,6 +1061,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rocket
       objectReference: {fileID: 0}
+    - target: {fileID: 7220255116099382411, guid: 9a7097b3927e6504ea6070da0c26b2de, type: 3}
+      propertyPath: Speed
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 8454622364164319166, guid: 9a7097b3927e6504ea6070da0c26b2de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -10.961
