@@ -32,14 +32,15 @@ public class PassengerSpawner : MonoBehaviour
             passenger.AddData(passData);
 
             passengers.Add(passenger);
-            Destinations.Occupy(passenger.Info.StartingLocation);
-            destination.AddWaitingPassenger(passenger);
+            if (Destinations.DestinationIsVacant(destination))
+            {
+                Destinations.Occupy(destination, passenger);
+            }
         }
     }
 
     private void SpawnPassenger(Destination arrivedAt, Passenger passenger)
     {
-        /// I want to grab a location from a list and check its distance, if its not far enough then look for another location
         Destination targetSpawn = null;
         List<Destination> shrinkingList = new List<Destination>(Destinations.Vacant);
 
@@ -50,14 +51,15 @@ public class PassengerSpawner : MonoBehaviour
             var passengerPos = passenger.gameObject.transform.position;
             var testSpawnPos = testSpawnSpot.transform.position;
 
-            Debug.Log($"distance: {Vector3.Distance(passengerPos, testSpawnPos)}");
-
-            if (Vector3.Distance(passengerPos, testSpawnPos) >= MinSpawnDistance)
+            if (Vector3.Distance(passengerPos, testSpawnPos) >= MinSpawnDistance && testSpawnSpot.WaitingPassenger == null)
             {
                 targetSpawn = testSpawnSpot;
                 passenger.gameObject.SetActive(true);
                 passenger.transform.position = targetSpawn.SpawnPoint.position;
-                Debug.Log($"Spawning at {targetSpawn.name}");
+                if (Destinations.DestinationIsVacant(targetSpawn))
+                {
+                    Destinations.Occupy(targetSpawn, passenger);
+                }
             }
         }
     }

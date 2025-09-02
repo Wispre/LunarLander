@@ -14,12 +14,25 @@ public class DestinationsHolder : MonoBehaviour
         Vacant = new List<Destination>(Locations);
     }
 
-    public void Occupy(Destination destination)
+    public bool DestinationIsVacant(Destination destination)
+    {
+        if (Vacant.Contains(destination))
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+    public void Occupy(Destination destination, Passenger passenger)
     {
         if (Vacant.Contains(destination))
         {
             Occupied.Add(destination);
             Vacant.Remove(destination);
+            destination.AddWaitingPassenger(passenger);
         }
     }
 
@@ -29,6 +42,7 @@ public class DestinationsHolder : MonoBehaviour
         {
             Vacant.Add(destination);
             Occupied.Remove(destination);
+            destination.RemoveWaitingPassenger();
         }
     }
 }

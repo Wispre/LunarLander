@@ -14,7 +14,7 @@ public class Destination : MonoBehaviour
         WaitingPassenger = passenger;
     }
 
-    public void Pickup()
+    public void RemoveWaitingPassenger()
     {
         WaitingPassenger = null;
     }

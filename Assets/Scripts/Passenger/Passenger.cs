@@ -50,7 +50,6 @@ public class Passenger : MonoBehaviour
         {
             transform.position = Vector3.MoveTowards(transform.position, destinationSpawnPoint, MoveSpeed * Time.deltaTime);
             yield return null;
-            Debug.Log("Moving in");
         }
         Debug.Log($"PurpleSquare: Thank you! Here is your money. <3");
         gameObject.SetActive(false);
