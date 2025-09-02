@@ -1,11 +1,14 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+[RequireComponent(typeof(LandingHandler))]
 public class PassengerPickupHandler : MonoBehaviour
 {
+    public Passenger PassengerPickedUp {  get; private set; }
+    public DestinationsHolder Destinations;
+
     private RocketMovement rocketMovement;
     private LandingHandler landingHandler;
-    public Passenger PassengerPickedUp {  get; private set; }
 
     private void Awake()
     {
@@ -13,22 +16,39 @@ public class PassengerPickupHandler : MonoBehaviour
         landingHandler = GetComponent<LandingHandler>();
     }
 
-    public void Pickup(InputAction.CallbackContext ctx)
+    private void OnEnable()
     {
-        /// be starting the input, have a destination you landed on, passenger has to be waiting to be pickedup, and currently not carrying
-        /// a passenger
-        if (!ctx.started) return;
-        if (landingHandler.landedOn == null) return;
-        if (landingHandler.landedOn.WaitingPassenger == null) return;
-        if (PassengerPickedUp != null) return;
-
-        PassengerPickedUp = landingHandler.landedOn.WaitingPassenger;
-        rocketMovement.DontUseMoveInputs();
-        PassengerPickedUp.EnterShip(transform.position);
+        landingHandler.OnLanded += Landing;
     }
 
-    public void ReleasePassenger()
+    private void OnDisable()
     {
-        PassengerPickedUp = null;
+        landingHandler.OnLanded -= Landing;
+    }
+
+    private void Landing(Destination destination)
+    {
+        if (PassengerPickedUp == null) return;
+
+        if (PassengerPickedUp.Info.ArriveAt == destination)
+        {
+            PassengerPickedUp.gameObject.SetActive(true);
+            PassengerPickedUp.Arrive(destination, transform.position);
+            PassengerPickedUp = null;
+        }
+    }
+
+    public void Pickup(InputAction.CallbackContext ctx)
+    {
+        if (!ctx.started) return;
+        if (landingHandler.LandedOn == null) return;
+        if (landingHandler.LandedOn.WaitingPassenger == null) return;
+        if (PassengerPickedUp != null) return;
+
+        PassengerPickedUp = landingHandler.LandedOn.WaitingPassenger;
+        rocketMovement.DontUseMoveInputs();
+        PassengerPickedUp.EnterShip(transform.position);
+        
+        Destinations.Unoccupy(landingHandler.LandedOn);
     }
 }

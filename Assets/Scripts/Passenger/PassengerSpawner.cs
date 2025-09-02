@@ -7,6 +7,8 @@ public class PassengerSpawner : MonoBehaviour
     public DestinationsHolder Destinations;
     [Space(5)]
     public Passenger PassengerPrefab;
+    [Min(0)]
+    public float MinSpawnDistance;
 
     private List<Passenger> passengers = new();
 
@@ -30,16 +32,36 @@ public class PassengerSpawner : MonoBehaviour
             passenger.AddData(passData);
 
             passengers.Add(passenger);
-            Destinations.Occupy(passenger.Info.StartingLocation);
-            destination.WaitingPassenger = passenger;
+            if (Destinations.DestinationIsVacant(destination))
+            {
+                Destinations.Occupy(destination, passenger);
+            }
         }
     }
 
-    private void SpawnPassenger(Destination arrivedAt)
+    private void SpawnPassenger(Destination arrivedAt, Passenger passenger)
     {
-        var destination = Destinations.Locations.GetRandomExcluding(arrivedAt);
+        Destination targetSpawn = null;
+        List<Destination> shrinkingList = new List<Destination>(Destinations.Vacant);
 
+        while (targetSpawn == null && shrinkingList.Count > 0)
+        {
+            var testSpawnSpot = shrinkingList.GetRandomObjectAndShorterList(out shrinkingList);
 
+            var passengerPos = passenger.gameObject.transform.position;
+            var testSpawnPos = testSpawnSpot.transform.position;
+
+            if (Vector3.Distance(passengerPos, testSpawnPos) >= MinSpawnDistance && testSpawnSpot.WaitingPassenger == null)
+            {
+                targetSpawn = testSpawnSpot;
+                passenger.gameObject.SetActive(true);
+                passenger.transform.position = targetSpawn.SpawnPoint.position;
+                if (Destinations.DestinationIsVacant(targetSpawn))
+                {
+                    Destinations.Occupy(targetSpawn, passenger);
+                }
+            }
+        }
     }
 
 }

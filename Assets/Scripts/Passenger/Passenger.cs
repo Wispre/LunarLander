@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Passenger : MonoBehaviour
 {
-    public static event Action<Destination> OnCompletedArrival;
+    public static event Action<Destination, Passenger> OnCompletedArrival;
     public static event Action OnPassengerEnterShip;
 
     public PassengerData Info {  get; private set; }
@@ -50,10 +50,9 @@ public class Passenger : MonoBehaviour
         {
             transform.position = Vector3.MoveTowards(transform.position, destinationSpawnPoint, MoveSpeed * Time.deltaTime);
             yield return null;
-            Debug.Log("Moving in");
         }
         Debug.Log($"PurpleSquare: Thank you! Here is your money. <3");
         gameObject.SetActive(false);
-        OnCompletedArrival?.Invoke(Info.ArriveAt);
+        OnCompletedArrival?.Invoke(Info.ArriveAt, this);
     }
 }

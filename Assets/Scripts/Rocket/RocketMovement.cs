@@ -22,6 +22,8 @@ public class RocketMovement : MonoBehaviour
 	private float horizontal;
 	private int moveForward;
 
+    private bool fuelConsumptionPaused;
+
 	private Rigidbody2D rb;
     private Refuel Fuel;
     private Coroutine fuelCO;
@@ -43,8 +45,6 @@ public class RocketMovement : MonoBehaviour
 
 	public void GetLeftThrusterInput(InputAction.CallbackContext ctx)
 	{
-        if (!AllowMovement) return;
-
         if (ctx.started)
         {
             horizontal++;
@@ -61,8 +61,6 @@ public class RocketMovement : MonoBehaviour
 
     public void GetRightThrusterInput(InputAction.CallbackContext ctx)
     {
-        if (!AllowMovement) return;
-
         if (ctx.started)
         {
             horizontal--;
@@ -99,7 +97,11 @@ public class RocketMovement : MonoBehaviour
 
     private void ControlThrusters()
     {
-        if (!AllowMovement) return;
+        if (!AllowMovement)
+        {
+            StopFuelConsumption();
+            return;
+        }
 
         if (moveForward > 0 && Fuel.Gas > 0f)
         {
