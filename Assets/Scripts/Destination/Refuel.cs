@@ -15,7 +15,7 @@ public class Refuel : MonoBehaviour
     private void Awake()
     {
         landingHandler = GetComponent<LandingHandler>();
-        Gas = 90f;
+        Gas = 100f;
     }
 
     public void HandleRefueling(InputAction.CallbackContext ctx)
@@ -24,12 +24,14 @@ public class Refuel : MonoBehaviour
 
         if (ctx.started && landingHandler.LandedOn != null && refuelCO == null)
         {
+            Debug.Log("starting refuel");
             refueling = true;
             refuelCO = StartCoroutine(StartRefueling());
             
         }
         else if (ctx.canceled && refueling)
         {
+            Debug.Log("stopping refuel");
             refueling = false;
             StopCoroutine(refuelCO);
             refuelCO = null;
