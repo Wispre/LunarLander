@@ -1061,6 +1061,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Rocket
       objectReference: {fileID: 0}
+    - target: {fileID: 4505065328894021096, guid: 9a7097b3927e6504ea6070da0c26b2de, type: 3}
+      propertyPath: LandingDelay
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4910512933164823795, guid: 9a7097b3927e6504ea6070da0c26b2de, type: 3}
       propertyPath: Destinations
       value: 
