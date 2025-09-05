@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(LandingHandler))]
@@ -37,14 +38,7 @@ public class PassengerPickupHandler : MonoBehaviour
             PassengerPickedUp = null;
         }
     }
-
-    public void Pickup(InputAction.CallbackContext ctx)
-    {
-        if (!ctx.started) return;
-        Pickup();
-    }
-
-    private void Pickup()
+    public void Pickup()
     {
         if (CanPickup())
         {
@@ -53,6 +47,12 @@ public class PassengerPickupHandler : MonoBehaviour
             PassengerPickedUp.EnterShip(transform.position);
             Destinations.Unoccupy(landingHandler.LandedOn);
         }
+    }
+
+    public void Pickup(InputAction.CallbackContext ctx)
+    {
+        if (!ctx.started) return;
+        Pickup();
     }
 
     private bool CanPickup()

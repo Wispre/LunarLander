@@ -35,14 +35,14 @@ public class Passenger : MonoBehaviour
         CanPickup = true;
     }
 
-    public void SubscribeButton()
+    public void SubscribeButton(PassengerPickupHandler pickupHandler)
     {
-        PickupButton.onClick.AddListener(AllowPickup);
+        PickupButton.onClick.AddListener(pickupHandler.Pickup);
     }
 
-    public void UnsubscribeButton()
+    public void UnsubscribeButton(PassengerPickupHandler pickupHandler)
     {
-        PickupButton.onClick.RemoveListener(AllowPickup);
+        PickupButton.onClick.RemoveListener(pickupHandler.Pickup);
     }
 
     public void Arrive(Destination destination, Vector3 landingSpot)
