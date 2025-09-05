@@ -41,14 +41,31 @@ public class PassengerPickupHandler : MonoBehaviour
     public void Pickup(InputAction.CallbackContext ctx)
     {
         if (!ctx.started) return;
-        if (landingHandler.LandedOn == null) return;
-        if (landingHandler.LandedOn.WaitingPassenger == null) return;
-        if (PassengerPickedUp != null) return;
+        Pickup();
+    }
 
-        PassengerPickedUp = landingHandler.LandedOn.WaitingPassenger;
-        rocketMovement.DontUseMoveInputs();
-        PassengerPickedUp.EnterShip(transform.position);
-        
-        Destinations.Unoccupy(landingHandler.LandedOn);
+    private void Pickup()
+    {
+        if (CanPickup())
+        {
+            PassengerPickedUp = landingHandler.LandedOn.WaitingPassenger;
+            rocketMovement.DontUseMoveInputs();
+            PassengerPickedUp.EnterShip(transform.position);
+            Destinations.Unoccupy(landingHandler.LandedOn);
+        }
+    }
+
+    private bool CanPickup()
+    {   /// Can only pickup if
+        /// * Has landed on a destination
+        /// * There is a passenger waiting
+        /// * You are NOT carryinhg someone already
+        /// * Passenger can be picked up
+        if (landingHandler.LandedOn == null) return false;
+        if (landingHandler.LandedOn.WaitingPassenger == null) return false;
+        if (PassengerPickedUp != null) return false;
+        if (!landingHandler.LandedOn.WaitingPassenger.CanPickup) return false;
+
+        return true;
     }
 }

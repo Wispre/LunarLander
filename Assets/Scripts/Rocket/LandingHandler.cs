@@ -12,6 +12,8 @@ public class LandingHandler : MonoBehaviour
     private Rigidbody2D rb;
     private Coroutine LandingCO;
 
+    private Passenger buttonSubbedPassenger;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -30,6 +32,14 @@ public class LandingHandler : MonoBehaviour
         if(LandingCO != null)
         {
             StopCoroutine(LandingCO);
+            
+            if(buttonSubbedPassenger != null)
+            {
+                buttonSubbedPassenger.UnsubscribeButton();
+                buttonSubbedPassenger.AllowPickup(false);
+                buttonSubbedPassenger = null;
+            }
+
             LandedOn = null;
         }
     }
@@ -55,8 +65,15 @@ public class LandingHandler : MonoBehaviour
             yield return null;
         }
 
-
         LandedOn = destination;
+
+        if(LandedOn.WaitingPassenger != null)
+        {
+            LandedOn.WaitingPassenger.AllowPickup(true);
+        }
+        buttonSubbedPassenger = LandedOn.WaitingPassenger;
+        buttonSubbedPassenger.SubscribeButton();
+
         OnLanded?.Invoke(LandedOn);
     }
 

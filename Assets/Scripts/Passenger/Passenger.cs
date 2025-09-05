@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Passenger : MonoBehaviour
 {
@@ -10,11 +12,37 @@ public class Passenger : MonoBehaviour
     public PassengerData Info {  get; private set; }
     public float MoveSpeed;
 
+    [Space(5)]
+    public Button PickupButton;
+    public bool CanPickup { get; private set; } = true;
+
     private Coroutine PickingUpPassengerCO;
 
     public void AddData(PassengerData data)
     {
         this.Info = data;
+    }
+
+    public void AllowPickup(bool allow)
+    {
+        PickupButton.gameObject.SetActive(allow);
+        CanPickup = allow;
+    }
+
+    public void AllowPickup()
+    {
+        PickupButton.gameObject.SetActive(true);
+        CanPickup = true;
+    }
+
+    public void SubscribeButton()
+    {
+        PickupButton.onClick.AddListener(AllowPickup);
+    }
+
+    public void UnsubscribeButton()
+    {
+        PickupButton.onClick.RemoveListener(AllowPickup);
     }
 
     public void Arrive(Destination destination, Vector3 landingSpot)
@@ -27,6 +55,7 @@ public class Passenger : MonoBehaviour
     {
         if (PickingUpPassengerCO != null || !gameObject.activeInHierarchy) return;
 
+        PickupButton.gameObject.SetActive(false);
         PickingUpPassengerCO = StartCoroutine(BeginShipEntering(shipSpot));
     }
 
