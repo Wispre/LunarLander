@@ -43,6 +43,7 @@ public class PassengerSpawner : MonoBehaviour
     {
         Destination targetSpawn = null;
         List<Destination> shrinkingList = new List<Destination>(Destinations.Vacant);
+        shrinkingList.Remove(arrivedAt);
 
         while (targetSpawn == null && shrinkingList.Count > 0)
         {
