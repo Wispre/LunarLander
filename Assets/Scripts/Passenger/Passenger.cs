@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
@@ -13,7 +14,9 @@ public class Passenger : MonoBehaviour
     public float MoveSpeed;
 
     [Space(5)]
+    [Header("UI")]
     public Button PickupButton;
+    public TMP_Text FareText;
     public bool CanPickup { get; private set; } = true;
 
     private Coroutine PickingUpPassengerCO;
@@ -21,6 +24,7 @@ public class Passenger : MonoBehaviour
     public void AddData(PassengerData data)
     {
         this.Info = data;
+        FareText.text = "$" + Mathf.CeilToInt(Info.Fare).ToString();
     }
 
     public void AllowPickup(bool allow)
