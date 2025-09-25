@@ -1,6 +1,7 @@
 using UnityEngine;
 
-public class TipTrait: MonoBehaviour
+public class TipTrait: ScriptableObject
 {
-    
+    public string TraitName;
+
 }
