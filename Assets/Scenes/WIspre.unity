@@ -2696,14 +2696,54 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6855081851660739215, guid: 4c76793263923da4790bac513ceb007f, type: 3}
+      propertyPath: TipTraitsManager
+      value: 
+      objectReference: {fileID: 1557242717805376211}
+    - target: {fileID: 6855081851660739215, guid: 4c76793263923da4790bac513ceb007f, type: 3}
       propertyPath: destinationHolder
       value: 
       objectReference: {fileID: 1064070006}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5070380891907922566, guid: 4c76793263923da4790bac513ceb007f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1557242717805376210}
+    - targetCorrespondingSourceObject: {fileID: 5070380891907922566, guid: 4c76793263923da4790bac513ceb007f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1557242717805376211}
   m_SourcePrefab: {fileID: 100100000, guid: 4c76793263923da4790bac513ceb007f, type: 3}
+--- !u!1 &1557242717805376209 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5070380891907922566, guid: 4c76793263923da4790bac513ceb007f, type: 3}
+  m_PrefabInstance: {fileID: 1557242717805376208}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1557242717805376210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1557242717805376209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f8ba8e391156bf448651c5859fe8122, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1557242717805376211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1557242717805376209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ad7df999272ed044854a056ca074646, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  TipDependencies: {fileID: 1557242717805376210}
 --- !u!1001 &1980514781079736164
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -1,5 +1,3 @@
-using System;
-
 public interface ITipTrait
 {
     public void Setup(TipTraitDependencies dependencies);
@@ -7,4 +5,5 @@ public interface ITipTrait
     public void Deactivate();
     public bool IsCompleted();
     public int GetFareBonus();
+    public void Reset();
 }

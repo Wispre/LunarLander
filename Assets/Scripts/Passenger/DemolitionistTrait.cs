@@ -11,16 +11,18 @@ public class DemolitionistTrait : ITipTrait
     public void Setup(TipTraitDependencies dependencies)
     {
         this.dependencies = dependencies;
-        Activate();
     }
     public void Activate()
     {
         dependencies.OnShipTookDamage += CheckCollision;
+
+        Debug.Log($"Activated trait {this.GetType()}");
     }
 
     public void Deactivate()
     {
         dependencies.OnShipTookDamage -= CheckCollision;
+        Reset();
     }
     private void CheckCollision(int amount)
     {
@@ -38,5 +40,11 @@ public class DemolitionistTrait : ITipTrait
     public int GetFareBonus()
     {
         return fareBonus;
+    }
+
+    public void Reset()
+    {
+        isComplete = false;
+        fareBonus = 0;
     }
 }
