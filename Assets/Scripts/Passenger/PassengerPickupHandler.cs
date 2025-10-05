@@ -7,6 +7,7 @@ public class PassengerPickupHandler : MonoBehaviour
 {
     public Passenger PassengerPickedUp {  get; private set; }
     public DestinationsHolder Destinations;
+    public TraitManager TraitsManager;
 
     private RocketMovement rocketMovement;
     private LandingHandler landingHandler;
@@ -46,6 +47,7 @@ public class PassengerPickupHandler : MonoBehaviour
             rocketMovement.DontUseMoveInputs();
             PassengerPickedUp.EnterShip(transform.position);
             Destinations.Unoccupy(landingHandler.LandedOn);
+            PassengerPickedUp.Info.Trait.Activate();
         }
     }
 

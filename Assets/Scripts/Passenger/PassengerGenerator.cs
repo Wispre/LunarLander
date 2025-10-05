@@ -5,13 +5,12 @@ using UnityEngine;
 public class PassengerGenerator : MonoBehaviour
 {
     public List<PassengerVisuals> Visuals = new();
-    public List<TipTrait> TipTraits = new();
+    public TraitManager TipTraitsManager;
     [Header("Landing Spots")]
     public DestinationsHolder destinationHolder;
-    [Space(5)]
+    [Space(10)]
     public FareCalculator Calculator;
 
-    [Space(5)]
     [Min(0)]
     public int TipPerUnit;
 
@@ -26,7 +25,7 @@ public class PassengerGenerator : MonoBehaviour
     {
         PassengerVisuals visual = Visuals.GetRandom();
         Destination destination = GetTargetDestination(Spawn);
-        TipTrait trait = TipTraits.GetRandom();
+        ITipTrait trait = TipTraitsManager.GetRandomTrait();
         float fare = GenerateFare(Spawn, destination);
 
         return new PassengerData(visual, destination, Spawn, trait, fare);

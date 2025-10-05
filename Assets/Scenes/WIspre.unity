@@ -271,6 +271,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -292,6 +294,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: -98
@@ -628,6 +631,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -649,6 +654,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
@@ -763,6 +769,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -784,6 +792,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
@@ -862,7 +871,6 @@ MonoBehaviour:
   m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
   m_RequiresDepthTexture: 0
   m_RequiresColorTexture: 0
-  m_Version: 2
   m_TaaSettings:
     m_Quality: 3
     m_FrameInfluence: 0.1
@@ -870,6 +878,7 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
+  m_Version: 2
 --- !u!20 &519420031
 Camera:
   m_ObjectHideFlags: 0
@@ -1073,6 +1082,10 @@ PrefabInstance:
       propertyPath: Speed
       value: 5
       objectReference: {fileID: 0}
+    - target: {fileID: 7919504438008027846, guid: 9a7097b3927e6504ea6070da0c26b2de, type: 3}
+      propertyPath: Stats
+      value: 
+      objectReference: {fileID: 1336613399}
     - target: {fileID: 8454622364164319166, guid: 9a7097b3927e6504ea6070da0c26b2de, type: 3}
       propertyPath: m_LocalPosition.x
       value: -10.961
@@ -1116,7 +1129,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2159749650029277374, guid: 9a7097b3927e6504ea6070da0c26b2de, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1336613399}
   m_SourcePrefab: {fileID: 100100000, guid: 9a7097b3927e6504ea6070da0c26b2de, type: 3}
 --- !u!1 &561870695
 GameObject:
@@ -1189,6 +1205,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1210,6 +1228,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: -100
@@ -1353,6 +1372,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fae5074a9a4bc74881760cc4e6d8315, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &760400597 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2159749650029277374, guid: 9a7097b3927e6504ea6070da0c26b2de, type: 3}
+  m_PrefabInstance: {fileID: 561080978}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &772974095 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1051602353945131794, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
@@ -1426,6 +1450,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1447,6 +1473,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
@@ -1513,6 +1540,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1534,6 +1563,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: -99
@@ -1723,6 +1753,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -1744,6 +1776,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
@@ -1794,7 +1827,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1614557756347595774, guid: 9a7097b3927e6504ea6070da0c26b2de, type: 3}
   m_PrefabInstance: {fileID: 561080978}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 760400597}
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
@@ -1805,7 +1838,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7919504438008027846, guid: 9a7097b3927e6504ea6070da0c26b2de, type: 3}
   m_PrefabInstance: {fileID: 561080978}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 760400597}
   m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 612f824266cb284458d8a197f19af643, type: 3}
@@ -1821,6 +1854,21 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8454622364164319166, guid: 9a7097b3927e6504ea6070da0c26b2de, type: 3}
   m_PrefabInstance: {fileID: 561080978}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1336613399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 760400597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acfb1d3c74185ec4c8dfc5297b52e7a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  StartingHealth: 100
+  RefuelSpeed: 5
+  StartingGasCapacity: 0
 --- !u!225 &1429417356 stripped
 CanvasGroup:
   m_CorrespondingSourceObject: {fileID: 3778509905682215243, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
@@ -2191,6 +2239,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -2212,6 +2262,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
@@ -2278,6 +2329,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -2299,6 +2352,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: -97
@@ -2529,6 +2583,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -2550,6 +2606,7 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
@@ -2696,14 +2753,54 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6855081851660739215, guid: 4c76793263923da4790bac513ceb007f, type: 3}
+      propertyPath: TipTraitsManager
+      value: 
+      objectReference: {fileID: 1557242717805376211}
+    - target: {fileID: 6855081851660739215, guid: 4c76793263923da4790bac513ceb007f, type: 3}
       propertyPath: destinationHolder
       value: 
       objectReference: {fileID: 1064070006}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5070380891907922566, guid: 4c76793263923da4790bac513ceb007f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1557242717805376210}
+    - targetCorrespondingSourceObject: {fileID: 5070380891907922566, guid: 4c76793263923da4790bac513ceb007f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1557242717805376211}
   m_SourcePrefab: {fileID: 100100000, guid: 4c76793263923da4790bac513ceb007f, type: 3}
+--- !u!1 &1557242717805376209 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5070380891907922566, guid: 4c76793263923da4790bac513ceb007f, type: 3}
+  m_PrefabInstance: {fileID: 1557242717805376208}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1557242717805376210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1557242717805376209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4f8ba8e391156bf448651c5859fe8122, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1557242717805376211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1557242717805376209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2ad7df999272ed044854a056ca074646, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  TipDependencies: {fileID: 1557242717805376210}
 --- !u!1001 &1980514781079736164
 PrefabInstance:
   m_ObjectHideFlags: 0
