@@ -26,6 +26,7 @@ public class RocketMovement : MonoBehaviour
 
 	private Rigidbody2D rb;
     private Refuel Fuel;
+    private RocketStats stats;
     private Coroutine fuelCO;
     
     public void UseMoveInputs()
@@ -173,6 +174,7 @@ public class RocketMovement : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         Fuel = GetComponent<Refuel>();
+        stats = GetComponent<RocketStats>();
     }
 
     private void OnEnable()
