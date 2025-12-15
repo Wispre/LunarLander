@@ -28,8 +28,6 @@ public class PassengerSpawner : MonoBehaviour
         {
             var destination = Destinations.PickupLocations[i];
             var passenger = Instantiate(PassengerPrefab, destination.SpawnPoint.position, Quaternion.identity);
-            /*var passData = PassGenerator.GenerateData(destination);
-            passenger.AddData(passData);*/
             GivePassengerData(destination, passenger);
 
             passengers.Add(passenger);
@@ -46,14 +44,6 @@ public class PassengerSpawner : MonoBehaviour
         List<Destination> shrinkingList = new List<Destination>(Destinations.PickupLocations);
 
         shrinkingList.Remove(arrivedAt);
-
-        string thing = string.Empty;
-
-        foreach (Destination dest in shrinkingList)
-        {
-            thing += " " + dest.DestinationName;
-        }
-        Debug.Log($"arrived at: {arrivedAt.DestinationName}     choosing between: {thing}");
 
         while (targetSpawn == null && shrinkingList.Count > 0)
         {
