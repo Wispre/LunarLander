@@ -4,14 +4,14 @@ using UnityEngine;
 public class DestinationsHolder : MonoBehaviour
 {
     public Destination Home;
-    public List<Destination> Locations;
+    public List<Destination> PickupLocations;
 
     public List<Destination> Occupied { get; private set; } = new();
     public List<Destination> Vacant { get; private set; } = new();
 
     private void Awake()
     {
-        Vacant = new List<Destination>(Locations);
+        Vacant = new List<Destination>(PickupLocations);
     }
 
     public bool DestinationIsVacant(Destination destination)

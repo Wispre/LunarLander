@@ -18,7 +18,7 @@ public class PassengerGenerator : MonoBehaviour
 
     private void Awake()
     {
-        destinationsListCopy = new List<Destination>(destinationHolder.Locations);
+        destinationsListCopy = new List<Destination>(destinationHolder.PickupLocations);
     }
 
     public PassengerData GenerateData(Destination Spawn)

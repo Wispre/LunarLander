@@ -1633,7 +1633,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Home: {fileID: 1432365650}
-  Locations:
+  PickupLocations:
   - {fileID: 190576317}
   - {fileID: 907360214}
   - {fileID: 1288835648}
@@ -2408,7 +2408,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1220946913103427122, guid: 45b7db31f3a04fc4b874fab6c57ee26c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 3.5
+      value: 3.63
       objectReference: {fileID: 0}
     - target: {fileID: 1220946913103427122, guid: 45b7db31f3a04fc4b874fab6c57ee26c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2453,6 +2453,10 @@ PrefabInstance:
     - target: {fileID: 4670629828143333448, guid: 45b7db31f3a04fc4b874fab6c57ee26c, type: 3}
       propertyPath: m_Name
       value: Destination Red
+      objectReference: {fileID: 0}
+    - target: {fileID: 5336902228357333274, guid: 45b7db31f3a04fc4b874fab6c57ee26c, type: 3}
+      propertyPath: DestinationName
+      value: <Color="Red"> Red </Color>
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2906,6 +2910,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Destination Blue
       objectReference: {fileID: 0}
+    - target: {fileID: 3513848024560204074, guid: 44e6be4008bd4484b8ca4fb62d762952, type: 3}
+      propertyPath: DestinationName
+      value: <Color="Blue"> Blue </Color>
+      objectReference: {fileID: 0}
     - target: {fileID: 8487820314640398953, guid: 44e6be4008bd4484b8ca4fb62d762952, type: 3}
       propertyPath: m_LocalPosition.x
       value: -12.24
@@ -3144,6 +3152,10 @@ PrefabInstance:
     - target: {fileID: 4670629828143333448, guid: 45b7db31f3a04fc4b874fab6c57ee26c, type: 3}
       propertyPath: m_Name
       value: Destination Green
+      objectReference: {fileID: 0}
+    - target: {fileID: 5336902228357333274, guid: 45b7db31f3a04fc4b874fab6c57ee26c, type: 3}
+      propertyPath: DestinationName
+      value: <Color="Green"> Green </Color>
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

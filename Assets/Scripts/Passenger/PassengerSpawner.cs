@@ -24,12 +24,13 @@ public class PassengerSpawner : MonoBehaviour
 
     private void Start()
     {
-        for(int i = 0; i < Destinations.Locations.Count; i++)
+        for(int i = 0; i < Destinations.PickupLocations.Count; i++)
         {
-            var destination = Destinations.Locations[i];
+            var destination = Destinations.PickupLocations[i];
             var passenger = Instantiate(PassengerPrefab, destination.SpawnPoint.position, Quaternion.identity);
-            var passData = PassGenerator.GenerateData(destination);
-            passenger.AddData(passData);
+            /*var passData = PassGenerator.GenerateData(destination);
+            passenger.AddData(passData);*/
+            GivePassengerData(destination, passenger);
 
             passengers.Add(passenger);
             if (Destinations.DestinationIsVacant(destination))
@@ -42,27 +43,48 @@ public class PassengerSpawner : MonoBehaviour
     private void SpawnPassenger(Destination arrivedAt, Passenger passenger)
     {
         Destination targetSpawn = null;
-        List<Destination> shrinkingList = new List<Destination>(Destinations.Vacant);
+        List<Destination> shrinkingList = new List<Destination>(Destinations.PickupLocations);
+
         shrinkingList.Remove(arrivedAt);
+
+        string thing = string.Empty;
+
+        foreach (Destination dest in shrinkingList)
+        {
+            thing += " " + dest.DestinationName;
+        }
+        Debug.Log($"arrived at: {arrivedAt.DestinationName}     choosing between: {thing}");
 
         while (targetSpawn == null && shrinkingList.Count > 0)
         {
             var testSpawnSpot = shrinkingList.GetRandomObjectAndShorterList(out shrinkingList);
-
             var passengerPos = passenger.gameObject.transform.position;
             var testSpawnPos = testSpawnSpot.transform.position;
 
             if (Vector3.Distance(passengerPos, testSpawnPos) >= MinSpawnDistance && testSpawnSpot.WaitingPassenger == null)
             {
+                SpawnInFarVacantLocation(testSpawnSpot, targetSpawn, passenger);
                 targetSpawn = testSpawnSpot;
-                passenger.gameObject.SetActive(true);
-                passenger.transform.position = targetSpawn.SpawnPoint.position;
-                if (Destinations.DestinationIsVacant(targetSpawn))
-                {
-                    Destinations.Occupy(targetSpawn, passenger);
-                }
+
+                GivePassengerData(targetSpawn, passenger);
             }
         }
     }
 
+    private void SpawnInFarVacantLocation(Destination testSpawnSpot, Destination targetSpawn, Passenger passenger)
+    {
+        targetSpawn = testSpawnSpot;
+        passenger.gameObject.SetActive(true);
+        passenger.transform.position = targetSpawn.SpawnPoint.position;
+        if (Destinations.DestinationIsVacant(targetSpawn))
+        {
+            Destinations.Occupy(targetSpawn, passenger);
+        }
+    }
+
+    private void GivePassengerData(Destination current, Passenger passenger)
+    {
+        var passData = PassGenerator.GenerateData(current);
+        passenger.AddData(passData);
+    }
 }
