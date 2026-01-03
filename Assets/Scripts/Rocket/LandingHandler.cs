@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class LandingHandler : MonoBehaviour
 {
+    public static LandingHandler Instance;
+
     public event Action<Destination> OnLanded;
 
     public float LandingDelay;
@@ -15,14 +17,33 @@ public class LandingHandler : MonoBehaviour
     private Passenger buttonSubbedPassenger;
     private PassengerPickupHandler pickupHandler;
 
+    private float collidedTooHardValue = 0.04f;
+    private float maxCollisionValueForMaxDamage = 1f;
+
+    private float minDamagaeFromHardHit = 1f;
+    private float maxDamageFromHardHit = 10f;
+
     private void Awake()
     {
+        Instance = this;
+
         rb = GetComponent<Rigidbody2D>();
         pickupHandler = GetComponent<PassengerPickupHandler>();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        Debug.Log(rb.linearVelocity.magnitude);
+
+        var collissionMagnitude = rb.linearVelocity.magnitude;
+        if (collissionMagnitude >= collidedTooHardValue)
+        {
+            float t = Mathf.InverseLerp(collidedTooHardValue, maxCollisionValueForMaxDamage, collissionMagnitude);
+            var damageTaken = Mathf.Lerp(minDamagaeFromHardHit, maxDamageFromHardHit, t);
+
+            RocketStats.Instance.LoseHealth((int)damageTaken);
+        }
+
         if(collision.collider.gameObject.TryGetComponent<Destination>(out Destination destinationLandedOn))
         {
             LandingCO = StartCoroutine(CheckIfLanded(destinationLandedOn));

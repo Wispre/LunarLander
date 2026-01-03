@@ -22,8 +22,6 @@ public class RocketMovement : MonoBehaviour
 	private float horizontal;
 	private int moveForward;
 
-    private bool fuelConsumptionPaused;
-
 	private Rigidbody2D rb;
     private Refuel Fuel;
     private RocketStats stats;
