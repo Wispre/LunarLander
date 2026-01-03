@@ -3,8 +3,10 @@ using UnityEngine;
 
 public class RocketStats : MonoBehaviour
 {
+    public static RocketStats Instance;
+
     public event Action OnHealthDepleted;
-    public event Action<int> OnLostHealth;
+    public event Action<float> OnLostHealthNormalized;
     public event Action<int> OnHealthRestored;
     [Header("Health")]
     [Min(1)]
@@ -34,11 +36,12 @@ public class RocketStats : MonoBehaviour
         if(CurrentHealth <= 0)
         {
             CurrentHealth = 0;
+            OnLostHealthNormalized?.Invoke((float)CurrentHealth / (float)MaxHealth);
             OnHealthDepleted?.Invoke();
         }
         else
         {
-            OnLostHealth?.Invoke(amount);
+            OnLostHealthNormalized?.Invoke((float)CurrentHealth / (float)MaxHealth);
         }
     }
 
@@ -95,6 +98,8 @@ public class RocketStats : MonoBehaviour
 
     private void Awake()
     {
+        Instance = this;
+
         MaxHealth = StartingHealth;
         CurrentHealth = MaxHealth;
         gasCapacity = StartingGasCapacity;

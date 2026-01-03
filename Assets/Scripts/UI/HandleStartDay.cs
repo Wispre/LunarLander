@@ -10,6 +10,7 @@ public class HandleStartDay : MonoBehaviour
 	public PlayerInput PlayerIn;
 	public GameTimer timer;
 	public GameObject MenuCanvas;
+	public GameObject GameplayCanvas;
 
     private void Awake()
     {
@@ -39,5 +40,6 @@ public class HandleStartDay : MonoBehaviour
         PlayerRB.bodyType = RigidbodyType2D.Dynamic;
 		Movement.enabled = true;
 		PlayerIn.enabled = true;
+		GameplayCanvas.SetActive(true);
 	}
 }
