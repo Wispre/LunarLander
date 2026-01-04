@@ -8,6 +8,7 @@ public class HandleEndGame : MonoBehaviour
 	public PlayerInput PlayerIn;
     public GameObject InputCanvas;
     public GameTimer Timer;
+    [SerializeField] private GameObject EndGameUI;
 
     [Space(10)]
     public GameObject EndGameCanvas;
@@ -15,6 +16,16 @@ public class HandleEndGame : MonoBehaviour
     private void Awake()
     {
         EndGameCanvas.SetActive(false);
+    }
+
+    private void Start()
+    {
+        RocketStats.Instance.OnHealthDepleted += RocketStats_OnHealthDepleted;
+    }
+
+    private void RocketStats_OnHealthDepleted()
+    {
+        ShowEndGame();
     }
 
     private void OnEnable()
@@ -33,6 +44,10 @@ public class HandleEndGame : MonoBehaviour
         PlayerRB.bodyType = RigidbodyType2D.Kinematic;
         Movement.enabled = false;
         PlayerIn.enabled = false;
+        PlayerRB.gameObject.SetActive(false);
+
         InputCanvas.SetActive(false);
+        EndGameUI.SetActive(true);
+        
     }
 }

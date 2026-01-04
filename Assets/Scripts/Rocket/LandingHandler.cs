@@ -20,8 +20,8 @@ public class LandingHandler : MonoBehaviour
     private float collidedTooHardValue = 0.04f;
     private float maxCollisionValueForMaxDamage = 1f;
 
-    private float minDamagaeFromHardHit = 1f;
-    private float maxDamageFromHardHit = 10f;
+    private float minDamagaeFromHardHit = 20f;
+    private float maxDamageFromHardHit = 50f;
 
     private void Awake()
     {

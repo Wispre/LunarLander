@@ -183,5 +183,11 @@ public class RocketMovement : MonoBehaviour
     private void OnDisable()
     {
         Passenger.OnPassengerEnterShip -= UseMoveInputs;
+
+        AllowMovement = false;
+        horizontal = 0;
+        moveForward = 0;
+
+        StopAllCoroutines();
     }
 }
