@@ -23,6 +23,10 @@ public class LandingHandler : MonoBehaviour
     private float minDamagaeFromHardHit = 20f;
     private float maxDamageFromHardHit = 50f;
 
+    private bool canTakeHardHitDamage = true;
+    private float delayBetweenHardCollision = 1f;
+    private Coroutine damageImmuneCO;
+
     private void Awake()
     {
         Instance = this;
@@ -36,8 +40,10 @@ public class LandingHandler : MonoBehaviour
         Debug.Log(rb.linearVelocity.magnitude);
 
         var collissionMagnitude = rb.linearVelocity.magnitude;
-        if (collissionMagnitude >= collidedTooHardValue)
+        if (collissionMagnitude >= collidedTooHardValue && canTakeHardHitDamage)
         {
+            damageImmuneCO = StartCoroutine(StartHardHitTimer());
+
             float t = Mathf.InverseLerp(collidedTooHardValue, maxCollisionValueForMaxDamage, collissionMagnitude);
             var damageTaken = Mathf.Lerp(minDamagaeFromHardHit, maxDamageFromHardHit, t);
 
@@ -110,5 +116,20 @@ public class LandingHandler : MonoBehaviour
         {
             return false;
         }
+    }
+
+    private IEnumerator StartHardHitTimer()
+    {
+        var timer = 0f;
+        canTakeHardHitDamage = false;
+
+        while (timer < delayBetweenHardCollision)
+        {
+            timer += Time.deltaTime;
+            yield return null;
+        }
+
+        canTakeHardHitDamage = true;
+        damageImmuneCO = null;
     }
 }
