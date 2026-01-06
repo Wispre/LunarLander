@@ -8,22 +8,16 @@ public class RocketStats : MonoBehaviour
     public event Action OnHealthDepleted;
     public event Action<float> OnLostHealthNormalized;
     public event Action<int> OnHealthRestored;
-    [Header("Health")]
-    [Min(1)]
-    public int StartingHealth = 100;
-    public int MaxHealth {  get; private set; }
-    public int CurrentHealth { get; private set; }
-
     public event Action<float> OnRefuelGas;
     public event Action<float> OnGasUsed;
     public event Action OnGasDepleted;
-    [Header("Gas")]
-    [Min(0)]
-    public float RefuelSpeed;
-    [Min(50)]
-    public float StartingGasCapacity;
-    private float gasCapacity;
-    private float gas;
+
+    [SerializeField] private BaseRocketStats baseStats;
+
+    public int MaxHealth {  get; private set; }
+    public int CurrentHealth { get; private set; }
+    public float GasCapacity { get; private set; }
+    public float Gas { get; private set; }
 
     public void LoseHealth(int amount)
     {
@@ -63,15 +57,15 @@ public class RocketStats : MonoBehaviour
 
     public void AddGas(int amount)
     {
-        if (gas == gasCapacity) return;
+        if (Gas == GasCapacity) return;
 
         amount = Mathf.Abs(amount);
 
-        gas += amount;
+        Gas += amount;
 
-        if(gas > gasCapacity)
+        if(Gas > GasCapacity)
         {
-            gas = gasCapacity;
+            Gas = GasCapacity;
         }
 
         OnRefuelGas?.Invoke(amount);
@@ -79,15 +73,15 @@ public class RocketStats : MonoBehaviour
 
     public void DepleteGas(int amount)
     {
-        if (gas == 0) return;
+        if (Gas == 0) return;
 
         amount = Mathf.Abs(amount);
 
-        gas -= amount;
+        Gas -= amount;
 
-        if (gas < 0)
+        if (Gas < 0)
         {
-            gas = 0;
+            Gas = 0;
             OnGasDepleted?.Invoke();
         }
         else
@@ -100,9 +94,9 @@ public class RocketStats : MonoBehaviour
     {
         Instance = this;
 
-        MaxHealth = StartingHealth;
+        MaxHealth = baseStats.MaxHealh;
         CurrentHealth = MaxHealth;
-        gasCapacity = StartingGasCapacity;
-        gas = gasCapacity;
+        GasCapacity = baseStats.GasCapacity;
+        Gas = GasCapacity;
     }
 }

@@ -1909,9 +1909,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: acfb1d3c74185ec4c8dfc5297b52e7a2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  StartingHealth: 100
-  RefuelSpeed: 5
-  StartingGasCapacity: 0
+  baseStats: {fileID: 11400000, guid: 0c79f7fc28f5a7e468e8fef695e18175, type: 2}
 --- !u!225 &1429417356 stripped
 CanvasGroup:
   m_CorrespondingSourceObject: {fileID: 3778509905682215243, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}

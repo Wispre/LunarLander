@@ -25,7 +25,6 @@ public class LandingHandler : MonoBehaviour
 
     private bool canTakeHardHitDamage = true;
     private float delayBetweenHardCollision = 1f;
-    private Coroutine damageImmuneCO;
 
     private void Awake()
     {
@@ -42,13 +41,15 @@ public class LandingHandler : MonoBehaviour
         var collissionMagnitude = rb.linearVelocity.magnitude;
         if (collissionMagnitude >= collidedTooHardValue && canTakeHardHitDamage)
         {
-            damageImmuneCO = StartCoroutine(StartHardHitTimer());
+            StartCoroutine(StartHardHitTimer());
 
             float t = Mathf.InverseLerp(collidedTooHardValue, maxCollisionValueForMaxDamage, collissionMagnitude);
             var damageTaken = Mathf.Lerp(minDamagaeFromHardHit, maxDamageFromHardHit, t);
 
             RocketStats.Instance.LoseHealth((int)damageTaken);
         }
+
+        if (gameObject.activeInHierarchy) return;
 
         if(collision.collider.gameObject.TryGetComponent<Destination>(out Destination destinationLandedOn))
         {
@@ -130,6 +131,5 @@ public class LandingHandler : MonoBehaviour
         }
 
         canTakeHardHitDamage = true;
-        damageImmuneCO = null;
     }
 }
