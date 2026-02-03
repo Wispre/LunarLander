@@ -4,12 +4,7 @@ using UnityEngine;
 
 public class LandingHandler : MonoBehaviour
 {
-    public static LandingHandler Instance;
-
-    public event Action<Destination> OnLanded;
-
     public float LandingDelay;
-    public Destination LandedOn { get; private set; }
 
     private Rigidbody2D rb;
     private Coroutine LandingCO;
@@ -28,16 +23,12 @@ public class LandingHandler : MonoBehaviour
 
     private void Awake()
     {
-        Instance = this;
-
         rb = GetComponent<Rigidbody2D>();
         pickupHandler = GetComponent<PassengerPickupHandler>();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        Debug.Log(rb.linearVelocity.magnitude);
-
         var collissionMagnitude = rb.linearVelocity.magnitude;
         if (collissionMagnitude >= collidedTooHardValue && canTakeHardHitDamage)
         {
@@ -45,16 +36,9 @@ public class LandingHandler : MonoBehaviour
 
             float t = Mathf.InverseLerp(collidedTooHardValue, maxCollisionValueForMaxDamage, collissionMagnitude);
             var damageTaken = Mathf.Lerp(minDamagaeFromHardHit, maxDamageFromHardHit, t);
-
-            RocketStats.Instance.LoseHealth((int)damageTaken);
         }
 
         if (gameObject.activeInHierarchy) return;
-
-        if(collision.collider.gameObject.TryGetComponent<Destination>(out Destination destinationLandedOn))
-        {
-            LandingCO = StartCoroutine(CheckIfLanded(destinationLandedOn));
-        }
     }
 
     private void OnCollisionExit2D(Collision2D collision)
@@ -69,53 +53,6 @@ public class LandingHandler : MonoBehaviour
                 buttonSubbedPassenger.AllowPickup(false);
                 buttonSubbedPassenger = null;
             }
-
-            LandedOn = null;
-        }
-    }
-
-    private IEnumerator CheckIfLanded(Destination destination)
-    {
-        var timer = LandingDelay;
-
-        while(timer > 0f)
-        {
-            if (rb.linearVelocity.magnitude < 0.001f)
-            {
-                if (RightSideUpCheck())
-                {
-                    timer -= Time.deltaTime;
-                }
-                else
-                {
-                    timer = LandingDelay;
-                }
-            }
-
-            yield return null;
-        }
-
-        LandedOn = destination;
-
-        if(LandedOn.WaitingPassenger != null)
-        {
-            LandedOn.WaitingPassenger.AllowPickup(true);
-            buttonSubbedPassenger = LandedOn.WaitingPassenger;
-            buttonSubbedPassenger.SubscribeButton(pickupHandler);
-        }
-
-        OnLanded?.Invoke(LandedOn);
-    }
-
-    private bool RightSideUpCheck()
-    {
-        if (transform.rotation.z > -1f && transform.rotation.z < 1f)
-        {
-            return true;
-        }
-        else
-        {
-            return false;
         }
     }
 

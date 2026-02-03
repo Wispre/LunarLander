@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,10 +12,17 @@ public class HandleStartDay : MonoBehaviour
 	public GameTimer timer;
 	public GameObject MenuCanvas;
 	public GameObject GameplayCanvas;
+	public CinemachineCamera cam;
 
     private void Awake()
     {
         MenuCanvas.SetActive(true);
+    }
+
+    private void Start()
+    {
+		StartDay();
+		cam.Priority = 10;
     }
 
     public void StartDay()

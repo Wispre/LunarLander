@@ -18,11 +18,6 @@ public class HandleEndGame : MonoBehaviour
         EndGameCanvas.SetActive(false);
     }
 
-    private void Start()
-    {
-        RocketStats.Instance.OnHealthDepleted += RocketStats_OnHealthDepleted;
-    }
-
     private void RocketStats_OnHealthDepleted()
     {
         ShowEndGame();

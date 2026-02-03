@@ -9,22 +9,10 @@ public class PassengerPickupHandler : MonoBehaviour
     public TraitManager TraitsManager;
 
     private RocketMovement rocketMovement;
-    private LandingHandler landingHandler;
 
     private void Awake()
     {
         rocketMovement = GetComponent<RocketMovement>();
-        landingHandler = GetComponent<LandingHandler>();
-    }
-
-    private void OnEnable()
-    {
-        landingHandler.OnLanded += Landing;
-    }
-
-    private void OnDisable()
-    {
-        landingHandler.OnLanded -= Landing;
     }
 
     private void Landing(Destination destination)
@@ -42,10 +30,8 @@ public class PassengerPickupHandler : MonoBehaviour
     {
         if (CanPickup())
         {
-            PassengerPickedUp = landingHandler.LandedOn.WaitingPassenger;
             rocketMovement.DontUseMoveInputs();
             PassengerPickedUp.EnterShip(transform.position);
-            Destinations.Unoccupy(landingHandler.LandedOn);
             PassengerPickedUp.Info.Trait.Activate();
         }
     }
@@ -57,15 +43,8 @@ public class PassengerPickupHandler : MonoBehaviour
     }
 
     private bool CanPickup()
-    {   /// Can only pickup if
-        /// * Has landed on a destination
-        /// * There is a passenger waiting
-        /// * You are NOT carryinhg someone already
-        /// * Passenger can be picked up
-        if (landingHandler.LandedOn == null) return false;
-        if (landingHandler.LandedOn.WaitingPassenger == null) return false;
+    {   
         if (PassengerPickedUp != null) return false;
-        if (!landingHandler.LandedOn.WaitingPassenger.CanPickup) return false;
 
         return true;
     }

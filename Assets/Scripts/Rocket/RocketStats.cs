@@ -3,8 +3,6 @@ using UnityEngine;
 
 public class RocketStats : MonoBehaviour
 {
-    public static RocketStats Instance;
-
     public event Action OnHealthDepleted;
     public event Action<float> OnLostHealthNormalized;
     public event Action<int> OnHealthRestored;
@@ -92,8 +90,6 @@ public class RocketStats : MonoBehaviour
 
     private void Awake()
     {
-        Instance = this;
-
         MaxHealth = baseStats.MaxHealh;
         CurrentHealth = MaxHealth;
         GasCapacity = baseStats.GasCapacity;

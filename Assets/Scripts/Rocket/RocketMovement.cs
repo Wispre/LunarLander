@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -23,7 +22,6 @@ public class RocketMovement : MonoBehaviour
 	private int moveForward;
 
 	private Rigidbody2D rb;
-    private Refuel Fuel;
     private RocketStats stats;
     private Coroutine fuelCO;
     
@@ -102,9 +100,8 @@ public class RocketMovement : MonoBehaviour
             return;
         }
 
-        if (moveForward > 0 && Fuel.Gas > 0f)
+        if (moveForward > 0)
         {
-            StartFuelComsumption();
             if (horizontal < 0)
             {
                 if (InverseControls)
@@ -140,16 +137,6 @@ public class RocketMovement : MonoBehaviour
         }
     }
 
-    private void StartFuelComsumption()
-    {
-        if (!AllowMovement) return;
-
-        if(fuelCO == null)
-        {
-            fuelCO = StartCoroutine(UseFuel());
-        }
-    }
-
     private void StopFuelConsumption()
     {
         if(fuelCO != null)
@@ -159,19 +146,9 @@ public class RocketMovement : MonoBehaviour
         }
     }
 
-    private IEnumerator UseFuel()
-    {
-        while(Fuel.Gas > 0f)
-        {
-            Fuel.Gas -= Time.deltaTime;
-            yield return null;
-        }
-    }
-
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        Fuel = GetComponent<Refuel>();
         stats = GetComponent<RocketStats>();
     }
 

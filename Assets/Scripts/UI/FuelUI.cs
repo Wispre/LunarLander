@@ -11,9 +11,4 @@ public class FuelUI : MonoBehaviour
     {
         fuel = GetComponent<Refuel>();
     }
-
-    private void Update()
-    {
-        text.text = fuel.Gas.ToString("F0") + "%";
-    }
 }
