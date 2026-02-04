@@ -46,8 +46,8 @@ public class Destination : MonoBehaviour
         {
             StopAllCoroutines();
             rocket = null;
-            OnLeft?.Invoke();
             Debug.Log($"Left {this.gameObject.name}");
+            OnLeft?.Invoke();
         }
     }
 
