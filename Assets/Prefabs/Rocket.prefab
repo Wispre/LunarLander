@@ -5276,12 +5276,8 @@ GameObject:
   - component: {fileID: 4355638011509146497}
   - component: {fileID: 7919504438008027846}
   - component: {fileID: 1614557756347595774}
-  - component: {fileID: 8114978004404361855}
   - component: {fileID: 6224687262781142508}
-  - component: {fileID: 4505065328894021096}
-  - component: {fileID: 4910512933164823795}
-  - component: {fileID: 1440823064287374907}
-  - component: {fileID: 5607980126111388193}
+  - component: {fileID: 4913651571700081046}
   m_Layer: 0
   m_Name: Rocket
   m_TagString: Player
@@ -5379,7 +5375,7 @@ MonoBehaviour:
   m_ActionEvents:
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4910512933164823795}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: PassengerPickupHandler, Assembly-CSharp
         m_MethodName: Pickup
         m_Mode: 0
@@ -5486,18 +5482,6 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
---- !u!114 &8114978004404361855
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2159749650029277374}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: af54b1ee7c138d648947907ff1ce3abf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &6224687262781142508
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5510,7 +5494,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bdc6891ef94351d4a94bb165a6eefc4a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &4505065328894021096
+--- !u!114 &4913651571700081046
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5519,50 +5503,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 2159749650029277374}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b2d93ed0e8cdce940b559946d7aa636d, type: 3}
+  m_Script: {fileID: 11500000, guid: ad641b46ade23f643bf93e0e3c1dec16, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
-  LandingDelay: 1
---- !u!114 &4910512933164823795
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2159749650029277374}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a651155ada51b5949b72b56e1ceca0f7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Destinations: {fileID: 0}
-  TraitsManager: {fileID: 0}
---- !u!114 &1440823064287374907
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2159749650029277374}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a0e48923ac6d39478e1ca134b17350c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  text: {fileID: 1055179462661974943}
---- !u!114 &5607980126111388193
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2159749650029277374}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: acfb1d3c74185ec4c8dfc5297b52e7a2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  baseStats: {fileID: 11400000, guid: 0c79f7fc28f5a7e468e8fef695e18175, type: 2}
+  m_EditorClassIdentifier: Assembly-CSharp::Rocket
+  BaseStats: {fileID: 11400000, guid: 0c79f7fc28f5a7e468e8fef695e18175, type: 2}
+  rocketMovement: {fileID: 7919504438008027846}
 --- !u!1 &2434912415614638544
 GameObject:
   m_ObjectHideFlags: 0

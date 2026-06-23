@@ -10,8 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: 8829299128759096159}
   - component: {fileID: 5336952348549972982}
-  - component: {fileID: 3712809019576918501}
-  - component: {fileID: 373621650590298121}
   - component: {fileID: 7220431107969460796}
   - component: {fileID: 3176426102327379718}
   - component: {fileID: 2922554613974880776}
@@ -54,38 +52,10 @@ MonoBehaviour:
   PlayerRB: {fileID: 0}
   Movement: {fileID: 0}
   PlayerIn: {fileID: 0}
-  timer: {fileID: 373621650590298121}
+  timer: {fileID: 0}
   MenuCanvas: {fileID: 0}
---- !u!114 &3712809019576918501
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3429937518400034139}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5fae5074a9a4bc74881760cc4e6d8315, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  PlayerRB: {fileID: 0}
-  Movement: {fileID: 0}
-  PlayerIn: {fileID: 0}
-  InputCanvas: {fileID: 0}
-  Timer: {fileID: 373621650590298121}
-  EndGameCanvas: {fileID: 0}
---- !u!114 &373621650590298121
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3429937518400034139}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9b7ed221d74088f47a277f283ecfca32, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  GameplayCanvas: {fileID: 0}
+  cam: {fileID: 0}
 --- !u!114 &7220431107969460796
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -112,7 +82,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Visuals:
   - {fileID: 11400000, guid: b25cb219e0a352240bbd0caddbf67b2b, type: 2}
-  TipTraits: []
+  TipTraitsManager: {fileID: 0}
   destinationHolder: {fileID: 0}
   Calculator: {fileID: 7220431107969460796}
   TipPerUnit: 1
@@ -131,6 +101,7 @@ MonoBehaviour:
   PassGenerator: {fileID: 3176426102327379718}
   Destinations: {fileID: 0}
   PassengerPrefab: {fileID: 661095344176116933, guid: 36dc34ba135169f4ebf23232040a3871, type: 3}
+  MinSpawnDistance: 0
 --- !u!1 &7587696412207147831
 GameObject:
   m_ObjectHideFlags: 0
@@ -188,6 +159,7 @@ NavMeshAgent:
   m_ObstacleAvoidanceType: 4
 --- !u!212 &3236836293583666042
 SpriteRenderer:
+  serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -206,6 +178,8 @@ SpriteRenderer:
   m_RayTracingAccelStructBuildFlagsOverride: 0
   m_RayTracingAccelStructBuildFlags: 1
   m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
@@ -227,9 +201,11 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 5
+  m_MaskInteraction: 0
   m_Sprite: {fileID: 1095607106026732557, guid: 4bf4919ff28e13147b6014c295166871, type: 3}
   m_Color: {r: 0.07456994, g: 1, b: 0, a: 1}
   m_FlipX: 0
@@ -239,5 +215,4 @@ SpriteRenderer:
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
   m_SpriteSortPoint: 0

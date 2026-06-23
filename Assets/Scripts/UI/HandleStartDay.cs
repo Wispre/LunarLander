@@ -9,7 +9,6 @@ public class HandleStartDay : MonoBehaviour
 	public Rigidbody2D PlayerRB;
 	public RocketMovement Movement;
 	public PlayerInput PlayerIn;
-	public GameTimer timer;
 	public GameObject MenuCanvas;
 	public GameObject GameplayCanvas;
 	public CinemachineCamera cam;
@@ -46,7 +45,6 @@ public class HandleStartDay : MonoBehaviour
 		}
 
         PlayerRB.bodyType = RigidbodyType2D.Dynamic;
-		Movement.enabled = true;
 		PlayerIn.enabled = true;
 		GameplayCanvas.SetActive(true);
 	}

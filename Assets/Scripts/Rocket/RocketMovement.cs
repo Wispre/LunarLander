@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class RocketMovement : MonoBehaviour
+public class RocketMovement
 {
     public Action OnLeftInputStarted;
     public Action OnRightInputStarted;
@@ -12,7 +12,7 @@ public class RocketMovement : MonoBehaviour
     public float ThrusterForce = 8f;
     public float Torque = 2f;
     public bool InverseControls;
-    public bool AllowMovement { get; private set; } = true;
+    public bool MoveRocket { get; private set; } = true;
 
     public Transform LeftThruster;
     public Transform RightThruster;
@@ -22,17 +22,23 @@ public class RocketMovement : MonoBehaviour
 	private int moveForward;
 
 	private Rigidbody2D rb;
-    private RocketStats stats;
-    private Coroutine fuelCO;
-    
-    public void UseMoveInputs()
+    private Transform transform;
+
+    public RocketMovement()
     {
-        AllowMovement = true;
+
+    }
+    
+    public void AllowMovement()
+    {
+        MoveRocket = true;
     }
 
-    public void DontUseMoveInputs()
+    public void DontAllowMovement()
     {
-        AllowMovement = false;
+        MoveRocket = false;
+        horizontal = 0;
+        moveForward = 0;
     }
 
     public void InverseThrusters(bool maybe)
@@ -72,7 +78,7 @@ public class RocketMovement : MonoBehaviour
         }
     }
 
-    private void FixedUpdate()
+    public void FixedUpdate()
     {
         ControlThrusters();
         ClampVelocity();
@@ -94,9 +100,8 @@ public class RocketMovement : MonoBehaviour
 
     private void ControlThrusters()
     {
-        if (!AllowMovement)
+        if (!MoveRocket)
         {
-            StopFuelConsumption();
             return;
         }
 
@@ -131,40 +136,5 @@ public class RocketMovement : MonoBehaviour
 
             rb.angularVelocity = 0f;
         }
-        else
-        {
-            StopFuelConsumption();
-        }
-    }
-
-    private void StopFuelConsumption()
-    {
-        if(fuelCO != null)
-        {
-            StopCoroutine(fuelCO);
-            fuelCO = null;
-        }
-    }
-
-    private void Awake()
-    {
-        rb = GetComponent<Rigidbody2D>();
-        stats = GetComponent<RocketStats>();
-    }
-
-    private void OnEnable()
-    {
-        Passenger.OnPassengerEnterShip += UseMoveInputs;
-    }
-
-    private void OnDisable()
-    {
-        Passenger.OnPassengerEnterShip -= UseMoveInputs;
-
-        AllowMovement = false;
-        horizontal = 0;
-        moveForward = 0;
-
-        StopAllCoroutines();
     }
 }
