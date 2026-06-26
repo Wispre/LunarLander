@@ -6,12 +6,9 @@ using UnityEngine.InputSystem;
 public class HandleStartDay : MonoBehaviour
 {
 	public CanvasGroup FlightButtonsGroup;
-	public Rigidbody2D PlayerRB;
-	public RocketMovement Movement;
-	public PlayerInput PlayerIn;
 	public GameObject MenuCanvas;
-	public GameObject GameplayCanvas;
 	public CinemachineCamera cam;
+	public Rocket rocket;
 
     private void Awake()
     {
@@ -44,8 +41,6 @@ public class HandleStartDay : MonoBehaviour
 			yield return new WaitForSeconds(1);
 		}
 
-        PlayerRB.bodyType = RigidbodyType2D.Dynamic;
-		PlayerIn.enabled = true;
-		GameplayCanvas.SetActive(true);
+		rocket.AllowMovement();
 	}
 }

@@ -1,12 +1,23 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Rocket : MonoBehaviour
 {
-    private bool canSnapRotation;
+    [SerializeField] private RocketMovement movement;
 
-    private void AllowSnapRotation()
+    private Rigidbody2D rb2d;
+    private PlayerInput playerInputs;
+
+    private void Awake()
     {
-        //if(canSnapRotation)
+        rb2d = GetComponent<Rigidbody2D>();
+        playerInputs = GetComponent<PlayerInput>();
+    }
+
+    public void AllowMovement()
+    {
+        rb2d.bodyType = RigidbodyType2D.Dynamic;
+        playerInputs.enabled = true;
     }
 
 }

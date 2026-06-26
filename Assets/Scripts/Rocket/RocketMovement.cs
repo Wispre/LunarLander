@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class RocketMovement
+public class RocketMovement: MonoBehaviour
 {
     public Action OnLeftInputStarted;
     public Action OnRightInputStarted;
@@ -21,14 +21,13 @@ public class RocketMovement
 	private float horizontal;
 	private int moveForward;
 
-	private Rigidbody2D rb;
-    private Transform transform;
+	private Rigidbody2D rb2d;
 
-    public RocketMovement()
+    private void Awake()
     {
-
+        rb2d = GetComponent<Rigidbody2D>();
     }
-    
+
     public void AllowMovement()
     {
         MoveRocket = true;
@@ -86,16 +85,16 @@ public class RocketMovement
 
     private void ClampVelocity()
     {
-        if (rb.linearVelocity.magnitude > WorldGravity.MaxVelocity)
+        if (rb2d.linearVelocity.magnitude > WorldGravity.MaxVelocity)
         {
-            rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, WorldGravity.MaxVelocity);
+            rb2d.linearVelocity = Vector3.ClampMagnitude(rb2d.linearVelocity, WorldGravity.MaxVelocity);
         }
     }
 
     private void RotateAndMove(float degrees)
     {
-        rb.MoveRotation(RotationPivot.rotation.eulerAngles.z - degrees);
-        rb.AddForce(transform.up * 3, ForceMode2D.Force);
+        rb2d.MoveRotation(RotationPivot.rotation.eulerAngles.z - degrees);
+        rb2d.AddForce(transform.up * 3, ForceMode2D.Force);
     }
 
     private void ControlThrusters()
@@ -131,10 +130,10 @@ public class RocketMovement
             }
             else
             {
-                rb.AddForce(transform.up * ThrusterForce, ForceMode2D.Force);
+                rb2d.AddForce(transform.up * ThrusterForce, ForceMode2D.Force);
             }
 
-            rb.angularVelocity = 0f;
+            rb2d.angularVelocity = 0f;
         }
     }
 }
