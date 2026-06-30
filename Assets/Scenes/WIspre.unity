@@ -917,7 +917,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 5
+  orthographic size: 1.92
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -942,7 +942,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -4.6999207, y: 4.7883196, z: -10}
+  m_LocalPosition: {x: -4.74, y: 5.41, z: -7.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2887,6 +2887,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 4118088621137176191, guid: 4c76793263923da4790bac513ceb007f, type: 3}
+      propertyPath: rocket
+      value: 
+      objectReference: {fileID: 4913651571147426564}
+    - target: {fileID: 4118088621137176191, guid: 4c76793263923da4790bac513ceb007f, type: 3}
       propertyPath: Movement
       value: 
       objectReference: {fileID: 0}
@@ -3151,19 +3155,7 @@ MonoBehaviour:
       m_Calls: []
   m_ActionEvents:
   - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: PassengerPickupHandler, Assembly-CSharp
-        m_MethodName: Pickup
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
     m_ActionId: 852140f2-7766-474d-8707-702459ba45f3
     m_ActionName: 'Player/Interact[/Keyboard/e]'
   - m_PersistentCalls:
@@ -3208,7 +3200,7 @@ MonoBehaviour:
     m_ActionName: UI/TrackedDeviceOrientation
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 8454622363649510701}
         m_TargetAssemblyTypeName: RocketMovement, Assembly-CSharp
         m_MethodName: GetLeftThrusterInput
         m_Mode: 0
@@ -3224,7 +3216,7 @@ MonoBehaviour:
     m_ActionName: 'Player/LeftThruster[/Keyboard/a]'
   - m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 8454622363649510701}
         m_TargetAssemblyTypeName: RocketMovement, Assembly-CSharp
         m_MethodName: GetRightThrusterInput
         m_Mode: 0
@@ -3239,19 +3231,7 @@ MonoBehaviour:
     m_ActionId: 764829c4-092e-4067-938c-b61e84f5eb26
     m_ActionName: 'Player/RightThruster[/Keyboard/d]'
   - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: Refuel, Assembly-CSharp
-        m_MethodName: HandleRefueling
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
     m_ActionId: 264905f0-a7e8-4e95-80f6-1aed3d4010ea
     m_ActionName: 'Player/Refuel[/Keyboard/q]'
   m_NeverAutoSwitchControlSchemes: 0
@@ -8471,6 +8451,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad641b46ade23f643bf93e0e3c1dec16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rocket
+  movement: {fileID: 8454622363649510701}
 --- !u!212 &5693248248002919551
 SpriteRenderer:
   serializedVersion: 2
@@ -13700,7 +13681,7 @@ MonoBehaviour:
   InverseControls: 0
   LeftThruster: {fileID: 0}
   RightThruster: {fileID: 0}
-  RotationPivot: {fileID: 0}
+  RotationPivot: {fileID: 8219024355203086414}
 --- !u!1 &8759086609016246798
 GameObject:
   m_ObjectHideFlags: 0

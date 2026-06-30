@@ -1,7 +1,6 @@
 using System.Collections;
 using Unity.Cinemachine;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class HandleStartDay : MonoBehaviour
 {
@@ -42,5 +41,6 @@ public class HandleStartDay : MonoBehaviour
 		}
 
 		rocket.AllowMovement();
+		cam.gameObject.SetActive(true);
 	}
 }
