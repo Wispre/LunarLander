@@ -10,10 +10,10 @@ public class Destination : MonoBehaviour
     public string DestinationName;
     public Transform SpawnPoint;
     public Passenger WaitingPassenger { get; private set; }
+    public Rocket rocket { get; private set; }
 
     private Vector3 offset = new Vector3(0f, 0.3f, 0f);
     private float LandingDelay = 0.5f;
-    private GameObject rocket;
 
     public void AddWaitingPassenger(Passenger passenger)
     {
@@ -45,9 +45,13 @@ public class Destination : MonoBehaviour
 
         if (rocket != null)
         {
-            //StopAllCoroutines();
             rocket = null;
             Debug.Log($"Left {this.gameObject.name}");
+
+            if(WaitingPassenger != null)
+            {
+                WaitingPassenger.AllowPickup(false);
+            }
             OnLeft?.Invoke(this);
         }
     }
@@ -73,7 +77,19 @@ public class Destination : MonoBehaviour
             yield return null;
         }
         Debug.Log($"ship landed on {this.gameObject.name}");
-        rocket = collision.gameObject;
+        rocket = collision.gameObject.GetComponent<Rocket>();
+
+        if (rocket != null)
+        {
+            if(rocket.CarriedPassenger == null)
+            {
+                if(WaitingPassenger != null)
+                {
+                    WaitingPassenger.AllowPickup(true);
+                }
+            }
+        }
+
         OnLanded?.Invoke(this);
     }
 

@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -20,10 +19,12 @@ public class Passenger : MonoBehaviour
     public bool CanPickup { get; private set; } = true;
 
     private Coroutine PickingUpPassengerCO;
+    private Destination spawnedLocation;
 
-    public void AddData(PassengerData data)
+    public void AddData(PassengerData data, Destination spawnedLocation)
     {
         this.Info = data;
+        this.spawnedLocation = spawnedLocation;
         FareText.text = "$" + Mathf.CeilToInt(Info.Fare).ToString();
     }
 
@@ -33,38 +34,29 @@ public class Passenger : MonoBehaviour
         CanPickup = allow;
     }
 
-    public void AllowPickup()
-    {
-        PickupButton.gameObject.SetActive(true);
-        CanPickup = true;
-    }
-
-    public void SubscribeButton(PassengerPickupHandler pickupHandler)
-    {
-        PickupButton.onClick.AddListener(pickupHandler.Pickup);
-    }
-
-    public void UnsubscribeButton(PassengerPickupHandler pickupHandler)
-    {
-        PickupButton.onClick.RemoveListener(pickupHandler.Pickup);
-    }
-
     public void Arrive(Destination destination, Vector3 landingSpot)
     {
         transform.position = landingSpot;
         StartCoroutine(MoveInsideDestination(destination.SpawnPoint.position));
     }
 
-    public void EnterShip(Vector3 shipSpot)
+    public void EnterShip(Rocket rocket)
     {
         if (PickingUpPassengerCO != null || !gameObject.activeInHierarchy) return;
 
         PickupButton.gameObject.SetActive(false);
-        PickingUpPassengerCO = StartCoroutine(BeginShipEntering(shipSpot));
+        PickingUpPassengerCO = StartCoroutine(BeginShipEntering(rocket));
     }
 
-    private IEnumerator BeginShipEntering(Vector3 shipSpot)
+    public void EnterShip()
     {
+        EnterShip(spawnedLocation.rocket);
+    }
+
+    private IEnumerator BeginShipEntering(Rocket rocket)
+    {
+        var shipSpot = rocket.gameObject.transform.position;
+
         while(Vector3.Distance(transform.position, shipSpot) > 0f)
         {
             transform.position = Vector3.MoveTowards(transform.position, shipSpot, MoveSpeed * Time.deltaTime);
@@ -75,6 +67,8 @@ public class Passenger : MonoBehaviour
         PickingUpPassengerCO = null;
         Debug.Log($"PurpleSquare: Take me to {Info.ArriveAt} and I will give you {Info.Fare}");
         OnPassengerEnterShip?.Invoke();
+        rocket.CarryPassenger(this);
+        rocket.AllowMovement();
     }
 
     private IEnumerator MoveInsideDestination(Vector3 destinationSpawnPoint)

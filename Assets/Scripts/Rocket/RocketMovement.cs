@@ -22,39 +22,41 @@ public class RocketMovement: MonoBehaviour
 	private float horizontal;
 	private int moveForward;
     private bool inputIsHeld;
-    private PlayerInput inputPlayer;
+    //private PlayerInput inputPlayer;
 
 	private Rigidbody2D rb2d;
 
     private void Awake()
     {
         rb2d = GetComponent<Rigidbody2D>();
-        inputPlayer = GetComponent<PlayerInput>();
+        //inputPlayer = GetComponent<PlayerInput>();
     }
 
     public void AllowMovement()
     {
         rb2d.bodyType = RigidbodyType2D.Dynamic;
-        inputPlayer.enabled = true;
+        //inputPlayer.enabled = true;
         RocketCanMove = true;
     }
 
     public void DontAllowMovement()
     {
         rb2d.bodyType = RigidbodyType2D.Kinematic;
-        inputPlayer.enabled = false;
+        //inputPlayer.enabled = false;
         RocketCanMove = false;
         horizontal = 0;
         moveForward = 0;
     }
 
-    public void InverseThrusters(bool maybe)
+    public void InverseThrusters(bool areInverted)
     {
-        InverseControls = maybe;
+        InverseControls = areInverted;
     }
 
 	public void GetLeftThrusterInput(InputAction.CallbackContext ctx)
 	{
+        if (!RocketCanMove) return;
+
         if (ctx.started)
         {
             horizontal++;
@@ -71,6 +73,8 @@ public class RocketMovement: MonoBehaviour
 
     public void GetRightThrusterInput(InputAction.CallbackContext ctx)
     {
+        if (!RocketCanMove) return;
+
         if (ctx.started)
         {
             horizontal--;

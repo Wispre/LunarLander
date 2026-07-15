@@ -75,6 +75,6 @@ public class PassengerSpawner : MonoBehaviour
     private void GivePassengerData(Destination current, Passenger passenger)
     {
         var passData = PassGenerator.GenerateData(current);
-        passenger.AddData(passData);
+        passenger.AddData(passData, current);
     }
 }
