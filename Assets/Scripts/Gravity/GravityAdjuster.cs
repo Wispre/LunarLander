@@ -10,16 +10,23 @@ public class GravityAdjuster : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
     }
 
+    private void OnEnable()
+    {
+        WorldGravity.OnUpdatedValues += UpdateValues;
+    }
+
+    private void OnDisable()
+    {
+        WorldGravity.OnUpdatedValues -= UpdateValues;
+    }
+
     private void Start()
     {
         rb.gravityScale = WorldGravity.GravityScale;
     }
 
-    private void Update()
+    private void UpdateValues()
     {
-        if(rb.gravityScale != WorldGravity.GravityScale)
-        {
-            rb.gravityScale = WorldGravity.GravityScale;
-        }
+        rb.gravityScale = WorldGravity.GravityScale;
     }
 }
