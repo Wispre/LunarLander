@@ -4,12 +4,12 @@ using UnityEngine;
 
 public class Destination : MonoBehaviour
 {
+    public static event Action<Destination> OnLanded;
+    public static event Action<Destination> OnLeft;
+
     public string DestinationName;
     public Transform SpawnPoint;
     public Passenger WaitingPassenger { get; private set; }
-
-    public event Action OnLanded;
-    public event Action OnLeft;
 
     private Vector3 offset = new Vector3(0f, 0.3f, 0f);
     private float LandingDelay = 0.5f;
@@ -35,23 +35,24 @@ public class Destination : MonoBehaviour
         if(collision.gameObject.TryGetComponent<Rigidbody2D>(out Rigidbody2D rb2d))
         {
             var collissionMagnitude = rb2d.linearVelocity.magnitude;
-            StartCoroutine(CheckIfLanded(rb2d));
-            rocket = collision.gameObject;
+            StartCoroutine(CheckIfLanded(rb2d, collision));  
         }
     }
 
     private void OnCollisionExit2D(Collision2D collision)
     {
+        StopAllCoroutines();
+
         if (rocket != null)
         {
-            StopAllCoroutines();
+            //StopAllCoroutines();
             rocket = null;
             Debug.Log($"Left {this.gameObject.name}");
-            OnLeft?.Invoke();
+            OnLeft?.Invoke(this);
         }
     }
 
-    private IEnumerator CheckIfLanded(Rigidbody2D rb2d)
+    private IEnumerator CheckIfLanded(Rigidbody2D rb2d, Collision2D collision)
     {
         var timer = LandingDelay;
 
@@ -72,7 +73,8 @@ public class Destination : MonoBehaviour
             yield return null;
         }
         Debug.Log($"ship landed on {this.gameObject.name}");
-        OnLanded?.Invoke();
+        rocket = collision.gameObject;
+        OnLanded?.Invoke(this);
     }
 
     private bool RightSideUpCheck()

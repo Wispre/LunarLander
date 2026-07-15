@@ -4,38 +4,46 @@ using UnityEngine.InputSystem;
 
 public class RocketMovement: MonoBehaviour
 {
-    public Action OnLeftInputStarted;
-    public Action OnRightInputStarted;
-    public Action OnLeftInputFinished;
-    public Action OnRightInputFinished;
+    public event Action OnLeftInputStarted;
+    public event Action OnRightInputStarted;
+    public event Action OnLeftInputFinished;
+    public event Action OnRightInputFinished;
+
+    public event Action OnInputStarted;
+    public event Action OnInputCanceled;
 
     public float ThrusterForce = 8f;
     public float Torque = 2f;
     public bool InverseControls;
-    public bool MoveRocket { get; private set; } = true;
+    public bool RocketCanMove { get; private set; } = true;
 
-    public Transform LeftThruster;
-    public Transform RightThruster;
     public Transform RotationPivot;
 
 	private float horizontal;
 	private int moveForward;
+    private bool inputIsHeld;
+    private PlayerInput inputPlayer;
 
 	private Rigidbody2D rb2d;
 
     private void Awake()
     {
         rb2d = GetComponent<Rigidbody2D>();
+        inputPlayer = GetComponent<PlayerInput>();
     }
 
     public void AllowMovement()
     {
-        MoveRocket = true;
+        rb2d.bodyType = RigidbodyType2D.Dynamic;
+        inputPlayer.enabled = true;
+        RocketCanMove = true;
     }
 
     public void DontAllowMovement()
     {
-        MoveRocket = false;
+        rb2d.bodyType = RigidbodyType2D.Kinematic;
+        inputPlayer.enabled = false;
+        RocketCanMove = false;
         horizontal = 0;
         moveForward = 0;
     }
@@ -99,13 +107,19 @@ public class RocketMovement: MonoBehaviour
 
     private void ControlThrusters()
     {
-        if (!MoveRocket)
+        if (!RocketCanMove)
         {
             return;
         }
 
         if (moveForward > 0)
         {
+            if (!inputIsHeld)
+            {
+                inputIsHeld = true;
+                OnInputStarted?.Invoke();
+            }
+
             if (horizontal < 0)
             {
                 if (InverseControls)
@@ -134,6 +148,11 @@ public class RocketMovement: MonoBehaviour
             }
 
             rb2d.angularVelocity = 0f;
+        }
+        else if (inputIsHeld)
+        {
+            inputIsHeld = false;
+            OnInputCanceled?.Invoke();
         }
     }
 }

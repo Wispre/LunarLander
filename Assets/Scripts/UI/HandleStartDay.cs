@@ -5,19 +5,14 @@ using UnityEngine;
 public class HandleStartDay : MonoBehaviour
 {
 	public CanvasGroup FlightButtonsGroup;
-	public GameObject MenuCanvas;
+	public CanvasManager Canvases;
 	public CinemachineCamera cam;
 	public Rocket rocket;
 
-    private void Awake()
-    {
-        MenuCanvas.SetActive(true);
-    }
-
     private void Start()
     {
-		StartDay();
-		cam.Priority = 10;
+        Canvases.DisableAll();
+        StartDay();
     }
 
     public void StartDay()

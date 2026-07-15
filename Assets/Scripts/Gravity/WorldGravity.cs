@@ -1,7 +1,10 @@
+using System;
 using UnityEngine;
 
 public class WorldGravity : MonoBehaviour
 {
+    public static event Action OnUpdatedValues;
+
     public static float GravityScale;
     public static float MaxVelocity;
 
@@ -18,5 +21,7 @@ public class WorldGravity : MonoBehaviour
     {
         GravityScale = GravityScaling;
         MaxVelocity = TerminalVelocity;
+
+        OnUpdatedValues?.Invoke();
     }
 }
