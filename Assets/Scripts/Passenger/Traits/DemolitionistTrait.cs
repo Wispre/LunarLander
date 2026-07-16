@@ -2,24 +2,23 @@ using UnityEngine;
 
 public class DemolitionistTrait : ITipTrait
 {
-    private TipTraitDependencies dependencies;
     private int bumpTip = 3;
     private int minDamage = 4;
     private bool isComplete = false;
-    private int fareBonus;
-
-    public void Setup(TipTraitDependencies dependencies)
+    private int fareBonus = 1;
+    public void Setup()
     {
-        this.dependencies = dependencies;
+
     }
+
     public void Activate()
     {
-        dependencies.OnShipTookDamage += CheckCollision;
+        
     }
 
     public void Deactivate()
     {
-        dependencies.OnShipTookDamage -= CheckCollision;
+        
         Reset();
     }
     private void CheckCollision(int amount)

@@ -71,6 +71,8 @@ public class Destination : MonoBehaviour
     private IEnumerator CheckIfLanded(Rigidbody2D rb2d, Collision2D collision)
     {
         var timer = LandingDelay;
+        rocket = collision.gameObject.GetComponent<Rocket>();
+        Debug.Log($"FOUND rocket: {rocket != null}");
 
         while (timer > 0f)
         {
@@ -89,7 +91,6 @@ public class Destination : MonoBehaviour
             yield return null;
         }
         Debug.Log($"ship landed on {this.gameObject.name}");
-        rocket = collision.gameObject.GetComponent<Rocket>();
 
         if (rocket != null)
         {

@@ -8,13 +8,6 @@ public class Rocket : MonoBehaviour
     public Passenger CarriedPassenger { get; private set; }
     public Destination DestinationLandedOn {  get; private set; }
 
-    private bool isPickingUp = false;
-
-    private void Awake()
-    {
-        movement = GetComponent<RocketMovement>();
-    }
-
     public void AllowMovement()
     {
         movement.AllowMovement();
@@ -44,8 +37,6 @@ public class Rocket : MonoBehaviour
     {
         if (ctx.started)
         {
-            //isPickingUp = true;
-
             if (DestinationLandedOn == null) return;
 
             var isCarryingNoOne = CarriedPassenger == null;
@@ -55,7 +46,6 @@ public class Rocket : MonoBehaviour
             {
                 DestinationLandedOn.WaitingPassenger.EnterShip(this);
                 DestinationLandedOn.RemoveWaitingPassenger();
-                Debug.Log($"remove passenger from {DestinationLandedOn.DestinationName}");
             }
         }
     }
@@ -69,5 +59,14 @@ public class Rocket : MonoBehaviour
         CarriedPassenger.Arrive(DestinationLandedOn, gameObject.transform.position);
         CarriedPassenger = null;
         DestinationLandedOn.LookForCustomer();
+    }
+    private void Awake()
+    {
+        movement = GetComponent<RocketMovement>();
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        
     }
 }

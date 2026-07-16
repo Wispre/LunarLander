@@ -1,10 +1,13 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class TraitManager : MonoBehaviour
 {
+    public Action<Collision2D> OnShipCollided;
+    public Action<int> OnShipTookDamage;
+
     public List<ITipTrait> TipTraits { get; private set; } = new();
-    public TipTraitDependencies TipDependencies;
 
     public ITipTrait GetRandomTrait()
     {
@@ -14,7 +17,7 @@ public class TraitManager : MonoBehaviour
     private void Awake()
     {
         ITipTrait trait = new DemolitionistTrait();
-        trait.Setup(TipDependencies);
+        trait.Setup();
         TipTraits.Add(trait);
     }
 }
