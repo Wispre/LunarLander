@@ -30,6 +30,17 @@ public class Destination : MonoBehaviour
         return transform.position + offset;
     }
 
+    public void LookForCustomer()
+    {
+        if (rocket.CarriedPassenger == null)
+        {
+            if (WaitingPassenger != null)
+            {
+                WaitingPassenger.AllowPickup(true);
+            }
+        }
+    }
+
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if(collision.gameObject.TryGetComponent<Rigidbody2D>(out Rigidbody2D rb2d))
@@ -79,17 +90,12 @@ public class Destination : MonoBehaviour
         }
         Debug.Log($"ship landed on {this.gameObject.name}");
         rocket = collision.gameObject.GetComponent<Rocket>();
-        rocket.AddLandedOnLocation(this);
 
         if (rocket != null)
         {
-            if(rocket.CarriedPassenger == null)
-            {
-                if(WaitingPassenger != null)
-                {
-                    WaitingPassenger.AllowPickup(true);
-                }
-            }
+            rocket.AddLandedOnLocation(this);
+            rocket.DropOffPassenger();
+            LookForCustomer();
         }
 
         OnLanded?.Invoke(this);

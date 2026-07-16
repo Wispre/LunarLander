@@ -34,9 +34,9 @@ public class Passenger : MonoBehaviour
         CanPickup = allow;
     }
 
-    public void Arrive(Destination destination, Vector3 landingSpot)
+    public void Arrive(Destination destination, Vector3 shipSpawnDoor)
     {
-        transform.position = landingSpot;
+        transform.position = shipSpawnDoor;
         StartCoroutine(MoveInsideDestination(destination.SpawnPoint.position));
     }
 

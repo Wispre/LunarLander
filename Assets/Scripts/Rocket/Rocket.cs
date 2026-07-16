@@ -60,6 +60,12 @@ public class Rocket : MonoBehaviour
 
     public void DropOffPassenger()
     {
+        if (CarriedPassenger == null) return;
+        if (CarriedPassenger.Info.ArriveAt != DestinationLandedOn) return;
 
+        CarriedPassenger.gameObject.SetActive(true);
+        CarriedPassenger.Arrive(DestinationLandedOn, gameObject.transform.position);
+        CarriedPassenger = null;
+        DestinationLandedOn.LookForCustomer();
     }
 }
