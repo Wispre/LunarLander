@@ -50,6 +50,7 @@ public class Passenger : MonoBehaviour
 
     public void EnterShip()
     {
+        spawnedLocation.rocket.DisableMovement();
         EnterShip(spawnedLocation.rocket);
     }
 
@@ -64,6 +65,7 @@ public class Passenger : MonoBehaviour
         }
 
         gameObject.SetActive(false);
+        StopCoroutine(PickingUpPassengerCO);
         PickingUpPassengerCO = null;
         Debug.Log($"PurpleSquare: Take me to {Info.ArriveAt} and I will give you {Info.Fare}");
         OnPassengerEnterShip?.Invoke();

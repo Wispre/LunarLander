@@ -45,14 +45,15 @@ public class Destination : MonoBehaviour
 
         if (rocket != null)
         {
-            rocket = null;
-            Debug.Log($"Left {this.gameObject.name}");
-
             if(WaitingPassenger != null)
             {
                 WaitingPassenger.AllowPickup(false);
             }
+
+            rocket.RemoveLandedOnLocation();
+            rocket = null;
             OnLeft?.Invoke(this);
+            Debug.Log($"Left {this.gameObject.name}");
         }
     }
 
@@ -78,6 +79,7 @@ public class Destination : MonoBehaviour
         }
         Debug.Log($"ship landed on {this.gameObject.name}");
         rocket = collision.gameObject.GetComponent<Rocket>();
+        rocket.AddLandedOnLocation(this);
 
         if (rocket != null)
         {

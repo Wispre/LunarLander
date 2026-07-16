@@ -8,6 +8,8 @@ public class Rocket : MonoBehaviour
     public Passenger CarriedPassenger { get; private set; }
     public Destination DestinationLandedOn {  get; private set; }
 
+    private bool isPickingUp = false;
+
     private void Awake()
     {
         movement = GetComponent<RocketMovement>();
@@ -25,18 +27,39 @@ public class Rocket : MonoBehaviour
 
     public void CarryPassenger(Passenger customer)
     {
-        CarriedPassenger = customer;
+        this.CarriedPassenger = customer;
+    }
+
+    public void AddLandedOnLocation(Destination destination)
+    {
+        this.DestinationLandedOn = destination;
+    }
+
+    public void RemoveLandedOnLocation()
+    {
+        this.DestinationLandedOn = null;
     }
 
     public void Pickup(InputAction.CallbackContext ctx)
     {
-        if (ctx.started)
+        if (ctx.started && !isPickingUp)
         {
-            if(CarriedPassenger == null && DestinationLandedOn.WaitingPassenger != null)
+            isPickingUp = true;
+
+            if (DestinationLandedOn == null) return;
+
+            var isCarryingNoOne = CarriedPassenger == null;
+            var isSomeoneWaiting = DestinationLandedOn.WaitingPassenger != null;
+
+            if (isCarryingNoOne && isSomeoneWaiting)
             {
-                DisableMovement();
                 DestinationLandedOn.WaitingPassenger.EnterShip(this);
             }
         }
+    }
+
+    public void DropOffPassenger()
+    {
+
     }
 }
