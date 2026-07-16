@@ -42,9 +42,9 @@ public class Rocket : MonoBehaviour
 
     public void Pickup(InputAction.CallbackContext ctx)
     {
-        if (ctx.started && !isPickingUp)
+        if (ctx.started)
         {
-            isPickingUp = true;
+            //isPickingUp = true;
 
             if (DestinationLandedOn == null) return;
 
@@ -54,6 +54,8 @@ public class Rocket : MonoBehaviour
             if (isCarryingNoOne && isSomeoneWaiting)
             {
                 DestinationLandedOn.WaitingPassenger.EnterShip(this);
+                DestinationLandedOn.RemoveWaitingPassenger();
+                Debug.Log($"remove passenger from {DestinationLandedOn.DestinationName}");
             }
         }
     }

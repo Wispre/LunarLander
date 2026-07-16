@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public class Passenger : MonoBehaviour
 {
     public static event Action<Destination, Passenger> OnCompletedArrival;
-    public static event Action OnPassengerEnterShip;
+    public static event Action<Destination> OnPassengerEnterShip;
 
     public PassengerData Info {  get; private set; }
     public float MoveSpeed;
@@ -68,7 +68,7 @@ public class Passenger : MonoBehaviour
         StopCoroutine(PickingUpPassengerCO);
         PickingUpPassengerCO = null;
         Debug.Log($"PurpleSquare: Take me to {Info.ArriveAt} and I will give you {Info.Fare}");
-        OnPassengerEnterShip?.Invoke();
+        OnPassengerEnterShip?.Invoke(spawnedLocation);
         rocket.CarryPassenger(this);
         rocket.AllowMovement();
     }
