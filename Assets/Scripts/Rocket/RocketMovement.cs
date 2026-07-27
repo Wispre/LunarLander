@@ -12,18 +12,24 @@ public class RocketMovement: MonoBehaviour
     public event Action OnInputStarted;
     public event Action OnInputCanceled;
 
+    public event Action OnEmptyGasTank;
+
     public float ThrusterForce = 8f;
     public float Torque = 2f;
     public bool InverseControls;
     public bool RocketCanMove { get; private set; } = true;
 
     public Transform RotationPivot;
+    [Range(1f, 5f)]
+    public float FuelUsageRate = 5f;
 
 	private float horizontal;
 	private int moveForward;
     private bool inputIsHeld;
 
 	private Rigidbody2D rb2d;
+
+    public float Fuel { get; private set; } = 100f;
 
     private void Awake()
     {
@@ -81,7 +87,10 @@ public class RocketMovement: MonoBehaviour
 
     public void FixedUpdate()
     {
-        ControlThrusters();
+        if (ControlThrusters())
+        {
+            UseFuel();
+        }
         ClampVelocity();
     }
 
@@ -99,9 +108,27 @@ public class RocketMovement: MonoBehaviour
         rb2d.AddForce(transform.up * 3, ForceMode2D.Force);
     }
 
-    private void ControlThrusters()
+    private void UseFuel()
     {
-        if (!RocketCanMove) return;
+        if (Fuel > 0)
+        {
+            Fuel -= Time.deltaTime * FuelUsageRate;
+
+            if(Fuel <= 0f)
+            {
+                OnEmptyGasTank?.Invoke();
+            }
+        }
+        else
+        {
+            Fuel = 0;
+        }
+    }
+
+    private bool ControlThrusters()
+    {
+        if (!RocketCanMove) return false;
+        if (Fuel <= 0) return false;
 
         if (moveForward > 0)
         {
@@ -139,11 +166,15 @@ public class RocketMovement: MonoBehaviour
             }
 
             rb2d.angularVelocity = 0f;
+
+            return true;
         }
-        else if (inputIsHeld)
+        else
         {
             inputIsHeld = false;
             OnInputCanceled?.Invoke();
+
+            return false;
         }
     }
 }

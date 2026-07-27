@@ -4,7 +4,6 @@ using UnityEngine.InputSystem;
 public class Rocket : MonoBehaviour
 {
     [SerializeField] private RocketMovement movement;
-    public bool IsControllable = true;
     public Passenger CarriedPassenger { get; private set; }
     public Destination DestinationLandedOn {  get; private set; }
 
@@ -31,6 +30,11 @@ public class Rocket : MonoBehaviour
     public void RemoveLandedOnLocation()
     {
         this.DestinationLandedOn = null;
+    }
+
+    public float GetCurrentFuel()
+    {
+        return movement.Fuel;
     }
 
     public void Pickup(InputAction.CallbackContext ctx)
