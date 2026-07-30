@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,6 +7,29 @@ public class Rocket : MonoBehaviour
     [SerializeField] private RocketMovement movement;
     public Passenger CarriedPassenger { get; private set; }
     public Destination DestinationLandedOn {  get; private set; }
+    public float MaxHealth { get; private set; } = 100f;
+    public float CurrentHealth { get; private set; }
+
+    public event Action<float> OnRocketTakeDamage;
+    public event Action OnRocketDestroyed;
+
+    public void LoseHealth(float amount)
+    {
+        if (CurrentHealth <= 0) return;
+
+        CurrentHealth -= amount;
+
+        if(CurrentHealth <= 0)
+        {
+            CurrentHealth = 0f;
+            OnRocketTakeDamage?.Invoke(amount);
+            OnRocketDestroyed?.Invoke();
+        }
+        else
+        {
+            OnRocketTakeDamage?.Invoke(amount);
+        }
+    }
 
     public void AllowMovement()
     {
@@ -66,11 +90,20 @@ public class Rocket : MonoBehaviour
     }
     private void Awake()
     {
+        CurrentHealth = MaxHealth;
+    }
+    private void Start()
+    {
         movement = GetComponent<RocketMovement>();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        
+        var forceHit = collision.relativeVelocity.magnitude;
+
+        if (forceHit >= 2f)
+        {
+            LoseHealth(forceHit);
+        }
     }
 }

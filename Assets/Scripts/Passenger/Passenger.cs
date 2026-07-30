@@ -46,6 +46,7 @@ public class Passenger : MonoBehaviour
 
         PickupButton.gameObject.SetActive(false);
         PickingUpPassengerCO = StartCoroutine(BeginShipEntering(rocket));
+
     }
 
     public void EnterShip()
@@ -67,10 +68,13 @@ public class Passenger : MonoBehaviour
         gameObject.SetActive(false);
         StopCoroutine(PickingUpPassengerCO);
         PickingUpPassengerCO = null;
-        Debug.Log($"PurpleSquare: Take me to {Info.ArriveAt} and I will give you {Info.Fare}");
+        Debug.Log($"PurpleSquare: Take me to {Info.ArriveAt} and I will give you {Info.Fare}. If you want to get a tip. " +
+            $"You have to satisfy my {Info.Trait.GetType()}");
         OnPassengerEnterShip?.Invoke(spawnedLocation);
         rocket.CarryPassenger(this);
         rocket.AllowMovement();
+        Info.Trait.Setup();
+        Info.Trait.Activate();
     }
 
     private IEnumerator MoveInsideDestination(Vector3 destinationSpawnPoint)
@@ -80,7 +84,10 @@ public class Passenger : MonoBehaviour
             transform.position = Vector3.MoveTowards(transform.position, destinationSpawnPoint, MoveSpeed * Time.deltaTime);
             yield return null;
         }
-        Debug.Log($"PurpleSquare: Thank you! Here is your money. <3");
+        Debug.Log($"PurpleSquare: Thank you! I will give you ${Info.Fare}. A tip? Lets see what I have. Here " +
+            $"take ${Info.Trait.GetFareBonus()}");
+
+        Info.Trait.Reset();
         gameObject.SetActive(false);
         OnCompletedArrival?.Invoke(Info.ArriveAt, this);
     }

@@ -17,7 +17,6 @@ public class TraitManager : MonoBehaviour
     private void Awake()
     {
         ITipTrait trait = new DemolitionistTrait();
-        trait.Setup();
         TipTraits.Add(trait);
     }
 }
