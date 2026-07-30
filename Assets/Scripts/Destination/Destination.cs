@@ -72,7 +72,6 @@ public class Destination : MonoBehaviour
     {
         var timer = LandingDelay;
         rocket = collision.gameObject.GetComponent<Rocket>();
-        Debug.Log($"FOUND rocket: {rocket != null}");
 
         while (timer > 0f)
         {
