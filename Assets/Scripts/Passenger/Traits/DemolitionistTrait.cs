@@ -2,27 +2,34 @@ using UnityEngine;
 
 public class DemolitionistTrait : ITipTrait
 {
-    private TipTraitDependencies dependencies;
-    private int bumpTip = 3;
-    private int minDamage = 4;
-    private bool isComplete = false;
-    private int fareBonus;
+    public Rocket rocket;
 
-    public void Setup(TipTraitDependencies dependencies)
+    private int bumpTip = 3;
+    private float minDamage = 4;
+    private bool isComplete = false;
+    private int fareBonus = 0;
+
+    public void Setup()
     {
-        this.dependencies = dependencies;
+        rocket = GameObject.FindGameObjectWithTag("Player").GetComponent<Rocket>();
+
+        if(rocket != null)
+        {
+            Debug.Log($"Found {rocket.gameObject.name}. Equip trait {this.GetType()}");
+        }
     }
+
     public void Activate()
     {
-        dependencies.OnShipTookDamage += CheckCollision;
+        rocket.OnRocketTakeDamage += CheckCollision;
     }
 
     public void Deactivate()
     {
-        dependencies.OnShipTookDamage -= CheckCollision;
+        rocket.OnRocketTakeDamage -= CheckCollision;
         Reset();
     }
-    private void CheckCollision(int amount)
+    private void CheckCollision(float amount)
     {
         if(amount >= minDamage)
         {
@@ -32,6 +39,7 @@ public class DemolitionistTrait : ITipTrait
 
     public bool IsCompleted()
     {
+        isComplete = true;
         return isComplete;
     }
 

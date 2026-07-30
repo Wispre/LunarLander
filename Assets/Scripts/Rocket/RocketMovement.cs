@@ -1,45 +1,56 @@
 using System;
-using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class RocketMovement : MonoBehaviour
+public class RocketMovement: MonoBehaviour
 {
-    public Action OnLeftInputStarted;
-    public Action OnRightInputStarted;
-    public Action OnLeftInputFinished;
-    public Action OnRightInputFinished;
+    public event Action OnLeftInputStarted;
+    public event Action OnRightInputStarted;
+    public event Action OnLeftInputFinished;
+    public event Action OnRightInputFinished;
+
+    public event Action OnInputStarted;
+    public event Action OnInputCanceled;
+
+    public event Action OnEmptyGasTank;
 
     public float ThrusterForce = 8f;
     public float Torque = 2f;
     public bool InverseControls;
-    public bool AllowMovement { get; private set; } = true;
+    public bool RocketCanMove { get; private set; } = true;
 
-    public Transform LeftThruster;
-    public Transform RightThruster;
     public Transform RotationPivot;
+    [Range(1f, 5f)]
+    public float FuelUsageRate = 5f;
 
 	private float horizontal;
 	private int moveForward;
+    private bool inputIsHeld;
 
-	private Rigidbody2D rb;
-    private Refuel Fuel;
-    private RocketStats stats;
-    private Coroutine fuelCO;
-    
-    public void UseMoveInputs()
+	private Rigidbody2D rb2d;
+
+    public float Fuel { get; private set; } = 100f;
+
+    private void Awake()
     {
-        AllowMovement = true;
+        rb2d = GetComponent<Rigidbody2D>();
     }
 
-    public void DontUseMoveInputs()
+    public void AllowMovement()
     {
-        AllowMovement = false;
+        rb2d.bodyType = RigidbodyType2D.Dynamic;
+        RocketCanMove = true;
     }
 
-    public void InverseThrusters(bool maybe)
+    public void DontAllowMovement()
     {
-        InverseControls = maybe;
+        rb2d.bodyType = RigidbodyType2D.Kinematic;
+        RocketCanMove = false;
+    }
+
+    public void InverseThrusters(bool areInverted)
+    {
+        InverseControls = areInverted;
     }
 
 	public void GetLeftThrusterInput(InputAction.CallbackContext ctx)
@@ -74,37 +85,59 @@ public class RocketMovement : MonoBehaviour
         }
     }
 
-    private void FixedUpdate()
+    public void FixedUpdate()
     {
-        ControlThrusters();
+        if (ControlThrusters())
+        {
+            UseFuel();
+        }
         ClampVelocity();
     }
 
     private void ClampVelocity()
     {
-        if (rb.linearVelocity.magnitude > WorldGravity.MaxVelocity)
+        if (rb2d.linearVelocity.magnitude > WorldGravity.MaxVelocity)
         {
-            rb.linearVelocity = Vector3.ClampMagnitude(rb.linearVelocity, WorldGravity.MaxVelocity);
+            rb2d.linearVelocity = Vector3.ClampMagnitude(rb2d.linearVelocity, WorldGravity.MaxVelocity);
         }
     }
 
     private void RotateAndMove(float degrees)
     {
-        rb.MoveRotation(RotationPivot.rotation.eulerAngles.z - degrees);
-        rb.AddForce(transform.up * 3, ForceMode2D.Force);
+        rb2d.MoveRotation(RotationPivot.rotation.eulerAngles.z - degrees);
+        rb2d.AddForce(transform.up * 3, ForceMode2D.Force);
     }
 
-    private void ControlThrusters()
+    private void UseFuel()
     {
-        if (!AllowMovement)
+        if (Fuel > 0)
         {
-            StopFuelConsumption();
-            return;
-        }
+            Fuel -= Time.deltaTime * FuelUsageRate;
 
-        if (moveForward > 0 && Fuel.Gas > 0f)
+            if(Fuel <= 0f)
+            {
+                OnEmptyGasTank?.Invoke();
+            }
+        }
+        else
         {
-            StartFuelComsumption();
+            Fuel = 0;
+        }
+    }
+
+    private bool ControlThrusters()
+    {
+        if (!RocketCanMove) return false;
+        if (Fuel <= 0) return false;
+
+        if (moveForward > 0)
+        {
+            if (!inputIsHeld)
+            {
+                inputIsHeld = true;
+                OnInputStarted?.Invoke();
+            }
+
             if (horizontal < 0)
             {
                 if (InverseControls)
@@ -129,65 +162,19 @@ public class RocketMovement : MonoBehaviour
             }
             else
             {
-                rb.AddForce(transform.up * ThrusterForce, ForceMode2D.Force);
+                rb2d.AddForce(transform.up * ThrusterForce, ForceMode2D.Force);
             }
 
-            rb.angularVelocity = 0f;
+            rb2d.angularVelocity = 0f;
+
+            return true;
         }
         else
         {
-            StopFuelConsumption();
+            inputIsHeld = false;
+            OnInputCanceled?.Invoke();
+
+            return false;
         }
-    }
-
-    private void StartFuelComsumption()
-    {
-        if (!AllowMovement) return;
-
-        if(fuelCO == null)
-        {
-            fuelCO = StartCoroutine(UseFuel());
-        }
-    }
-
-    private void StopFuelConsumption()
-    {
-        if(fuelCO != null)
-        {
-            StopCoroutine(fuelCO);
-            fuelCO = null;
-        }
-    }
-
-    private IEnumerator UseFuel()
-    {
-        while(Fuel.Gas > 0f)
-        {
-            Fuel.Gas -= Time.deltaTime;
-            yield return null;
-        }
-    }
-
-    private void Awake()
-    {
-        rb = GetComponent<Rigidbody2D>();
-        Fuel = GetComponent<Refuel>();
-        stats = GetComponent<RocketStats>();
-    }
-
-    private void OnEnable()
-    {
-        Passenger.OnPassengerEnterShip += UseMoveInputs;
-    }
-
-    private void OnDisable()
-    {
-        Passenger.OnPassengerEnterShip -= UseMoveInputs;
-
-        AllowMovement = false;
-        horizontal = 0;
-        moveForward = 0;
-
-        StopAllCoroutines();
     }
 }

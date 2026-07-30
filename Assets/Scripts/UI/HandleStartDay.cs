@@ -1,20 +1,18 @@
 using System.Collections;
+using Unity.Cinemachine;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class HandleStartDay : MonoBehaviour
 {
 	public CanvasGroup FlightButtonsGroup;
-	public Rigidbody2D PlayerRB;
-	public RocketMovement Movement;
-	public PlayerInput PlayerIn;
-	public GameTimer timer;
-	public GameObject MenuCanvas;
-	public GameObject GameplayCanvas;
+	public CanvasManager Canvases;
+	public CinemachineCamera cam;
+	public Rocket rocket;
 
-    private void Awake()
+    private void Start()
     {
-        MenuCanvas.SetActive(true);
+        Canvases.DisableAll();
+        StartDay();
     }
 
     public void StartDay()
@@ -37,9 +35,7 @@ public class HandleStartDay : MonoBehaviour
 			yield return new WaitForSeconds(1);
 		}
 
-        PlayerRB.bodyType = RigidbodyType2D.Dynamic;
-		Movement.enabled = true;
-		PlayerIn.enabled = true;
-		GameplayCanvas.SetActive(true);
+		rocket.AllowMovement();
+		cam.gameObject.SetActive(true);
 	}
 }

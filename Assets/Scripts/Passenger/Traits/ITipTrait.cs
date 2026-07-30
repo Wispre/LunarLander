@@ -1,6 +1,6 @@
 public interface ITipTrait
 {
-    public void Setup(TipTraitDependencies dependencies);
+    public void Setup();
     public void Activate();
     public void Deactivate();
     public bool IsCompleted();

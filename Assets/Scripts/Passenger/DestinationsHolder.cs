@@ -14,6 +14,16 @@ public class DestinationsHolder : MonoBehaviour
         Vacant = new List<Destination>(PickupLocations);
     }
 
+    private void OnEnable()
+    {
+        Passenger.OnPassengerEnterShip += Unoccupy;
+    }
+
+    private void OnDisable()
+    {
+        Passenger.OnPassengerEnterShip -= Unoccupy;
+    }
+
     public bool DestinationIsVacant(Destination destination)
     {
         if (Vacant.Contains(destination))

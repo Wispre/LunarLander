@@ -3,28 +3,42 @@ using UnityEngine;
 
 public class PassengerSpawner : MonoBehaviour
 {
-    public PassengerGenerator PassGenerator;
+    //public PassengerGenerator PassGenerator;
     public DestinationsHolder Destinations;
     [Space(5)]
     public Passenger PassengerPrefab;
     [Min(0)]
     public float MinSpawnDistance;
 
+    public List<PassengerVisuals> Visuals = new();
+    public TraitManager TipTraitsManager;
+    [Header("Landing Spots")]
+    public DestinationsHolder destinationHolder;
+    [Space(10)]
+    public FareCalculator Calculator;
+    [Min(0)]
+    public int TipPerUnit;
+
+    private List<Destination> destinationsListCopy;
     private List<Passenger> passengers = new();
 
-    private void OnEnable()
+    public PassengerData GenerateData(Destination Spawn)
     {
-        Passenger.OnCompletedArrival += SpawnPassenger;
-    }
+        PassengerVisuals visual = Visuals.GetRandom();
+        Destination destination = GetTargetDestination(Spawn);
+        ITipTrait trait = TipTraitsManager.GetRandomTrait();
+        float fare = GenerateFare(Spawn, destination);
 
-    private void OnDisable()
+        return new PassengerData(visual, destination, Spawn, trait, fare);
+    }
+    private void Awake()
     {
-        Passenger.OnCompletedArrival -= SpawnPassenger;
+        destinationsListCopy = new List<Destination>(destinationHolder.PickupLocations);
     }
 
     private void Start()
     {
-        for(int i = 0; i < Destinations.PickupLocations.Count; i++)
+        for (int i = 0; i < Destinations.PickupLocations.Count; i++)
         {
             var destination = Destinations.PickupLocations[i];
             var passenger = Instantiate(PassengerPrefab, destination.SpawnPoint.position, Quaternion.identity);
@@ -36,6 +50,41 @@ public class PassengerSpawner : MonoBehaviour
                 Destinations.Occupy(destination, passenger);
             }
         }
+    }
+    private void OnEnable()
+    {
+        Passenger.OnCompletedArrival += SpawnPassenger;
+    }
+
+    private void OnDisable()
+    {
+        Passenger.OnCompletedArrival -= SpawnPassenger;
+    }
+
+    private Destination GetTargetDestination(Destination from)
+    {
+        if (destinationsListCopy.Count == 0 || from == null) return null;
+
+        Destination goTo;
+
+        if (destinationsListCopy.Contains(from))
+        {
+            destinationsListCopy.Remove(from);
+            goTo = destinationsListCopy.GetRandom();
+            destinationsListCopy.Add(from);
+        }
+        else
+        {
+            goTo = destinationsListCopy.GetRandom();
+        }
+
+        return goTo;
+    }
+
+    private float GenerateFare(Destination Start, Destination End)
+    {
+        var fare = Calculator.GenerateFare(Start.GetCoordinates(), End.GetCoordinates(), TipPerUnit);
+        return fare;
     }
 
     private void SpawnPassenger(Destination arrivedAt, Passenger passenger)
@@ -71,10 +120,9 @@ public class PassengerSpawner : MonoBehaviour
             Destinations.Occupy(targetSpawn, passenger);
         }
     }
-
     private void GivePassengerData(Destination current, Passenger passenger)
     {
-        var passData = PassGenerator.GenerateData(current);
-        passenger.AddData(passData);
+        var passData = GenerateData(current);
+        passenger.AddData(passData, current);
     }
 }
