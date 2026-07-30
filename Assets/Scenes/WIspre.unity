@@ -2967,6 +2967,10 @@ PrefabInstance:
       propertyPath: 'Visuals.Array.data[0]'
       value: 
       objectReference: {fileID: 11400000, guid: b25cb219e0a352240bbd0caddbf67b2b, type: 2}
+    - target: {fileID: 6678658108492050642, guid: 4c76793263923da4790bac513ceb007f, type: 3}
+      propertyPath: m_Name
+      value: GameManager
+      objectReference: {fileID: 0}
     - target: {fileID: 6855081851660739215, guid: 4c76793263923da4790bac513ceb007f, type: 3}
       propertyPath: destinationHolder
       value: 
@@ -8253,7 +8257,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rocket
   movement: {fileID: 8454622363649510701}
-  IsControllable: 1
 --- !u!114 &6224687262220066686
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13332,6 +13335,7 @@ MonoBehaviour:
   Torque: 2
   InverseControls: 0
   RotationPivot: {fileID: 8219024355203086414}
+  FuelUsageRate: 5
 --- !u!1 &8759086609016246798
 GameObject:
   m_ObjectHideFlags: 0
