@@ -44,14 +44,9 @@ public class Passenger : MonoBehaviour
     {
         if (PickingUpPassengerCO != null || !gameObject.activeInHierarchy) return;
 
+        spawnedLocation.Ship.DisableMovement();
         PickingUpPassengerCO = StartCoroutine(BeginShipEntering(rocket));
 
-    }
-
-    public void EnterShip()
-    {
-        spawnedLocation.Ship.DisableMovement();
-        EnterShip(spawnedLocation.Ship);
     }
 
     private IEnumerator BeginShipEntering(Rocket rocket)
