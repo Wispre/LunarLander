@@ -16,6 +16,7 @@ public class Passenger : MonoBehaviour
     [Header("UI")]
     public TMP_Text FareText;
     public Image TraitImage;
+    public Image DestinationImage;
     public bool CanPickup { get; private set; } = true;
 
     private Coroutine PickingUpPassengerCO;
@@ -24,7 +25,6 @@ public class Passenger : MonoBehaviour
     public void AddData(PassengerData data, Destination spawnedLocation)
     {
         this.Info = data;
-        //this.TraitImage = Inf
         this.spawnedLocation = spawnedLocation;
         FareText.text = "$" + Mathf.CeilToInt(Info.Fare).ToString();
     }

@@ -3,7 +3,6 @@ using UnityEngine;
 
 public class PassengerSpawner : MonoBehaviour
 {
-    //public PassengerGenerator PassGenerator;
     public DestinationsHolder Destinations;
     [Space(5)]
     public Passenger PassengerPrefab;
@@ -44,7 +43,6 @@ public class PassengerSpawner : MonoBehaviour
             var passenger = Instantiate(PassengerPrefab, destination.SpawnPoint.position, Quaternion.identity);
 
             GivePassengerData(destination, passenger);
-            Debug.Log($"passenger exists {passenger != null}   has icon {passenger.TraitImage != null}");
             SetupIcons(passenger);
 
             passengers.Add(passenger);
@@ -117,6 +115,7 @@ public class PassengerSpawner : MonoBehaviour
     private void SetupIcons(Passenger passenger)
     {
         passenger.TraitImage.sprite = passenger.Info.Trait.GetIcon();
+        passenger.DestinationImage.sprite = passenger.Info.ArriveAt.GetIcon();
     }
 
     private void SpawnInFarVacantLocation(Destination testSpawnSpot, Destination targetSpawn, Passenger passenger)

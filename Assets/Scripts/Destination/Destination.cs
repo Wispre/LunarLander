@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class Destination : MonoBehaviour
@@ -12,8 +13,15 @@ public class Destination : MonoBehaviour
     public Passenger WaitingPassenger { get; private set; }
     public Rocket Ship { get; private set; }
 
+    public DestinationDataSO DataSO;
+
     private Vector3 offset = new Vector3(0f, 0.3f, 0f);
     private float LandingDelay = 0.5f;
+
+    public Sprite GetIcon()
+    {
+        return DataSO.DestinationIcon;
+    }
 
     public void AddWaitingPassenger(Passenger passenger)
     {
