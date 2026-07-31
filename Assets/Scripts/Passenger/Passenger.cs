@@ -14,8 +14,8 @@ public class Passenger : MonoBehaviour
 
     [Space(5)]
     [Header("UI")]
-    public Button PickupButton;
     public TMP_Text FareText;
+    public Image TraitImage;
     public bool CanPickup { get; private set; } = true;
 
     private Coroutine PickingUpPassengerCO;
@@ -24,13 +24,13 @@ public class Passenger : MonoBehaviour
     public void AddData(PassengerData data, Destination spawnedLocation)
     {
         this.Info = data;
+        //this.TraitImage = Inf
         this.spawnedLocation = spawnedLocation;
         FareText.text = "$" + Mathf.CeilToInt(Info.Fare).ToString();
     }
 
     public void AllowPickup(bool allow)
     {
-        PickupButton.gameObject.SetActive(allow);
         CanPickup = allow;
     }
 
@@ -44,7 +44,6 @@ public class Passenger : MonoBehaviour
     {
         if (PickingUpPassengerCO != null || !gameObject.activeInHierarchy) return;
 
-        PickupButton.gameObject.SetActive(false);
         PickingUpPassengerCO = StartCoroutine(BeginShipEntering(rocket));
 
     }

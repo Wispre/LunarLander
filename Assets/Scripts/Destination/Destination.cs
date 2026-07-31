@@ -37,6 +37,7 @@ public class Destination : MonoBehaviour
             if (WaitingPassenger != null)
             {
                 WaitingPassenger.AllowPickup(true);
+                rocket.Pickup();
             }
         }
     }

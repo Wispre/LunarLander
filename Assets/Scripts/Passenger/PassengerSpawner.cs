@@ -42,7 +42,10 @@ public class PassengerSpawner : MonoBehaviour
         {
             var destination = Destinations.PickupLocations[i];
             var passenger = Instantiate(PassengerPrefab, destination.SpawnPoint.position, Quaternion.identity);
+
             GivePassengerData(destination, passenger);
+            Debug.Log($"passenger exists {passenger != null}   has icon {passenger.TraitImage != null}");
+            SetupIcons(passenger);
 
             passengers.Add(passenger);
             if (Destinations.DestinationIsVacant(destination))
@@ -106,8 +109,14 @@ public class PassengerSpawner : MonoBehaviour
                 targetSpawn = testSpawnSpot;
 
                 GivePassengerData(targetSpawn, passenger);
+                SetupIcons(passenger);
             }
         }
+    }
+
+    private void SetupIcons(Passenger passenger)
+    {
+        passenger.TraitImage.sprite = passenger.Info.Trait.GetIcon();
     }
 
     private void SpawnInFarVacantLocation(Destination testSpawnSpot, Destination targetSpawn, Passenger passenger)
