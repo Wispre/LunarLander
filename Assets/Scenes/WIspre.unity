@@ -3288,6 +3288,7 @@ GameObject:
   - component: {fileID: 6224687262220066686}
   - component: {fileID: 4913651571147426564}
   - component: {fileID: 8454622363649510701}
+  - component: {fileID: 8454622363649510702}
   m_Layer: 0
   m_Name: Rocket
   m_TagString: Player
@@ -13328,6 +13329,21 @@ MonoBehaviour:
   InverseControls: 0
   RotationPivot: {fileID: 8219024355203086414}
   FuelUsageRate: 5
+--- !u!114 &8454622363649510702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2159749649474624044}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2fccdc21416df6b4babd8d876654bd14, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ThrusterParticlesHandler
+  LeftThruster: {fileID: 3489598707776138983}
+  RightThruster: {fileID: 7579142759595917521}
+  Movement: {fileID: 8454622363649510701}
 --- !u!1 &8759086609016246798
 GameObject:
   m_ObjectHideFlags: 0
