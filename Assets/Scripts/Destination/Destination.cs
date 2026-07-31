@@ -10,7 +10,7 @@ public class Destination : MonoBehaviour
     public string DestinationName;
     public Transform SpawnPoint;
     public Passenger WaitingPassenger { get; private set; }
-    public Rocket rocket { get; private set; }
+    public Rocket Ship { get; private set; }
 
     private Vector3 offset = new Vector3(0f, 0.3f, 0f);
     private float LandingDelay = 0.5f;
@@ -32,12 +32,12 @@ public class Destination : MonoBehaviour
 
     public void LookForCustomer()
     {
-        if (rocket.CarriedPassenger == null)
+        if (Ship.CarriedPassenger == null)
         {
             if (WaitingPassenger != null)
             {
                 WaitingPassenger.AllowPickup(true);
-                rocket.Pickup();
+                Ship.Pickup();
             }
         }
     }
@@ -55,15 +55,15 @@ public class Destination : MonoBehaviour
     {
         StopAllCoroutines();
 
-        if (rocket != null)
+        if (Ship != null)
         {
             if(WaitingPassenger != null)
             {
                 WaitingPassenger.AllowPickup(false);
             }
 
-            rocket.RemoveLandedOnLocation();
-            rocket = null;
+            Ship.RemoveLandedOnLocation();
+            Ship = null;
             OnLeft?.Invoke(this);
             Debug.Log($"Left {this.gameObject.name}");
         }
@@ -72,7 +72,7 @@ public class Destination : MonoBehaviour
     private IEnumerator CheckIfLanded(Rigidbody2D rb2d, Collision2D collision)
     {
         var timer = LandingDelay;
-        rocket = collision.gameObject.GetComponent<Rocket>();
+        Ship = collision.gameObject.GetComponent<Rocket>();
 
         while (timer > 0f)
         {
@@ -92,10 +92,10 @@ public class Destination : MonoBehaviour
         }
         Debug.Log($"ship landed on {this.gameObject.name}");
 
-        if (rocket != null)
+        if (Ship != null)
         {
-            rocket.AddLandedOnLocation(this);
-            rocket.DropOffPassenger();
+            Ship.AddLandedOnLocation(this);
+            Ship.DropOffPassenger();
             LookForCustomer();
         }
 

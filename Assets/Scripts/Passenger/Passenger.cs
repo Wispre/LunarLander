@@ -50,8 +50,8 @@ public class Passenger : MonoBehaviour
 
     public void EnterShip()
     {
-        spawnedLocation.rocket.DisableMovement();
-        EnterShip(spawnedLocation.rocket);
+        spawnedLocation.Ship.DisableMovement();
+        EnterShip(spawnedLocation.Ship);
     }
 
     private IEnumerator BeginShipEntering(Rocket rocket)
