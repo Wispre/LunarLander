@@ -7,6 +7,8 @@ public class TraitManager : MonoBehaviour
     public Action<Collision2D> OnShipCollided;
     public Action<int> OnShipTookDamage;
 
+    public DemolitionistPerkSO DemolitionistDataSO;
+
     public List<ITipTrait> TipTraits { get; private set; } = new();
 
     public ITipTrait GetRandomTrait()
@@ -16,7 +18,8 @@ public class TraitManager : MonoBehaviour
 
     private void Awake()
     {
-        ITipTrait trait = new DemolitionistTrait();
-        TipTraits.Add(trait);
+        DemolitionistTrait perk = new DemolitionistTrait();
+        perk.AddSOData(DemolitionistDataSO);
+        TipTraits.Add(perk);
     }
 }

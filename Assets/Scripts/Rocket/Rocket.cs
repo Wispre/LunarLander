@@ -61,20 +61,17 @@ public class Rocket : MonoBehaviour
         return movement.Fuel;
     }
 
-    public void Pickup(InputAction.CallbackContext ctx)
+    public void Pickup()
     {
-        if (ctx.started)
+        if (DestinationLandedOn == null) return;
+
+        var isCarryingNoOne = CarriedPassenger == null;
+        var isSomeoneWaiting = DestinationLandedOn.WaitingPassenger != null;
+
+        if (isCarryingNoOne && isSomeoneWaiting)
         {
-            if (DestinationLandedOn == null) return;
-
-            var isCarryingNoOne = CarriedPassenger == null;
-            var isSomeoneWaiting = DestinationLandedOn.WaitingPassenger != null;
-
-            if (isCarryingNoOne && isSomeoneWaiting)
-            {
-                DestinationLandedOn.WaitingPassenger.EnterShip(this);
-                DestinationLandedOn.RemoveWaitingPassenger();
-            }
+            DestinationLandedOn.WaitingPassenger.EnterShip(this);
+            DestinationLandedOn.RemoveWaitingPassenger();
         }
     }
 

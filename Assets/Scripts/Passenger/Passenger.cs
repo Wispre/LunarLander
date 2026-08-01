@@ -14,8 +14,9 @@ public class Passenger : MonoBehaviour
 
     [Space(5)]
     [Header("UI")]
-    public Button PickupButton;
     public TMP_Text FareText;
+    public Image TraitImage;
+    public Image DestinationImage;
     public bool CanPickup { get; private set; } = true;
 
     private Coroutine PickingUpPassengerCO;
@@ -30,7 +31,6 @@ public class Passenger : MonoBehaviour
 
     public void AllowPickup(bool allow)
     {
-        PickupButton.gameObject.SetActive(allow);
         CanPickup = allow;
     }
 
@@ -44,15 +44,9 @@ public class Passenger : MonoBehaviour
     {
         if (PickingUpPassengerCO != null || !gameObject.activeInHierarchy) return;
 
-        PickupButton.gameObject.SetActive(false);
+        spawnedLocation.Ship.DisableMovement();
         PickingUpPassengerCO = StartCoroutine(BeginShipEntering(rocket));
 
-    }
-
-    public void EnterShip()
-    {
-        spawnedLocation.rocket.DisableMovement();
-        EnterShip(spawnedLocation.rocket);
     }
 
     private IEnumerator BeginShipEntering(Rocket rocket)
@@ -65,16 +59,19 @@ public class Passenger : MonoBehaviour
             yield return null;
         }
 
+        rocket.CarryPassenger(this);
+
+        Info.Trait.Setup();
+        Info.Trait.Activate();
+
+        rocket.AllowMovement();
+
         gameObject.SetActive(false);
-        StopCoroutine(PickingUpPassengerCO);
+        //StopCoroutine(PickingUpPassengerCO);
         PickingUpPassengerCO = null;
         Debug.Log($"PurpleSquare: Take me to {Info.ArriveAt} and I will give you {Info.Fare}. If you want to get a tip. " +
             $"You have to satisfy my {Info.Trait.GetType()}");
         OnPassengerEnterShip?.Invoke(spawnedLocation);
-        rocket.CarryPassenger(this);
-        rocket.AllowMovement();
-        Info.Trait.Setup();
-        Info.Trait.Activate();
     }
 
     private IEnumerator MoveInsideDestination(Vector3 destinationSpawnPoint)

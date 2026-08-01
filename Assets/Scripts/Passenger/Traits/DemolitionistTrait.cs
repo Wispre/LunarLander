@@ -4,19 +4,18 @@ public class DemolitionistTrait : ITipTrait
 {
     public Rocket rocket;
 
-    private int bumpTip = 3;
-    private float minDamage = 4;
+    private DemolitionistPerkSO perkData;
     private bool isComplete = false;
     private int fareBonus = 0;
 
     public void Setup()
     {
         rocket = GameObject.FindGameObjectWithTag("Player").GetComponent<Rocket>();
-
-        if(rocket != null)
-        {
-            Debug.Log($"Found {rocket.gameObject.name}. Equip trait {this.GetType()}");
-        }
+    }
+    
+    public void AddSOData(DemolitionistPerkSO data)
+    {
+        perkData = data;
     }
 
     public void Activate()
@@ -31,9 +30,9 @@ public class DemolitionistTrait : ITipTrait
     }
     private void CheckCollision(float amount)
     {
-        if(amount >= minDamage)
+        if(amount >= perkData.minDamage)
         {
-            fareBonus += bumpTip;
+            fareBonus += perkData.bumpTip;
         }
     }
 
@@ -52,5 +51,10 @@ public class DemolitionistTrait : ITipTrait
     {
         isComplete = false;
         fareBonus = 0;
+    }
+
+    public Sprite GetIcon()
+    {
+        return perkData.Icon;
     }
 }

@@ -1,3 +1,5 @@
+using UnityEngine;
+
 public interface ITipTrait
 {
     public void Setup();
@@ -6,4 +8,5 @@ public interface ITipTrait
     public bool IsCompleted();
     public int GetFareBonus();
     public void Reset();
+    public Sprite GetIcon();
 }
