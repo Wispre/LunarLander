@@ -73,7 +73,6 @@ public class Destination : MonoBehaviour
             Ship.RemoveLandedOnLocation();
             Ship = null;
             OnLeft?.Invoke(this);
-            Debug.Log($"Left {this.gameObject.name}");
         }
     }
 
@@ -95,10 +94,8 @@ public class Destination : MonoBehaviour
                     timer = LandingDelay;
                 }
             }
-
             yield return null;
         }
-        Debug.Log($"ship landed on {this.gameObject.name}");
 
         if (Ship != null)
         {

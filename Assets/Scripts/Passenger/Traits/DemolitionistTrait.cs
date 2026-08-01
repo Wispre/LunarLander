@@ -11,11 +11,6 @@ public class DemolitionistTrait : ITipTrait
     public void Setup()
     {
         rocket = GameObject.FindGameObjectWithTag("Player").GetComponent<Rocket>();
-
-        if(rocket != null)
-        {
-            Debug.Log($"Equip trait {this.GetType()}");
-        }
     }
     
     public void AddSOData(DemolitionistPerkSO data)

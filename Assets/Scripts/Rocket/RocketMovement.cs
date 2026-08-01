@@ -12,12 +12,14 @@ public class RocketMovement: MonoBehaviour
     public event Action OnInputStarted;
     public event Action OnInputCanceled;
 
+    public event Action<bool> OnRocketCanMoveUpdated;
+
     public event Action OnEmptyGasTank;
 
     public float ThrusterForce = 8f;
     public float Torque = 2f;
     public bool InverseControls;
-    public bool RocketCanMove { get; private set; } = true;
+    public bool RocketCanMove { get; private set; } = false;
 
     public Transform RotationPivot;
     [Range(1f, 5f)]
@@ -38,14 +40,14 @@ public class RocketMovement: MonoBehaviour
 
     public void AllowMovement()
     {
-        rb2d.bodyType = RigidbodyType2D.Dynamic;
         RocketCanMove = true;
+        OnRocketCanMoveUpdated?.Invoke(RocketCanMove);
     }
 
     public void DontAllowMovement()
     {
-        rb2d.bodyType = RigidbodyType2D.Kinematic;
         RocketCanMove = false;
+        OnRocketCanMoveUpdated?.Invoke(RocketCanMove);
     }
 
     public void InverseThrusters(bool areInverted)
@@ -59,6 +61,7 @@ public class RocketMovement: MonoBehaviour
         {
             horizontal++;
             moveForward++;
+
             OnLeftInputStarted?.Invoke();
         }
         else if (ctx.canceled)
@@ -75,6 +78,7 @@ public class RocketMovement: MonoBehaviour
         {
             horizontal--;
             moveForward++;
+
             OnRightInputStarted?.Invoke();
         }
         else if (ctx.canceled)
