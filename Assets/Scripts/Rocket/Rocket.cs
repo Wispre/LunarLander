@@ -1,10 +1,14 @@
 using System;
+using System.Collections;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 public class Rocket : MonoBehaviour
 {
     [SerializeField] private RocketMovement movement;
+    [SerializeField] private GameObject explosionAnimation;
+    [SerializeField] private ParticleSystem explosionParticleSystem;
+    [SerializeField] private GameObject rocketArt;
+    
     public Passenger CarriedPassenger { get; private set; }
     public Destination DestinationLandedOn {  get; private set; }
     public float MaxHealth { get; private set; } = 100f;
@@ -12,6 +16,9 @@ public class Rocket : MonoBehaviour
 
     public event Action<float> OnRocketTakeDamage;
     public event Action OnRocketDestroyed;
+
+    private Coroutine shipDestruction;
+    private WaitForSeconds explosionDelay = new WaitForSeconds(5f);
 
     public void LoseHealth(float amount)
     {
@@ -23,7 +30,7 @@ public class Rocket : MonoBehaviour
         {
             CurrentHealth = 0f;
             OnRocketTakeDamage?.Invoke(amount);
-            OnRocketDestroyed?.Invoke();
+            DestroyShip();
         }
         else
         {
@@ -102,5 +109,31 @@ public class Rocket : MonoBehaviour
         {
             LoseHealth(forceHit);
         }
+    }
+
+    private void DestroyShip()
+    {
+        shipDestruction = StartCoroutine(StartShipDestruction());
+    }
+
+    private IEnumerator StartShipDestruction()
+    {
+
+        movement.DontAllowMovement();
+        rocketArt.SetActive(false);
+        explosionAnimation.SetActive(true);
+        explosionParticleSystem.gameObject.SetActive(true);
+        explosionParticleSystem.Play();
+
+        yield return explosionDelay;
+
+        OnRocketDestroyed?.Invoke();
+
+        rocketArt.SetActive(true);
+        explosionAnimation.SetActive(false);
+        explosionParticleSystem.Stop();
+        explosionParticleSystem.gameObject.SetActive(false);
+
+
     }
 }
