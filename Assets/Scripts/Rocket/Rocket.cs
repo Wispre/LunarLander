@@ -16,6 +16,7 @@ public class Rocket : MonoBehaviour
 
     public event Action<float> OnRocketTakeDamage;
     public event Action OnRocketDestroyed;
+    public event Action OnRocketTeleportAfterDeath;
 
     private Coroutine shipDestruction;
     private WaitForSeconds explosionDelay = new WaitForSeconds(5f);
@@ -120,15 +121,22 @@ public class Rocket : MonoBehaviour
 
     private IEnumerator StartShipDestruction()
     {
+        ShowShipBeingDestroyed();
+        yield return explosionDelay;
+        RespawnDestroyedShip();
+    }
 
+    private void ShowShipBeingDestroyed()
+    {
         movement.DontAllowMovement();
         rocketArt.SetActive(false);
         explosionAnimation.SetActive(true);
         explosionParticleSystem.gameObject.SetActive(true);
         explosionParticleSystem.Play();
+    }
 
-        yield return explosionDelay;
-
+    private void RespawnDestroyedShip()
+    {
         OnRocketDestroyed?.Invoke();
 
         transform.position = startingLocation;
@@ -137,5 +145,7 @@ public class Rocket : MonoBehaviour
         explosionAnimation.SetActive(false);
         explosionParticleSystem.Stop();
         explosionParticleSystem.gameObject.SetActive(false);
+
+        OnRocketTeleportAfterDeath?.Invoke();
     }
 }
