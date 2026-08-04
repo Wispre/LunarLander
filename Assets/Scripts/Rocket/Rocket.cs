@@ -19,6 +19,7 @@ public class Rocket : MonoBehaviour
 
     private Coroutine shipDestruction;
     private WaitForSeconds explosionDelay = new WaitForSeconds(5f);
+    private Vector3 startingLocation;
 
     public void LoseHealth(float amount)
     {
@@ -95,6 +96,7 @@ public class Rocket : MonoBehaviour
     private void Awake()
     {
         CurrentHealth = MaxHealth;
+        startingLocation = transform.position;
     }
     private void Start()
     {
@@ -107,7 +109,7 @@ public class Rocket : MonoBehaviour
 
         if (forceHit >= 2f)
         {
-            LoseHealth(forceHit);
+            LoseHealth(forceHit * 20);
         }
     }
 
@@ -129,11 +131,11 @@ public class Rocket : MonoBehaviour
 
         OnRocketDestroyed?.Invoke();
 
+        transform.position = startingLocation;
+        transform.rotation = Quaternion.identity;
         rocketArt.SetActive(true);
         explosionAnimation.SetActive(false);
         explosionParticleSystem.Stop();
         explosionParticleSystem.gameObject.SetActive(false);
-
-
     }
 }
