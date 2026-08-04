@@ -94,6 +94,12 @@ public class Rocket : MonoBehaviour
         CarriedPassenger = null;
         DestinationLandedOn.LookForCustomer();
     }
+
+    public void ResetRocket()
+    {
+        CurrentHealth = MaxHealth;
+        movement.AllowMovement();
+    }
     private void Awake()
     {
         CurrentHealth = MaxHealth;
