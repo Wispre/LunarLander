@@ -24,18 +24,19 @@ public class HandleStartDay : MonoBehaviour
 	{
 		if (Application.isMobilePlatform)
 		{
+            cam.gameObject.SetActive(true);
 			while (FlightButtonsGroup.alpha < 1f)
 			{
 				FlightButtonsGroup.alpha += Time.deltaTime * 0.5f;
 				yield return null;
 			}
-		}
+        }
 		else
 		{
+            cam.gameObject.SetActive(true);
 			yield return new WaitForSeconds(1);
-		}
+        }
 
 		rocket.AllowMovement();
-		cam.gameObject.SetActive(true);
 	}
 }
