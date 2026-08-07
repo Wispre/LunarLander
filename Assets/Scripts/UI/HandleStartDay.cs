@@ -24,7 +24,7 @@ public class HandleStartDay : MonoBehaviour
 	{
 		if (Application.isMobilePlatform)
 		{
-            cam.gameObject.SetActive(true);
+            //cam.gameObject.SetActive(true);
 			while (FlightButtonsGroup.alpha < 1f)
 			{
 				FlightButtonsGroup.alpha += Time.deltaTime * 0.5f;
@@ -33,10 +33,11 @@ public class HandleStartDay : MonoBehaviour
         }
 		else
 		{
-            cam.gameObject.SetActive(true);
-			yield return new WaitForSeconds(1);
+            //cam.gameObject.SetActive(true);
+			//yield return new WaitForSeconds(1);
         }
 
 		rocket.AllowMovement();
+		Canvases.Gameplay.SetActive(true);
 	}
 }

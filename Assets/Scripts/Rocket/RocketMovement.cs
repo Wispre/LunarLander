@@ -4,6 +4,12 @@ using UnityEngine.InputSystem;
 
 public class RocketMovement: MonoBehaviour
 {
+    public enum FuelState
+    {
+        HasSpace,
+        Full
+    }
+
     public event Action OnLeftInputStarted;
     public event Action OnRightInputStarted;
     public event Action OnLeftInputFinished;
@@ -24,14 +30,15 @@ public class RocketMovement: MonoBehaviour
     public Transform RotationPivot;
     [Range(1f, 5f)]
     public float FuelUsageRate = 5f;
+    public float Fuel { get; private set; } = 100f;
+    private float fuelCapacity = 100f;
 
 	private float horizontal;
 	private int moveForward;
     private bool inputIsHeld;
+    private FuelState fuelState = FuelState.Full;
 
 	private Rigidbody2D rb2d;
-
-    public float Fuel { get; private set; } = 100f;
 
     private void Awake()
     {
@@ -98,6 +105,21 @@ public class RocketMovement: MonoBehaviour
         ClampVelocity();
     }
 
+    public FuelState AddFuel(int amount)
+    {
+        if (fuelState == FuelState.Full) return FuelState.Full;
+
+        Fuel += amount;
+
+        if(Fuel >= fuelCapacity)
+        {
+            fuelState = FuelState.Full;
+            Fuel = fuelCapacity;
+        }
+
+        return FuelState.HasSpace;
+    }
+
     private void ClampVelocity()
     {
         if (rb2d.linearVelocity.magnitude > WorldGravity.MaxVelocity)
@@ -114,18 +136,16 @@ public class RocketMovement: MonoBehaviour
 
     private void UseFuel()
     {
-        if (Fuel > 0)
+        if (Fuel > 0f)
         {
             Fuel -= Time.deltaTime * FuelUsageRate;
+            fuelState = FuelState.HasSpace;
 
             if(Fuel <= 0f)
             {
+                Fuel = 0f;
                 OnEmptyGasTank?.Invoke();
             }
-        }
-        else
-        {
-            Fuel = 0;
         }
     }
 

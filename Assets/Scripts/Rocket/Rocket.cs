@@ -4,15 +4,24 @@ using UnityEngine;
 
 public class Rocket : MonoBehaviour
 {
+    [Header("Scripts")]
     [SerializeField] private RocketMovement movement;
+
+    [Header("Particles")]
     [SerializeField] private GameObject explosionAnimation;
     [SerializeField] private ParticleSystem explosionParticleSystem;
+
+    [Header("UI")]
     [SerializeField] private GameObject rocketArt;
+    [SerializeField] private GameObject RefuelButtonUI;
+    [SerializeField] private GameObject RepairButtonUI;
     
     public Passenger CarriedPassenger { get; private set; }
     public Destination DestinationLandedOn {  get; private set; }
     public float MaxHealth { get; private set; } = 100f;
     public float CurrentHealth { get; private set; }
+
+    public int Gold { get; private set; }
 
     public event Action<float> OnRocketTakeDamage;
     public event Action OnRocketDestroyed;
@@ -38,6 +47,11 @@ public class Rocket : MonoBehaviour
         {
             OnRocketTakeDamage?.Invoke(amount);
         }
+    }
+
+    public void AddFuel(float fuelAmount, int goldCost)
+    {
+
     }
 
     public void AllowMovement()
@@ -99,6 +113,16 @@ public class Rocket : MonoBehaviour
     {
         CurrentHealth = MaxHealth;
         movement.AllowMovement();
+    }
+
+    public void AllowRefueling()
+    {
+
+    }
+
+    public void AllowRepairing()
+    {
+
     }
     private void Awake()
     {

@@ -24,6 +24,7 @@ public class CanvasManager : MonoBehaviour
             obj.SetActive(false);
         }
     }
+
     private void Awake()
     {
         canvases.Add(MenuOptions);
