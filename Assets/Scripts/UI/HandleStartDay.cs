@@ -6,7 +6,6 @@ public class HandleStartDay : MonoBehaviour
 {
 	public CanvasGroup FlightButtonsGroup;
 	public CanvasManager Canvases;
-	public CinemachineCamera cam;
 	public Rocket rocket;
 
     private void Start()
@@ -24,20 +23,19 @@ public class HandleStartDay : MonoBehaviour
 	{
 		if (Application.isMobilePlatform)
 		{
-            //cam.gameObject.SetActive(true);
-			while (FlightButtonsGroup.alpha < 1f)
+			FlightButtonsGroup.alpha = 1f;
+
+
+/*            while (FlightButtonsGroup.alpha < 1f)
 			{
-				FlightButtonsGroup.alpha += Time.deltaTime * 0.5f;
+				FlightButtonsGroup.alpha += Time.deltaTime;
 				yield return null;
-			}
-        }
-		else
-		{
-            //cam.gameObject.SetActive(true);
-			//yield return new WaitForSeconds(1);
-        }
+			}*/
+		}
 
 		rocket.AllowMovement();
 		Canvases.Gameplay.SetActive(true);
+
+		yield return null;
 	}
 }

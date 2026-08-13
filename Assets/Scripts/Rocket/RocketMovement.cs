@@ -96,6 +96,40 @@ public class RocketMovement: MonoBehaviour
         }
     }
 
+    public void GetLeftThrusterInputButton(bool isDown)
+    {
+        if (isDown)
+        {
+            horizontal++;
+            moveForward++;
+
+            OnLeftInputStarted?.Invoke();
+        }
+        else if (!isDown)
+        {
+            horizontal--;
+            moveForward--;
+            OnLeftInputFinished?.Invoke();
+        }
+    }
+
+    public void GetRightThrusterInputButton(bool isDown)
+    {
+        if (isDown)
+        {
+            horizontal--;
+            moveForward++;
+
+            OnRightInputStarted?.Invoke();
+        }
+        else if (!isDown)
+        {
+            horizontal++;
+            moveForward--;
+            OnRightInputFinished?.Invoke();
+        }
+    }
+
     public void FixedUpdate()
     {
         if (ControlThrusters())

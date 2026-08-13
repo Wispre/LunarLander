@@ -32,5 +32,7 @@ public class CanvasManager : MonoBehaviour
         canvases.Add(RebindKeyboard);
         canvases.Add(Settings);
         canvases.Add(Gameplay);
+        canvases.Add(RocketRepair);
+        canvases.Add(Dialogue);
     }
 }
