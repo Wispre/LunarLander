@@ -1,12 +1,14 @@
 using System;
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Destination : MonoBehaviour
 {
     public static event Action<Destination> OnLanded;
     public static event Action<Destination> OnLeft;
+
+    public event Action<Rocket> OnlandedLocal;
+    public event Action<Rocket> OnLeftLocal;
 
     public string DestinationName;
     public Transform SpawnPoint;
@@ -71,6 +73,7 @@ public class Destination : MonoBehaviour
             }
 
             Ship.RemoveLandedOnLocation();
+            OnLeftLocal?.Invoke(Ship);
             Ship = null;
             OnLeft?.Invoke(this);
         }
@@ -104,6 +107,7 @@ public class Destination : MonoBehaviour
             LookForCustomer();
         }
 
+        OnlandedLocal?.Invoke(Ship);
         OnLanded?.Invoke(this);
     }
 

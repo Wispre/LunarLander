@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 2658141771809958041}
   - component: {fileID: 518352146603271541}
   - component: {fileID: 6227405367734878852}
+  - component: {fileID: 5789265408152670647}
   m_Layer: 13
   m_Name: Destination White Home
   m_TagString: Untagged
@@ -155,6 +156,18 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &5789265408152670647
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2346301101106660803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6d08a46361fcc394b8d64b3926ee1c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RefuelLocation
 --- !u!1 &3415283894734988384
 GameObject:
   m_ObjectHideFlags: 0
@@ -167,7 +180,7 @@ GameObject:
   m_Layer: 13
   m_Name: Passenger Spawn Point
   m_TagString: Untagged
-  m_Icon: {fileID: 0}
+  m_Icon: {fileID: -5442936267250999957, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1

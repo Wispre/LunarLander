@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static RocketMovement;
 
 public class RocketMovement: MonoBehaviour
 {
@@ -21,6 +22,7 @@ public class RocketMovement: MonoBehaviour
     public event Action<bool> OnRocketCanMoveUpdated;
 
     public event Action OnEmptyGasTank;
+    public event Action<FuelAdjustment> OnFuelAdjusted;
 
     public float ThrusterForce = 8f;
     public float Torque = 2f;
@@ -31,9 +33,9 @@ public class RocketMovement: MonoBehaviour
     [Range(1f, 5f)]
     public float FuelUsageRate = 5f;
     public float Fuel { get; private set; } = 100f;
-    private float fuelCapacity = 100f;
+    public float fuelCapacity { get; private set; } = 100f;
 
-	private float horizontal;
+    private float horizontal;
 	private int moveForward;
     private bool inputIsHeld;
     private FuelState fuelState = FuelState.Full;
@@ -139,7 +141,7 @@ public class RocketMovement: MonoBehaviour
         ClampVelocity();
     }
 
-    public FuelState AddFuel(int amount)
+    public FuelState AddFuel(float amount)
     {
         if (fuelState == FuelState.Full) return FuelState.Full;
 
@@ -150,8 +152,13 @@ public class RocketMovement: MonoBehaviour
             fuelState = FuelState.Full;
             Fuel = fuelCapacity;
         }
+        else
+        {
+            fuelState = FuelState.HasSpace;
+        }
 
-        return FuelState.HasSpace;
+        OnFuelAdjusted?.Invoke(new FuelAdjustment(Fuel, fuelCapacity));
+        return fuelState;
     }
 
     private void ClampVelocity()
@@ -180,6 +187,8 @@ public class RocketMovement: MonoBehaviour
                 Fuel = 0f;
                 OnEmptyGasTank?.Invoke();
             }
+
+            OnFuelAdjusted?.Invoke(new FuelAdjustment(Fuel, fuelCapacity));
         }
     }
 

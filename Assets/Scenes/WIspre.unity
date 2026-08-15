@@ -5334,7 +5334,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &398078585
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6272,7 +6272,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &563287339
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6778,7 +6778,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1106665385
 RectTransform:
   m_ObjectHideFlags: 0
@@ -8322,10 +8322,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Destination White Home
       objectReference: {fileID: 0}
-    - target: {fileID: 3415283894734988384, guid: 4b8ff13e1c356ac4db8d5b2936a8c9fc, type: 3}
-      propertyPath: m_Icon
+    - target: {fileID: 5789265408152670647, guid: 4b8ff13e1c356ac4db8d5b2936a8c9fc, type: 3}
+      propertyPath: destination
       value: 
-      objectReference: {fileID: -5442936267250999957, guid: 0000000000000000d000000000000000, type: 0}
+      objectReference: {fileID: 1432365650}
+    - target: {fileID: 5789265408152670647, guid: 4b8ff13e1c356ac4db8d5b2936a8c9fc, type: 3}
+      propertyPath: fuelPrice.Amount
+      value: 5
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8350,6 +8354,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 4456755152451267076, guid: 1ea0d7003c4429d438d5ea45eff7a169, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 519420031}
     - target: {fileID: 5264348350420137464, guid: 1ea0d7003c4429d438d5ea45eff7a169, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -8465,7 +8473,7 @@ PrefabInstance:
     - target: {fileID: 9181301696412113835, guid: 1ea0d7003c4429d438d5ea45eff7a169, type: 3}
       propertyPath: RefuelButtonUI
       value: 
-      objectReference: {fileID: 1106665384}
+      objectReference: {fileID: 1106665388}
     - target: {fileID: 9181301696412113835, guid: 1ea0d7003c4429d438d5ea45eff7a169, type: 3}
       propertyPath: RepairButtonUI
       value: 
