@@ -10,6 +10,7 @@ public class RepairButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandle
     private Rocket rocket;
     private Coroutine repairingCO;
     private bool canRepair = false;
+    private bool onCooldown;
     private WaitForSeconds delay = new WaitForSeconds(0.5f);
 
     public void SetupCost(AmountCost cost)
@@ -22,9 +23,10 @@ public class RepairButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandle
     {
         if (repairingCO != null) return;
 
-        if (rocket.CanRepair(costPerTick))
+        if (rocket.CanRepair(costPerTick) && !onCooldown)
         {
             canRepair = true;
+            StartCoroutine(ButtonCooldown());
             repairingCO = StartCoroutine(Repair());
         }
     }
@@ -52,6 +54,13 @@ public class RepairButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandle
         }
 
         repairingCO = null;
+    }
+
+    private IEnumerator ButtonCooldown()
+    {
+        onCooldown = true;
+        yield return delay;
+        onCooldown = false;
     }
 
     private void Awake()

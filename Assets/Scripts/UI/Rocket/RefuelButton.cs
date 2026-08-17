@@ -10,6 +10,7 @@ public class RefuelButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandle
     private Rocket rocket;
     private Coroutine refuelingCO;
     private bool canFuel = false;
+    private bool onCooldown;
     private WaitForSeconds delay = new WaitForSeconds(0.5f);
 
     public void SetupCost(AmountCost cost)
@@ -22,9 +23,10 @@ public class RefuelButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandle
     {
         if (refuelingCO != null) return;
 
-        if (rocket.CanFuel(costPerTick))
+        if (rocket.CanFuel(costPerTick) && !onCooldown)
         {
             canFuel = true;
+            StartCoroutine(ButtonCooldown());
             refuelingCO = StartCoroutine(Refuel());
         }
     }
@@ -52,6 +54,13 @@ public class RefuelButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandle
         }
 
         refuelingCO = null;
+    }
+
+    private IEnumerator ButtonCooldown()
+    {
+        onCooldown = true;
+        yield return delay;
+        onCooldown = false;
     }
 
     private void Awake()
