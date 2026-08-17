@@ -22,7 +22,7 @@ public class RocketMovement: MonoBehaviour
     public event Action<bool> OnRocketCanMoveUpdated;
 
     public event Action OnEmptyGasTank;
-    public event Action<FuelAdjustment> OnFuelAdjusted;
+    public event Action<ValueAdjustment> OnFuelAdjusted;
 
     public float ThrusterForce = 8f;
     public float Torque = 2f;
@@ -157,7 +157,7 @@ public class RocketMovement: MonoBehaviour
             fuelState = FuelState.HasSpace;
         }
 
-        OnFuelAdjusted?.Invoke(new FuelAdjustment(Fuel, fuelCapacity));
+        OnFuelAdjusted?.Invoke(new ValueAdjustment(Fuel, fuelCapacity));
         return fuelState;
     }
 
@@ -188,7 +188,7 @@ public class RocketMovement: MonoBehaviour
                 OnEmptyGasTank?.Invoke();
             }
 
-            OnFuelAdjusted?.Invoke(new FuelAdjustment(Fuel, fuelCapacity));
+            OnFuelAdjusted?.Invoke(new ValueAdjustment(Fuel, fuelCapacity));
         }
     }
 

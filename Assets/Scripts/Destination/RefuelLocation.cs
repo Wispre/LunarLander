@@ -3,7 +3,7 @@ using UnityEngine;
 public class RefuelLocation : MonoBehaviour
 {
     [SerializeField] private Destination destination;
-    [SerializeField] private FuelAddedData fuelPrice;
+    [SerializeField] private AmountCost fuelPrice;
 
     private void OnEnable()
     {

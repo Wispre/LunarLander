@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 518352146603271541}
   - component: {fileID: 6227405367734878852}
   - component: {fileID: 5789265408152670647}
+  - component: {fileID: 5338140716413607524}
   m_Layer: 13
   m_Name: Destination White Home
   m_TagString: Untagged
@@ -168,6 +169,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d08a46361fcc394b8d64b3926ee1c63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RefuelLocation
+  destination: {fileID: 518352146603271541}
+  fuelPrice:
+    Amount: 5
+    Cost: 0
+--- !u!114 &5338140716413607524
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2346301101106660803}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a057ae4a31455ce4fb35148e83cb1317, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RepairLocation
+  destination: {fileID: 518352146603271541}
+  repairPrice:
+    Amount: 5
+    Cost: 0
 --- !u!1 &3415283894734988384
 GameObject:
   m_ObjectHideFlags: 0

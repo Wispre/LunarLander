@@ -14,20 +14,20 @@ public class Rocket : MonoBehaviour
     [Header("UI")]
     [SerializeField] private GameObject rocketArt;
     [SerializeField] private RefuelButton RefuelButtonUI;
-    [SerializeField] private GameObject RepairButtonUI;
+    [SerializeField] private RepairButton RepairButtonUI;
     
     public Passenger CarriedPassenger { get; private set; }
     public Destination DestinationLandedOn {  get; private set; }
     public float MaxHealth { get; private set; } = 100f;
     public float CurrentHealth { get; private set; }
 
-    public int Gold { get; private set; }
+    public int Gold { get; private set; } = 100;
 
-    public event Action<float> OnRocketTakeDamage;
+    public event Action<ValueAdjustment> OnHealthAdjusted;
     public event Action OnRocketDestroyed;
     public event Action OnRocketTeleportAfterDeath;
-    public event Action<FuelAddedData> OnFuelAdded;
-    public event Action<FuelAdjustment> OnFuelAdjusted;
+    public event Action<AmountCost> OnFuelAdded;
+    public event Action<ValueAdjustment> OnFuelAdjusted;
 
     private Coroutine shipDestruction;
     private WaitForSeconds explosionDelay = new WaitForSeconds(5f);
@@ -42,18 +42,27 @@ public class Rocket : MonoBehaviour
         if(CurrentHealth <= 0)
         {
             CurrentHealth = 0f;
-            OnRocketTakeDamage?.Invoke(amount);
+            OnHealthAdjusted?.Invoke(new ValueAdjustment(CurrentHealth, MaxHealth));
             DestroyShip();
         }
         else
         {
-            OnRocketTakeDamage?.Invoke(amount);
+            OnHealthAdjusted?.Invoke(new ValueAdjustment(CurrentHealth, MaxHealth));
         }
     }
 
     public bool CanFuel(float cost)
     {
         if(movement.Fuel < movement.fuelCapacity && Gold >= cost)
+        {
+            return true;
+        }
+        return false;
+    }
+
+    public bool CanRepair(float cost)
+    {
+        if(CurrentHealth < MaxHealth && Gold >= cost)
         {
             return true;
         }
@@ -75,8 +84,25 @@ public class Rocket : MonoBehaviour
                 goldCost -= Gold;
                 Gold = 0;
             }
-            OnFuelAdjusted?.Invoke(new FuelAdjustment(movement.Fuel, movement.fuelCapacity));
-            OnFuelAdded?.Invoke(new FuelAddedData(fuelAmount, goldCost));
+            OnFuelAdjusted?.Invoke(new ValueAdjustment(movement.Fuel, movement.fuelCapacity));
+            OnFuelAdded?.Invoke(new AmountCost(fuelAmount, goldCost));
+        }
+    }
+
+    public void Repair(float repairAmount, int goldCost)
+    {
+        if (Gold >= goldCost)
+        {
+            var cost = goldCost;
+            Gold -= goldCost;
+            CurrentHealth += repairAmount;
+
+            if (CurrentHealth > MaxHealth)
+            {
+                CurrentHealth = MaxHealth;
+            }
+
+            OnHealthAdjusted?.Invoke(new ValueAdjustment(CurrentHealth, MaxHealth));
         }
     }
 
@@ -115,6 +141,11 @@ public class Rocket : MonoBehaviour
         return movement.Fuel / movement.fuelCapacity;
     }
 
+    public float GetHealthLevel()
+    {
+        return CurrentHealth / MaxHealth;
+    }
+
     public void Pickup()
     {
         if (DestinationLandedOn == null) return;
@@ -146,7 +177,7 @@ public class Rocket : MonoBehaviour
         movement.AllowMovement();
     }
 
-    public void AllowRefueling(FuelAddedData price)
+    public void AllowRefueling(AmountCost price)
     {
         RefuelButtonUI.gameObject.SetActive(true);
         RefuelButtonUI.SetupCost(price);
@@ -157,9 +188,15 @@ public class Rocket : MonoBehaviour
         RefuelButtonUI.gameObject.SetActive(false);
     }
 
-    public void AllowRepairing()
+    public void AllowRepairing(AmountCost price)
     {
+        RepairButtonUI.gameObject.SetActive(true);
+        RepairButtonUI.SetupCost(price);
+    }
 
+    public void DisallowRepairing()
+    {
+        RepairButtonUI.gameObject.SetActive(false);
     }
     private void Awake()
     {
@@ -173,18 +210,16 @@ public class Rocket : MonoBehaviour
 
     private void OnEnable()
     {
-        movement.OnFuelAdjusted += FireFuelAdjustment;
+        movement.OnFuelAdjusted += FireFuelAdjustmentEvent;
     }
 
     private void OnDisable()
     {
-        movement.OnFuelAdjusted -= FireFuelAdjustment;
+        movement.OnFuelAdjusted -= FireFuelAdjustmentEvent;
     }
 
-    private void FireFuelAdjustment(FuelAdjustment adj)
+    private void FireFuelAdjustmentEvent(ValueAdjustment adj)
     {
-        Debug.Log("Rocket adding");
-
         OnFuelAdjusted?.Invoke(adj);
     }
 
@@ -194,7 +229,7 @@ public class Rocket : MonoBehaviour
 
         if (forceHit >= 2f)
         {
-            LoseHealth(forceHit * 20);
+            LoseHealth(forceHit * 5);
         }
     }
 

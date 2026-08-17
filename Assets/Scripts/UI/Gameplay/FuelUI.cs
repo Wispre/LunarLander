@@ -22,9 +22,8 @@ public class FuelUI : MonoBehaviour
         rocket.OnFuelAdjusted -= UpdateUI;
     }
 
-    private void UpdateUI(FuelAdjustment obj)
+    private void UpdateUI(ValueAdjustment obj)
     {
-        Debug.Log($"amount {obj.change}");
         fill.fillAmount = obj.change;
     }
 }

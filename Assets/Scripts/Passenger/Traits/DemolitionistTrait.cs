@@ -20,17 +20,17 @@ public class DemolitionistTrait : ITipTrait
 
     public void Activate()
     {
-        rocket.OnRocketTakeDamage += CheckCollision;
+        rocket.OnHealthAdjusted += CheckCollision;
     }
 
     public void Deactivate()
     {
-        rocket.OnRocketTakeDamage -= CheckCollision;
+        rocket.OnHealthAdjusted -= CheckCollision;
         Reset();
     }
-    private void CheckCollision(float amount)
+    private void CheckCollision(ValueAdjustment amount)
     {
-        if(amount >= perkData.minDamage)
+        if(amount.current >= perkData.minDamage)
         {
             fareBonus += perkData.bumpTip;
         }

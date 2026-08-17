@@ -1,10 +1,10 @@
-public struct FuelAdjustment
+public struct ValueAdjustment
 {
     public float current;
     public float capacity;
     public float change;
 
-    public FuelAdjustment(float current, float capacity)
+    public ValueAdjustment(float current, float capacity)
     {
         this.current = current;
         this.capacity = capacity;

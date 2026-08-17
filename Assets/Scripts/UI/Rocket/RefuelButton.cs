@@ -12,12 +12,7 @@ public class RefuelButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandle
     private bool canFuel = false;
     private WaitForSeconds delay = new WaitForSeconds(0.5f);
 
-    private void Awake()
-    {
-        rocket = GameObject.FindGameObjectWithTag("Player").GetComponent<Rocket>();
-    }
-
-    public void SetupCost(FuelAddedData cost)
+    public void SetupCost(AmountCost cost)
     {
         amountPerTick = cost.Amount;
         costPerTick = cost.Cost;
@@ -52,9 +47,15 @@ public class RefuelButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandle
             {
                 canFuel = false;
             }
+
             yield return delay;
         }
 
         refuelingCO = null;
+    }
+
+    private void Awake()
+    {
+        rocket = GameObject.FindGameObjectWithTag("Player").GetComponent<Rocket>();
     }
 }
