@@ -179,6 +179,7 @@ public class Rocket : MonoBehaviour
     {
         CurrentHealth = MaxHealth;
         movement.AllowMovement();
+        OnHealthAdjusted?.Invoke(new ValueAdjustment(CurrentHealth, MaxHealth));
     }
 
     public void AllowRefueling(AmountCost price)
@@ -262,8 +263,8 @@ public class Rocket : MonoBehaviour
     {
         OnRocketDestroyed?.Invoke();
 
-        transform.position = startingLocation;
         transform.rotation = Quaternion.identity;
+        transform.position = startingLocation;
         rocketArt.SetActive(true);
         explosionAnimation.SetActive(false);
         explosionParticleSystem.Stop();

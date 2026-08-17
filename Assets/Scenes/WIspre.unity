@@ -8103,6 +8103,22 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FuelUI
   fill: {fileID: 1892545528}
+--- !u!1 &2019322968 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2975816642978446506, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+  m_PrefabInstance: {fileID: 6781762817328357068}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2019322970 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 435142544047633884, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+  m_PrefabInstance: {fileID: 6781762817328357068}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2019322968}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8056f55c536a99844b3f6b1161df9978, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RocketRepairUI
 --- !u!114 &2103331061 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3430395919620645740, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
@@ -8767,6 +8783,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 435142544047633884, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+      propertyPath: rocket
+      value: 
+      objectReference: {fileID: 4913651571147426564}
     - target: {fileID: 1634193971329730469, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -8834,6 +8854,46 @@ PrefabInstance:
     - target: {fileID: 4059256087362305231, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
       propertyPath: m_FillAmount
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4488955662703651405, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4488955662703651405, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4488955662703651405, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4488955662703651405, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2019322970}
+    - target: {fileID: 4488955662703651405, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 2019322968}
+    - target: {fileID: 4488955662703651405, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: FixRocket
+      objectReference: {fileID: 0}
+    - target: {fileID: 4488955662703651405, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 4488955662703651405, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: RocketRepairUI, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 4488955662703651405, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 4488955662703651405, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 4897032701686167986, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
       propertyPath: m_IsActive
