@@ -28,6 +28,7 @@ public class Rocket : MonoBehaviour
     public event Action OnRocketTeleportAfterDeath;
     public event Action<AmountCost> OnFuelAdded;
     public event Action<ValueAdjustment> OnFuelAdjusted;
+    public event Action<int> OnGoldAdjusted;
 
     private Coroutine shipDestruction;
     private WaitForSeconds explosionDelay = new WaitForSeconds(5f);
@@ -84,8 +85,10 @@ public class Rocket : MonoBehaviour
                 goldCost -= Gold;
                 Gold = 0;
             }
+
             OnFuelAdjusted?.Invoke(new ValueAdjustment(movement.Fuel, movement.fuelCapacity));
             OnFuelAdded?.Invoke(new AmountCost(fuelAmount, goldCost));
+            OnGoldAdjusted?.Invoke(cost);
         }
     }
 
@@ -103,6 +106,7 @@ public class Rocket : MonoBehaviour
             }
 
             OnHealthAdjusted?.Invoke(new ValueAdjustment(CurrentHealth, MaxHealth));
+            OnGoldAdjusted?.Invoke(cost);
         }
     }
 
