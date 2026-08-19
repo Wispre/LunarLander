@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public class Passenger : MonoBehaviour
 {
     public static event Action<Destination, Passenger> OnCompletedArrival;
-    public static event Action<Destination> OnPassengerEnterShip;
+    public static event Action<Destination, Passenger> OnPassengerEnterShip;
 
     public PassengerData Info {  get; private set; }
     public float MoveSpeed;
@@ -82,7 +82,7 @@ public class Passenger : MonoBehaviour
         PickingUpPassengerCO = null;
         Debug.Log($"PurpleSquare: Take me to {Info.ArriveAt} and I will give you {Info.Fare}. If you want to get a tip. " +
             $"You have to satisfy my {Info.Trait.GetType()}");
-        OnPassengerEnterShip?.Invoke(spawnedLocation);
+        OnPassengerEnterShip?.Invoke(spawnedLocation, this);
     }
 
     private IEnumerator MoveInsideDestination(Vector3 destinationSpawnPoint)

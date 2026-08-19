@@ -17,7 +17,7 @@ public class Destination : MonoBehaviour
 
     public DestinationDataSO DataSO;
 
-    private Vector3 offset = new Vector3(0f, 0.3f, 0f);
+    public Vector3 offset { get; private set; } = new Vector3(0f, 0.3f, 0f);
     private float LandingDelay = 0.5f;
 
     public Sprite GetIcon()

@@ -46,7 +46,7 @@ public class DestinationsHolder : MonoBehaviour
         }
     }
 
-    public void Unoccupy(Destination destination)
+    public void Unoccupy(Destination destination, Passenger passenger)
     {
         if (Occupied.Contains(destination))
         {
