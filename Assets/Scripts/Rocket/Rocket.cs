@@ -216,16 +216,25 @@ public class Rocket : MonoBehaviour
     private void OnEnable()
     {
         movement.OnFuelAdjusted += FireFuelAdjustmentEvent;
+        Passenger.OnCompletedArrival += PassengerDelivered;
     }
 
     private void OnDisable()
     {
         movement.OnFuelAdjusted -= FireFuelAdjustmentEvent;
+        Passenger.OnCompletedArrival -= PassengerDelivered;
     }
 
     private void FireFuelAdjustmentEvent(ValueAdjustment adj)
     {
         OnFuelAdjusted?.Invoke(adj);
+    }
+    private void PassengerDelivered(Destination destination, Passenger passenger)
+    {
+        var goldEarned = passenger.GetTotalCompensation();
+
+        Gold += goldEarned;
+        OnGoldAdjusted?.Invoke(goldEarned);
     }
 
     private void OnCollisionEnter2D(Collision2D collision)

@@ -26,7 +26,7 @@ public class PassengerSpawner : MonoBehaviour
         PassengerVisuals visual = Visuals.GetRandom();
         Destination destination = GetTargetDestination(Spawn);
         ITipTrait trait = TipTraitsManager.GetRandomTrait();
-        float fare = GenerateFare(Spawn, destination);
+        int fare = GenerateFare(Spawn, destination);
 
         return new PassengerData(visual, destination, Spawn, trait, fare);
     }
@@ -82,9 +82,9 @@ public class PassengerSpawner : MonoBehaviour
         return goTo;
     }
 
-    private float GenerateFare(Destination Start, Destination End)
+    private int GenerateFare(Destination Start, Destination End)
     {
-        var fare = Calculator.GenerateFare(Start.GetCoordinates(), End.GetCoordinates(), TipPerUnit);
+        var fare = (int)Calculator.GenerateFare(Start.GetCoordinates(), End.GetCoordinates(), TipPerUnit);
         return fare;
     }
 

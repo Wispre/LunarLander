@@ -29,6 +29,18 @@ public class Passenger : MonoBehaviour
         FareText.text = "$" + Mathf.CeilToInt(Info.Fare).ToString();
     }
 
+    public int GetTotalCompensation()
+    {
+        if (Info.Trait.IsCompleted())
+        {
+            return Info.Fare + Info.Trait.GetFareBonus();
+        }
+        else
+        {
+            return Info.Fare;
+        }
+    }
+
     public void AllowPickup(bool allow)
     {
         CanPickup = allow;
@@ -67,7 +79,6 @@ public class Passenger : MonoBehaviour
         rocket.AllowMovement();
 
         gameObject.SetActive(false);
-        //StopCoroutine(PickingUpPassengerCO);
         PickingUpPassengerCO = null;
         Debug.Log($"PurpleSquare: Take me to {Info.ArriveAt} and I will give you {Info.Fare}. If you want to get a tip. " +
             $"You have to satisfy my {Info.Trait.GetType()}");
