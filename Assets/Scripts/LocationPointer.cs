@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class LocationPointer : MonoBehaviour
@@ -5,6 +6,8 @@ public class LocationPointer : MonoBehaviour
     public bool isOn {  get; private set; }
 
     [SerializeField] private GameObject worldPointer;
+    [SerializeField] private SpriteRenderer[] worldPointerSpriteRenderers = new SpriteRenderer[2];
+    [Space]
     [SerializeField] private GameObject uiPointer;
     [Space]
     [SerializeField] private GameObject pointer;
@@ -12,7 +15,13 @@ public class LocationPointer : MonoBehaviour
     [SerializeField] [Min(1)] private float closeRadiusOffset = 1.5f;
     [SerializeField] private float borderOffset = 0.5f;
     [SerializeField] private RectTransform locationPointerUI;
+    [SerializeField] private CanvasGroup locationPointerCanvasGroupUI;
     [SerializeField] private RectTransform locationPointerArrow;
+    [Space]
+    [SerializeField] private Rocket rocket;
+
+    private Passenger currentPassenger;
+    private float uiCanvasGroupMaxTransparency;
 
 
     private Vector3 target;
@@ -22,16 +31,21 @@ public class LocationPointer : MonoBehaviour
     private void Awake()
     {
         cam = Camera.main;
+        uiCanvasGroupMaxTransparency = locationPointerCanvasGroupUI.alpha;
+
+        worldPointerSpriteRenderers = worldPointer.GetComponentsInChildren<SpriteRenderer>(true);
     }
 
     private void OnEnable()
     {
         Passenger.OnPassengerEnterShip += ActivatePointer;
+        Passenger.OnCompletedArrival += DeactivatePointer;
     }
 
     private void OnDisable()
     {
         Passenger.OnPassengerEnterShip -= ActivatePointer;
+        Passenger.OnCompletedArrival -= DeactivatePointer;
     }
 
     private void ActivatePointer(Destination destination, Passenger passenger)
@@ -41,6 +55,7 @@ public class LocationPointer : MonoBehaviour
 
         target = passenger.Info.ArriveAt.gameObject.transform.position + destination.offset;
         isPointerOn = true;
+        currentPassenger = passenger;
     }
 
     private Vector3 PlacePointer()
@@ -95,10 +110,48 @@ public class LocationPointer : MonoBehaviour
         return finalRot;
     }
 
+    private void UpdateTransparency()
+    {
+        var distance = Vector3.Distance(currentPassenger.Info.ArriveAt.transform.position, rocket.transform.position);
+
+        if(distance < 3f)
+        {
+            locationPointerCanvasGroupUI.alpha = 0f;
+
+            for (int i = 0; i < worldPointerSpriteRenderers.Length; i++)
+            {
+                var sr = worldPointerSpriteRenderers[i];
+                Color col = sr.color;
+                col.a = 0f;
+                sr.color = col;
+            }
+        }
+        else if(distance > 3f)
+        {
+            locationPointerCanvasGroupUI.alpha = 1f;
+
+            foreach(SpriteRenderer sr in worldPointerSpriteRenderers)
+            {
+                Color col = sr.color;
+                col.a = 1f;
+                sr.color = col;
+            }
+        }
+    }
+
+    private void DeactivatePointer(Destination destination, Passenger passenger)
+    {
+        isPointerOn = false;
+        currentPassenger = null;
+        worldPointer.SetActive(false);
+        uiPointer.SetActive(false);
+    }
+
     private void LateUpdate()
     {
         if (isPointerOn)
         {
+            UpdateTransparency();
             var locationPointerSpot = PlacePointer();
             var locationPointerRotation = RotatePointer();
             PlaceUIPointer(locationPointerSpot, locationPointerRotation);
