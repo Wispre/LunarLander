@@ -114,7 +114,7 @@ public class LocationPointer : MonoBehaviour
     {
         var distance = Vector3.Distance(currentPassenger.Info.ArriveAt.transform.position, rocket.transform.position);
 
-        if(distance < 3f)
+        if(distance < 2f)
         {
             locationPointerCanvasGroupUI.alpha = 0f;
 
@@ -126,14 +126,28 @@ public class LocationPointer : MonoBehaviour
                 sr.color = col;
             }
         }
-        else if(distance > 3f)
+        else if(distance > 5f)
         {
-            locationPointerCanvasGroupUI.alpha = 1f;
+            locationPointerCanvasGroupUI.alpha = uiCanvasGroupMaxTransparency;
 
             foreach(SpriteRenderer sr in worldPointerSpriteRenderers)
             {
                 Color col = sr.color;
                 col.a = 1f;
+                sr.color = col;
+            }
+        }
+        else
+        {
+            var range = Mathf.InverseLerp(2f, 5f, distance);
+            var canvasGroupTransparency = Mathf.Lerp(0f, uiCanvasGroupMaxTransparency, range);
+
+            locationPointerCanvasGroupUI.alpha = canvasGroupTransparency;
+
+            foreach (SpriteRenderer sr in worldPointerSpriteRenderers)
+            {
+                Color col = sr.color;
+                col.a = range;
                 sr.color = col;
             }
         }
