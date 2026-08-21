@@ -1,11 +1,14 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 
 public class GoldUI : MonoBehaviour
 {
     [SerializeField] private TMP_Text textUI;
+    [SerializeField] private TMP_Text goldGainLostUI;
 
     private Rocket rocket;
+    private bool isFading;
 
     private void Awake()
     {
@@ -25,5 +28,39 @@ public class GoldUI : MonoBehaviour
     private void UpdateUI(int cost)
     {
         textUI.text = "$" + rocket.Gold.ToString();
+
+        if (!isFading)
+        {
+            StartCoroutine(FadeAmount(cost));
+        }
+        else
+        {
+            StopAllCoroutines();
+            StartCoroutine(FadeAmount(cost));
+        }
+    }
+
+    private IEnumerator FadeAmount(int amountAdjusted)
+    {
+        isFading = true;
+        goldGainLostUI.alpha = 1f;
+
+        if(amountAdjusted > 0)
+        {
+            goldGainLostUI.text = $"${amountAdjusted}";
+        }
+        else if(amountAdjusted < 0)
+        {
+            goldGainLostUI.text = $"- ${amountAdjusted}";
+        }
+
+
+            while (goldGainLostUI.alpha > 0f)
+            {
+                goldGainLostUI.alpha -= Time.deltaTime;
+                yield return null;
+            }
+
+        isFading = false;
     }
 }
