@@ -88,7 +88,7 @@ public class Rocket : MonoBehaviour
 
             OnFuelAdjusted?.Invoke(new ValueAdjustment(movement.Fuel, movement.fuelCapacity));
             OnFuelAdded?.Invoke(new AmountCost(fuelAmount, goldCost));
-            OnGoldAdjusted?.Invoke(cost);
+            OnGoldAdjusted?.Invoke(-cost);
         }
     }
 
@@ -106,7 +106,7 @@ public class Rocket : MonoBehaviour
             }
 
             OnHealthAdjusted?.Invoke(new ValueAdjustment(CurrentHealth, MaxHealth));
-            OnGoldAdjusted?.Invoke(cost);
+            OnGoldAdjusted?.Invoke(-cost);
         }
     }
 

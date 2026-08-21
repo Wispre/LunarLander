@@ -47,11 +47,11 @@ public class GoldUI : MonoBehaviour
 
         if(amountAdjusted > 0)
         {
-            goldGainLostUI.text = $"${amountAdjusted}";
+            goldGainLostUI.text = $"${Mathf.Abs(amountAdjusted)}";
         }
         else if(amountAdjusted < 0)
         {
-            goldGainLostUI.text = $"- ${amountAdjusted}";
+            goldGainLostUI.text = $"-${Mathf.Abs(amountAdjusted)}";
         }
 
 
