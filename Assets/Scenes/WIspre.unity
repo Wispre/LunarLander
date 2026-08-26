@@ -5660,7 +5660,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1658122892967448501, guid: 4c76793263923da4790bac513ceb007f, type: 3}
   m_PrefabInstance: {fileID: 1557242717805376208}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1557242717805376209}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f56163545cda342418ea919564bf8cb1, type: 3}
@@ -5671,7 +5671,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1425291260514720025, guid: 4c76793263923da4790bac513ceb007f, type: 3}
   m_PrefabInstance: {fileID: 1557242717805376208}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1557242717805376209}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2ad7df999272ed044854a056ca074646, type: 3}
@@ -9175,8 +9175,28 @@ PrefabInstance:
     - {fileID: 6855081851660739215, guid: 4c76793263923da4790bac513ceb007f, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6678658108492050642, guid: 4c76793263923da4790bac513ceb007f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1557242717805376210}
   m_SourcePrefab: {fileID: 100100000, guid: 4c76793263923da4790bac513ceb007f, type: 3}
+--- !u!1 &1557242717805376209 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6678658108492050642, guid: 4c76793263923da4790bac513ceb007f, type: 3}
+  m_PrefabInstance: {fileID: 1557242717805376208}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1557242717805376210
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1557242717805376209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e7fa3d582609ad4e80a8805c665b2a3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TimeMode
 --- !u!1001 &1980514781079736164
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9291,12 +9311,28 @@ PrefabInstance:
       value: Destination White Home
       objectReference: {fileID: 0}
     - target: {fileID: 5338140716413607524, guid: 4b8ff13e1c356ac4db8d5b2936a8c9fc, type: 3}
+      propertyPath: amountCost.Cost
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338140716413607524, guid: 4b8ff13e1c356ac4db8d5b2936a8c9fc, type: 3}
       propertyPath: repairPrice.Cost
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338140716413607524, guid: 4b8ff13e1c356ac4db8d5b2936a8c9fc, type: 3}
+      propertyPath: amountCost.Amount
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5789265408152670647, guid: 4b8ff13e1c356ac4db8d5b2936a8c9fc, type: 3}
       propertyPath: fuelPrice.Cost
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5789265408152670647, guid: 4b8ff13e1c356ac4db8d5b2936a8c9fc, type: 3}
+      propertyPath: amountCost.Cost
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5789265408152670647, guid: 4b8ff13e1c356ac4db8d5b2936a8c9fc, type: 3}
+      propertyPath: amountCost.Amount
+      value: 5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9512,6 +9548,10 @@ PrefabInstance:
       propertyPath: m_Color.a
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1527035415163246395, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -207
+      objectReference: {fileID: 0}
     - target: {fileID: 1634193971329730469, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -9551,6 +9591,14 @@ PrefabInstance:
     - target: {fileID: 1634193971329730469, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2170861175364383024, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 513.4455
+      objectReference: {fileID: 0}
+    - target: {fileID: 2170861175364383024, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 256.72278
       objectReference: {fileID: 0}
     - target: {fileID: 2575537143825962944, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
       propertyPath: rocket
@@ -9668,6 +9716,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5986643442517939600, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6859857235407256484, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -206.4
+      objectReference: {fileID: 0}
     - target: {fileID: 7175100713534988564, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
       propertyPath: m_Name
       value: Gold Panel
@@ -9675,6 +9731,22 @@ PrefabInstance:
     - target: {fileID: 7175100713534988564, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7300860228542222356, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 397.1003
+      objectReference: {fileID: 0}
+    - target: {fileID: 7300860228542222356, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 42.343506
+      objectReference: {fileID: 0}
+    - target: {fileID: 7866200934416047006, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 396.4977
+      objectReference: {fileID: 0}
+    - target: {fileID: 7866200934416047006, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 43.75702
       objectReference: {fileID: 0}
     - target: {fileID: 7874150796059983899, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
       propertyPath: m_Color.a

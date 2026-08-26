@@ -21,21 +21,18 @@ public class HandleStartDay : MonoBehaviour
 
 	private IEnumerator EnableControls()
 	{
-		if (Application.isMobilePlatform)
+        rocket.AllowMovement();
+        Canvases.Gameplay.SetActive(true);
+
+        if (Application.isMobilePlatform)
 		{
 			FlightButtonsGroup.alpha = 1f;
 
-
-/*            while (FlightButtonsGroup.alpha < 1f)
+			while (FlightButtonsGroup.alpha < 1f)
 			{
 				FlightButtonsGroup.alpha += Time.deltaTime;
 				yield return null;
-			}*/
+			}
 		}
-
-		rocket.AllowMovement();
-		Canvases.Gameplay.SetActive(true);
-
-		yield return null;
 	}
 }

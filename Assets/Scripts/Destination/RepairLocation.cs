@@ -1,28 +1,11 @@
-using UnityEngine;
-
-public class RepairLocation : MonoBehaviour
+public class RepairLocation : SpecialLocation
 {
-    [SerializeField] private Destination destination;
-    [SerializeField] private AmountCost repairPrice;
-
-    private void OnEnable()
+    protected override void ShowUI(Rocket rocket)
     {
-        destination.OnlandedLocal += DisplayRepairUI;
-        destination.OnLeftLocal += HideRepairUI;
+        rocket.AllowRepairing(amountCost);
     }
 
-    private void OnDisable()
-    {
-        destination.OnlandedLocal -= DisplayRepairUI;
-        destination.OnLeftLocal -= HideRepairUI;
-    }
-
-    private void DisplayRepairUI(Rocket rocket)
-    {
-        rocket.AllowRepairing(repairPrice);
-    }
-
-    private void HideRepairUI(Rocket rocket)
+    protected override void HideUI(Rocket rocket)
     {
         rocket.DisallowRepairing();
     }

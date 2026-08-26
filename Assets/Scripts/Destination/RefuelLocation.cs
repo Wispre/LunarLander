@@ -1,28 +1,11 @@
-using UnityEngine;
-
-public class RefuelLocation : MonoBehaviour
+public class RefuelLocation : SpecialLocation
 {
-    [SerializeField] private Destination destination;
-    [SerializeField] private AmountCost fuelPrice;
-
-    private void OnEnable()
+    protected override void ShowUI(Rocket rocket)
     {
-        destination.OnlandedLocal += DisplayRefuelUI;
-        destination.OnLeftLocal += HideRefuelUI;
+        rocket.AllowRefueling(amountCost);
     }
 
-    private void OnDisable()
-    {
-        destination.OnlandedLocal -= DisplayRefuelUI;
-        destination.OnLeftLocal -= HideRefuelUI;
-    }
-
-    private void DisplayRefuelUI(Rocket rocket)
-    {
-        rocket.AllowRefueling(fuelPrice);
-    }
-
-    private void HideRefuelUI(Rocket rocket)
+    protected override void HideUI(Rocket rocket)
     {
         rocket.DisAllowRefueling();
     }
