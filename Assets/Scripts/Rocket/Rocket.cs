@@ -15,6 +15,7 @@ public class Rocket : MonoBehaviour
     [SerializeField] private GameObject rocketArt;
     [SerializeField] private RefuelButton RefuelButtonUI;
     [SerializeField] private RepairButton RepairButtonUI;
+    [SerializeField] private GameObject TimeModeButtonUI;
     
     public Passenger CarriedPassenger { get; private set; }
     public Destination DestinationLandedOn {  get; private set; }
@@ -133,6 +134,11 @@ public class Rocket : MonoBehaviour
     public void RemoveLandedOnLocation()
     {
         this.DestinationLandedOn = null;
+    }
+
+    public GameObject GetTimerModeUIButton()
+    {
+        return TimeModeButtonUI;
     }
 
     public float GetCurrentFuel()

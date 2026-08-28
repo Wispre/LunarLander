@@ -4,8 +4,8 @@ using UnityEngine.EventSystems;
 
 public class RefuelButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
-    private float amountPerTick;
-    private int costPerTick;
+    public float amountPerTick { get; private set; }
+    public int costPerTick { get; private set; }
 
     private Rocket rocket;
     private Coroutine refuelingCO;
