@@ -27,9 +27,13 @@ public class TimerModeStartingUI : MonoBehaviour
 
             var newText = timer.ToString("F0");
 
-            if (countUI.text != newText)
+            if (countUI.text != newText && newText != "0")
             {
                 countUI.text = newText;
+            }
+            else if (newText == "0")
+            {
+                countUI.text = "GO !!!";
             }
         }
 
