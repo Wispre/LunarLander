@@ -27,6 +27,8 @@ public class GoldUI : MonoBehaviour
 
     private void UpdateUI(int cost)
     {
+        if (cost == 0) return;
+
         textUI.text = "$" + rocket.Gold.ToString();
 
         if (!isFading)
