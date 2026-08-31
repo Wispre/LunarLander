@@ -17,9 +17,14 @@ public class PassengerSpawner : MonoBehaviour
     public FareCalculator Calculator;
     [Min(0)]
     public int TipPerUnit;
+    [Header("Passengers")]
+    [SerializeField] private GameObject passengersInUse;
+    [SerializeField] private GameObject passengersAvailable;
 
     private List<Destination> destinationsListCopy;
     private List<Passenger> passengers = new();
+
+    private List<PassengerData> savedPassengers = new();
 
     public PassengerData GenerateData(Destination Spawn)
     {
@@ -37,10 +42,45 @@ public class PassengerSpawner : MonoBehaviour
 
     private void Start()
     {
+        SpawnNewPassengers();
+    }
+    public void SpawnNewPassengers(bool save = false)
+    {
+        if (save)
+        {
+            SaveCurrentPassengersData();
+        }
+
+        ClearPassengers();
+        SpawnPassengers();
+    }
+
+    private Passenger SpawnPassenger(Vector3 position, Quaternion rot)
+    {
+        Passenger pass;
+
+        if(passengersAvailable.transform.childCount > 0)
+        {
+            pass = passengersAvailable.transform.GetChild(0).GetComponent<Passenger>();
+            pass.transform.parent = passengersInUse.transform;
+        }
+        else
+        {
+            pass = Instantiate(PassengerPrefab, position, rot);
+            pass.transform.parent = passengersInUse.transform;
+        }
+
+        pass.gameObject.SetActive(true);
+
+        return pass;
+    }
+
+    private void SpawnPassengers()
+    {
         for (int i = 0; i < Destinations.PickupLocations.Count; i++)
         {
             var destination = Destinations.PickupLocations[i];
-            var passenger = Instantiate(PassengerPrefab, destination.SpawnPoint.position, Quaternion.identity);
+            var passenger = SpawnPassenger(destination.SpawnPoint.position, Quaternion.identity);
 
             GivePassengerData(destination, passenger);
             SetupIcons(passenger);
@@ -52,6 +92,7 @@ public class PassengerSpawner : MonoBehaviour
             }
         }
     }
+
     private void OnEnable()
     {
         Passenger.OnCompletedArrival += SpawnPassenger;
@@ -60,6 +101,29 @@ public class PassengerSpawner : MonoBehaviour
     private void OnDisable()
     {
         Passenger.OnCompletedArrival -= SpawnPassenger;
+    }
+
+    private void SaveCurrentPassengersData()
+    {
+        foreach (Passenger pass in passengers)
+        {
+            savedPassengers.Add(pass.Info);
+        }
+    }
+/*
+    private void SpawnSavedPassengers()
+    {
+        ClearPassengers();
+        
+        for (int i = 0; i < savedPassengers.Count; i++)
+        {
+
+        }
+    }*/
+
+    private void ClearPassengers()
+    {
+        destinationHolder.UnoccupyAll();
     }
 
     private Destination GetTargetDestination(Destination from)

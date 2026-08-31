@@ -55,4 +55,15 @@ public class DestinationsHolder : MonoBehaviour
             destination.RemoveWaitingPassenger();
         }
     }
+
+    public void UnoccupyAll()
+    {
+        foreach(Destination destination in Occupied)
+        {
+            destination.WaitingPassenger.gameObject.SetActive(false);
+            destination.RemoveWaitingPassenger();
+            Vacant.Add(destination);
+        }
+        Occupied.Clear();
+    }
 }
