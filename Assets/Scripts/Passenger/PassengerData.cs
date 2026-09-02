@@ -12,6 +12,7 @@ public class PassengerData
     {
         this.ProfilePicture = visuals.ProfilePicture;
         this.ArriveAt = arriveAt;
+        this.StartingLocation = startingLocations;
         this.Trait = Trait;
         this.Fare = amount;
     }

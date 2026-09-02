@@ -19,7 +19,7 @@ public class PassengerSpawner : MonoBehaviour
     public int TipPerUnit;
     [Header("Passengers")]
     [SerializeField] private GameObject passengersInUse;
-    [SerializeField] private GameObject passengersAvailable;
+    [SerializeField] private GameObject passengersUnused;
 
     private List<Destination> destinationsListCopy;
     private List<Passenger> passengers = new();
@@ -35,6 +35,32 @@ public class PassengerSpawner : MonoBehaviour
 
         return new PassengerData(visual, destination, Spawn, trait, fare);
     }
+
+    public void SpawnNewPassengers(bool save = false)
+    {
+        SpawnPassengers();
+
+        if (save)
+        {
+            SaveCurrentPassengers();
+        }
+    }
+
+    public void SpawnSavedPassengers()
+    {
+        if (savedPassengers.Count == 0) return;
+
+        for (int i = 0; i < savedPassengers.Count; i++)
+        {
+            var pass = passengersUnused.transform.GetChild(0).GetComponent<Passenger>();
+            pass.AddData(savedPassengers[i], savedPassengers[i].StartingLocation);
+            pass.gameObject.SetActive(true);
+            pass.transform.parent = passengersInUse.transform;
+            pass.transform.position = savedPassengers[i].StartingLocation.SpawnPoint.position;
+            pass.transform.rotation = Quaternion.identity;
+        }
+    }
+
     private void Awake()
     {
         destinationsListCopy = new List<Destination>(destinationHolder.PickupLocations);
@@ -42,34 +68,25 @@ public class PassengerSpawner : MonoBehaviour
 
     private void Start()
     {
-        SpawnNewPassengers();
-    }
-    public void SpawnNewPassengers(bool save = false)
-    {
-        if (save)
-        {
-            SaveCurrentPassengersData();
-        }
-
+        SpawnNewPassengers(true);
         ClearPassengers();
-        SpawnPassengers();
+        SpawnSavedPassengers();
     }
 
-    private Passenger SpawnPassenger(Vector3 position, Quaternion rot)
+    private Passenger SpawnSoulessPassenger(Vector3 position, Quaternion rot)
     {
         Passenger pass;
 
-        if(passengersAvailable.transform.childCount > 0)
+        if(passengersUnused.transform.childCount > 0)
         {
-            pass = passengersAvailable.transform.GetChild(0).GetComponent<Passenger>();
-            pass.transform.parent = passengersInUse.transform;
+            pass = passengersUnused.transform.GetChild(0).GetComponent<Passenger>();
         }
         else
         {
             pass = Instantiate(PassengerPrefab, position, rot);
-            pass.transform.parent = passengersInUse.transform;
         }
 
+        pass.transform.parent = passengersInUse.transform;
         pass.gameObject.SetActive(true);
 
         return pass;
@@ -80,7 +97,7 @@ public class PassengerSpawner : MonoBehaviour
         for (int i = 0; i < Destinations.PickupLocations.Count; i++)
         {
             var destination = Destinations.PickupLocations[i];
-            var passenger = SpawnPassenger(destination.SpawnPoint.position, Quaternion.identity);
+            var passenger = SpawnSoulessPassenger(destination.SpawnPoint.position, Quaternion.identity);
 
             GivePassengerData(destination, passenger);
             SetupIcons(passenger);
@@ -103,28 +120,28 @@ public class PassengerSpawner : MonoBehaviour
         Passenger.OnCompletedArrival -= SpawnPassenger;
     }
 
-    private void SaveCurrentPassengersData()
+    public void ClearPassengers()
     {
-        foreach (Passenger pass in passengers)
+        for (int i = passengersInUse.transform.childCount - 1; i >= 0; i--)
         {
-            savedPassengers.Add(pass.Info);
+            var passObj = passengersInUse.transform.GetChild(i).gameObject;
+            passObj.transform.parent = passengersUnused.transform;
+            passObj.SetActive(false);
+            passObj.name = $"Passenger {i} cleared";
         }
-    }
-/*
-    private void SpawnSavedPassengers()
-    {
-        ClearPassengers();
-        
-        for (int i = 0; i < savedPassengers.Count; i++)
-        {
 
-        }
-    }*/
-
-    private void ClearPassengers()
-    {
         destinationHolder.UnoccupyAll();
     }
+
+    private void SaveCurrentPassengers()
+    {
+        savedPassengers.Clear();
+        foreach (Passenger passenger in passengersInUse.transform.GetComponentsInChildren<Passenger>())
+        {
+            savedPassengers.Add(passenger.Info);
+        }
+    }
+
 
     private Destination GetTargetDestination(Destination from)
     {
