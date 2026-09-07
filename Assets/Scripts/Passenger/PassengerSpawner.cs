@@ -53,7 +53,7 @@ public class PassengerSpawner : MonoBehaviour
         for (int i = 0; i < savedPassengers.Count; i++)
         {
             var pass = passengersUnused.transform.GetChild(0).GetComponent<Passenger>();
-            pass.AddData(savedPassengers[i], savedPassengers[i].StartingLocation);
+            pass.AddData(savedPassengers[i], savedPassengers[i].StartingLocation, this);
             pass.gameObject.SetActive(true);
             pass.transform.parent = passengersInUse.transform;
             pass.transform.position = savedPassengers[i].StartingLocation.SpawnPoint.position;
@@ -69,8 +69,6 @@ public class PassengerSpawner : MonoBehaviour
     private void Start()
     {
         SpawnNewPassengers(true);
-        ClearPassengers();
-        SpawnSavedPassengers();
     }
 
     private Passenger SpawnSoulessPassenger(Vector3 position, Quaternion rot)
@@ -212,6 +210,6 @@ public class PassengerSpawner : MonoBehaviour
     private void GivePassengerData(Destination current, Passenger passenger)
     {
         var passData = GenerateData(current);
-        passenger.AddData(passData, current);
+        passenger.AddData(passData, current, this);
     }
 }

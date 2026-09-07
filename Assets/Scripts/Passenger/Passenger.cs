@@ -21,11 +21,13 @@ public class Passenger : MonoBehaviour
 
     private Coroutine PickingUpPassengerCO;
     private Destination spawnedLocation;
+    private PassengerSpawner spawner;
 
-    public void AddData(PassengerData data, Destination spawnedLocation)
+    public void AddData(PassengerData data, Destination spawnedLocation, PassengerSpawner spawner)
     {
         this.Info = data;
         this.spawnedLocation = spawnedLocation;
+        this.spawner = spawner;
         FareText.text = "$" + Mathf.CeilToInt(Info.Fare).ToString();
     }
 
