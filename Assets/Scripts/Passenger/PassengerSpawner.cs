@@ -15,8 +15,9 @@ public class PassengerSpawner : MonoBehaviour
     public DestinationsHolder destinationHolder;
     [Space(10)]
     public FareCalculator Calculator;
-    [Min(0)]
-    public int TipPerUnit;
+
+    [SerializeField] private GameStateManager gameStateManager;
+    [SerializeField] private int timerModeBonusMultiplier;
     [Header("Passengers")]
     [SerializeField] private GameObject passengersInUse;
     [SerializeField] private GameObject passengersUnused;
@@ -103,7 +104,7 @@ public class PassengerSpawner : MonoBehaviour
             passengers.Add(passenger);
             if (Destinations.DestinationIsVacant(destination))
             {
-                Destinations.Occupy(destination, passenger);
+                Destinations.Occupy(passenger, destination);
             }
         }
     }
@@ -111,11 +112,13 @@ public class PassengerSpawner : MonoBehaviour
     private void OnEnable()
     {
         Passenger.OnCompletedArrival += SpawnPassenger;
+        Passenger.OnEjectFinished += SpawnPassenger;
     }
 
     private void OnDisable()
     {
         Passenger.OnCompletedArrival -= SpawnPassenger;
+        Passenger.OnEjectFinished -= SpawnPassenger;
     }
 
     public void ClearPassengers()
@@ -163,32 +166,50 @@ public class PassengerSpawner : MonoBehaviour
 
     private int GenerateFare(Destination Start, Destination End)
     {
-        var fare = (int)Calculator.GenerateFare(Start.GetCoordinates(), End.GetCoordinates(), TipPerUnit);
+        var fare = (int)Calculator.GenerateFare(Start.GetCoordinates(), End.GetCoordinates());
+
+        if(gameStateManager.currentGameState == GameState.Timer)
+        {
+            fare *= timerModeBonusMultiplier;
+        }
+
         return fare;
     }
 
-    private void SpawnPassenger(Destination arrivedAt, Passenger passenger)
+    private void SpawnPassenger(Passenger passenger,  Destination destination)
     {
         Destination targetSpawn = null;
         List<Destination> shrinkingList = new List<Destination>(Destinations.PickupLocations);
 
-        shrinkingList.Remove(arrivedAt);
-
-        while (targetSpawn == null && shrinkingList.Count > 0)
+        if (destination == null)
         {
-            var testSpawnSpot = shrinkingList.GetRandomObjectAndShorterList(out shrinkingList);
-            var passengerPos = passenger.gameObject.transform.position;
-            var testSpawnPos = testSpawnSpot.transform.position;
-
-            if (Vector3.Distance(passengerPos, testSpawnPos) >= MinSpawnDistance && testSpawnSpot.WaitingPassenger == null)
-            {
-                SpawnInFarVacantLocation(testSpawnSpot, targetSpawn, passenger);
-                targetSpawn = testSpawnSpot;
-
-                GivePassengerData(targetSpawn, passenger);
-                SetupIcons(passenger);
-            }
+            shrinkingList.Remove(passenger.Info.ArriveAt);
         }
+        else
+        {
+            shrinkingList.Remove(destination);
+        }
+
+            while (targetSpawn == null && shrinkingList.Count > 0)
+            {
+                var testSpawnSpot = shrinkingList.GetRandomObjectAndShorterList(out shrinkingList);
+                var passengerPos = passenger.gameObject.transform.position;
+                var testSpawnPos = testSpawnSpot.transform.position;
+
+                if (Vector3.Distance(passengerPos, testSpawnPos) >= MinSpawnDistance && testSpawnSpot.WaitingPassenger == null)
+                {
+                    SpawnInFarVacantLocation(testSpawnSpot, targetSpawn, passenger);
+                    targetSpawn = testSpawnSpot;
+
+                    GivePassengerData(targetSpawn, passenger);
+                    SetupIcons(passenger);
+                }
+            }
+    }
+
+    private void SpawnPassenger(Passenger passenger)
+    {
+        SpawnPassenger(passenger, null);
     }
 
     private void SetupIcons(Passenger passenger)
@@ -204,7 +225,7 @@ public class PassengerSpawner : MonoBehaviour
         passenger.transform.position = targetSpawn.SpawnPoint.position;
         if (Destinations.DestinationIsVacant(targetSpawn))
         {
-            Destinations.Occupy(targetSpawn, passenger);
+            Destinations.Occupy(passenger, targetSpawn);
         }
     }
     private void GivePassengerData(Destination current, Passenger passenger)

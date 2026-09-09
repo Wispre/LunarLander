@@ -5,8 +5,7 @@ using UnityEngine;
 
 public class TimerModeStartingUI : MonoBehaviour
 {
-    public event Action OnTimerFinished;
-    public event Action OnTimerCanceledEarly;
+    public event Action<TimerEndReason> OnTimerFinished;
 
     [SerializeField] private GameObject countdownUI;
     [SerializeField] private TMP_Text countUI;
@@ -14,13 +13,14 @@ public class TimerModeStartingUI : MonoBehaviour
     [Header("Gameplay Timer")]
     [SerializeField] private GameObject timerPanel;
     [SerializeField] private TMP_Text timerGamePlayTextUI;
-    [Header("Results UI")]
-    [SerializeField] private GameObject ResultsUI;
+    [Header("Results")]
+    [SerializeField] private GameObject resultsUI;
+    [SerializeField] private GameObject resultsMainPanelUI;
 
     private float timer;
 
     private Rocket rocket;
-    private float maxTime = 5f;
+    private float maxTime = 30f;
 
     public void InitiateCountdown()
     {
@@ -66,6 +66,7 @@ public class TimerModeStartingUI : MonoBehaviour
     private IEnumerator StartMode()
     {
         timer = maxTime;
+        resultsUI.SetActive(true);
         while (timer > 0f)
         {
             timer -= Time.deltaTime;
@@ -86,17 +87,19 @@ public class TimerModeStartingUI : MonoBehaviour
                 yield return null;
         }
 
-        ShowResults();
-    }
-
-    private void ShowResults()
-    {
+        resultsMainPanelUI.SetActive(true);
         Time.timeScale = 0f;
-        ResultsUI.SetActive(true);
+        OnTimerFinished?.Invoke(TimerEndReason.Finished);
     }
 
     private void Awake()
     {
         rocket = GameObject.FindGameObjectWithTag("Player").GetComponent<Rocket>();
     }
+}
+
+public enum TimerEndReason
+{
+    Finished,
+    CanceledEarly
 }
