@@ -11348,8 +11348,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LocationPointer
   worldPointer: {fileID: 304175700}
   worldPointerSpriteRenderers:
-  - {fileID: 1504689082}
-  - {fileID: 235967410}
+  - {fileID: 1504689084}
+  - {fileID: 235967412}
   uiPointer: {fileID: 608372072}
   pointer: {fileID: 1950659109}
   arrow: {fileID: 1504689082}
@@ -12875,6 +12875,10 @@ PrefabInstance:
     - target: {fileID: 7880874109312827487, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7949666550939983504, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
+      propertyPath: m_Name
+      value: Panel Rocket Stats
       objectReference: {fileID: 0}
     - target: {fileID: 8681349366557861368, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}
       propertyPath: m_FillAmount

@@ -14,7 +14,7 @@ public class TimeModeButton : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     public void OnPointerDown(PointerEventData eventData)
     {
         rocket.DisableMovement();
-        GameStateManager.Instance.SetGameState(GameState.Timer);
+        GameStateManager.Instance.SetGameStateWithEvent(GameState.Timer);
         timerModeCanvas.gameObject.SetActive(true);
         timerModeCanvas.InitiateCountdown();
         gameObject.SetActive(false);

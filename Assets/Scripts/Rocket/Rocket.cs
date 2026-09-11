@@ -224,12 +224,20 @@ public class Rocket : MonoBehaviour
     {
         movement.OnFuelAdjusted += FireFuelAdjustmentEvent;
         Passenger.OnCompletedArrival += PassengerDelivered;
+        GameStateManager.Instance.OnGameStateUpdate += EjectOnTimerModeStart;
     }
 
     private void OnDisable()
     {
         movement.OnFuelAdjusted -= FireFuelAdjustmentEvent;
         Passenger.OnCompletedArrival -= PassengerDelivered;
+        GameStateManager.Instance.OnGameStateUpdate -= EjectOnTimerModeStart;
+    }
+
+    private void EjectOnTimerModeStart()
+    {
+        CarriedPassenger.Eject(this.transform.position);
+        CarriedPassenger = null;
     }
 
     private void FireFuelAdjustmentEvent(ValueAdjustment adj)

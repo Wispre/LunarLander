@@ -8,6 +8,7 @@ public class GameStateManager : MonoBehaviour
     public GameState currentGameState { get; private set; }
     public GameState previousGameState { get; private set; }
     public event Action OnGameStateUpdate;
+    public event Action OnGameStateUpdateLate;
 
     [SerializeField] private Rocket rocket;
 
@@ -25,6 +26,7 @@ public class GameStateManager : MonoBehaviour
         if (SetGameState(state))
         {
             OnGameStateUpdate?.Invoke();
+            OnGameStateUpdateLate?.Invoke();
         }
     }
 

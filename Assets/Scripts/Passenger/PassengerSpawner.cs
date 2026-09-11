@@ -34,6 +34,11 @@ public class PassengerSpawner : MonoBehaviour
         ITipTrait trait = TipTraitsManager.GetRandomTrait();
         int fare = GenerateFare(Spawn, destination);
 
+        if(gameStateManager.currentGameState == GameState.Timer)
+        {
+            fare *= timerModeBonusMultiplier;
+        }
+
         return new PassengerData(visual, destination, Spawn, trait, fare);
     }
 
@@ -112,13 +117,17 @@ public class PassengerSpawner : MonoBehaviour
     private void OnEnable()
     {
         Passenger.OnCompletedArrival += SpawnPassenger;
-        Passenger.OnEjectFinished += SpawnPassenger;
+        Passenger.OnEjectStarted += SpawnPassenger;
+        Passenger.OnEjectFinished += Unusepassenger;
+        gameStateManager.OnGameStateUpdateLate += SpawnOnTimerStart;
     }
 
     private void OnDisable()
     {
         Passenger.OnCompletedArrival -= SpawnPassenger;
-        Passenger.OnEjectFinished -= SpawnPassenger;
+        Passenger.OnEjectStarted -= SpawnPassenger;
+        Passenger.OnEjectFinished -= Unusepassenger;
+        gameStateManager.OnGameStateUpdateLate -= SpawnOnTimerStart;
     }
 
     public void ClearPassengers()
@@ -143,6 +152,14 @@ public class PassengerSpawner : MonoBehaviour
         }
     }
 
+    private void SpawnOnTimerStart()
+    {
+        if(gameStateManager.currentGameState == GameState.Timer)
+        {
+            ClearPassengers();
+            SpawnNewPassengers(false);
+        }
+    }
 
     private Destination GetTargetDestination(Destination from)
     {
@@ -210,6 +227,11 @@ public class PassengerSpawner : MonoBehaviour
     private void SpawnPassenger(Passenger passenger)
     {
         SpawnPassenger(passenger, null);
+    }
+
+    private void Unusepassenger(Passenger passenger)
+    {
+        passenger.transform.parent = passengersUnused.transform;
     }
 
     private void SetupIcons(Passenger passenger)
