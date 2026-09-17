@@ -8005,7 +8005,7 @@ GameObject:
   m_Component:
   - component: {fileID: 696371719}
   m_Layer: 0
-  m_Name: PassengersAvailable
+  m_Name: PassengersUnused
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9648,6 +9648,37 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1220946913103427122, guid: 45b7db31f3a04fc4b874fab6c57ee26c, type: 3}
   m_PrefabInstance: {fileID: 1888631510}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1402391547
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1402391548}
+  m_Layer: 0
+  m_Name: PassengerInRocket
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1402391548
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1402391547}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1557242717805376210}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!4 &1432365649 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 951859357934553710, guid: 4b8ff13e1c356ac4db8d5b2936a8c9fc, type: 3}
@@ -12209,6 +12240,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1064070006}
     - target: {fileID: 6609091577087358849, guid: 4c76793263923da4790bac513ceb007f, type: 3}
+      propertyPath: passengerInRocket
+      value: 
+      objectReference: {fileID: 1402391547}
+    - target: {fileID: 6609091577087358849, guid: 4c76793263923da4790bac513ceb007f, type: 3}
       propertyPath: Visuals.Array.size
       value: 1
       objectReference: {fileID: 0}
@@ -12246,6 +12281,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6085456789743289881, guid: 4c76793263923da4790bac513ceb007f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 696371719}
+    - targetCorrespondingSourceObject: {fileID: 6085456789743289881, guid: 4c76793263923da4790bac513ceb007f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1402391548}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 6678658108492050642, guid: 4c76793263923da4790bac513ceb007f, type: 3}
       insertIndex: -1

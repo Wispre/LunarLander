@@ -21,20 +21,37 @@ public class PassengerSpawner : MonoBehaviour
     [Header("Passengers")]
     [SerializeField] private GameObject passengersInUse;
     [SerializeField] private GameObject passengersUnused;
+    [SerializeField] private GameObject passengerInRocket;
 
     private List<Destination> destinationsListCopy;
     private List<Passenger> passengers = new();
 
     private List<PassengerData> savedPassengers = new();
 
-    public PassengerData GenerateData(Destination Spawn)
+    public void ParentToRocketPool(Passenger passenger)
+    {
+        passenger.transform.parent = passengerInRocket.transform;
+    }
+
+    private void Awake()
+    {
+        destinationsListCopy = new List<Destination>(destinationHolder.PickupLocations);
+    }
+
+    private void Start()
+    {
+        SpawnPassengers();
+        SaveCurrentPassengers();
+    }
+
+    private PassengerData GenerateData(Destination Spawn)
     {
         PassengerVisuals visual = Visuals.GetRandom();
         Destination destination = GetTargetDestination(Spawn);
         ITipTrait trait = TipTraitsManager.GetRandomTrait();
         int fare = GenerateFare(Spawn, destination);
 
-        if(gameStateManager.currentGameState == GameState.Timer)
+        if (gameStateManager.currentGameState == GameState.Timer)
         {
             fare *= timerModeBonusMultiplier;
         }
@@ -42,17 +59,39 @@ public class PassengerSpawner : MonoBehaviour
         return new PassengerData(visual, destination, Spawn, trait, fare);
     }
 
-    public void SpawnNewPassengers(bool save = false)
+    private Passenger SpawnDatalessPassenger()
     {
-        SpawnPassengers();
+        Passenger pass;
 
-        if (save)
+        if(passengersUnused.transform.childCount > 0)
         {
-            SaveCurrentPassengers();
+            pass = passengersUnused.transform.GetChild(0).GetComponent<Passenger>();
         }
+        else
+        {
+            pass = Instantiate(PassengerPrefab, Vector3.zero, Quaternion.identity);
+        }
+
+        pass.transform.parent = passengersInUse.transform;
+        pass.gameObject.SetActive(true);
+        pass.ClearData();
+
+        return pass;
     }
 
-    public void SpawnSavedPassengers()
+    private void ClearPassengers()
+    {
+        for (int i = passengersInUse.transform.childCount - 1; i >= 0; i--)
+        {
+            var passObj = passengersInUse.transform.GetChild(i).gameObject;
+            passObj.transform.parent = passengersUnused.transform;
+            passObj.SetActive(false);
+        }
+
+        destinationHolder.UnoccupyAll();
+    }
+
+    private void SpawnSavedPassengers()
     {
         if (savedPassengers.Count == 0) return;
 
@@ -67,41 +106,13 @@ public class PassengerSpawner : MonoBehaviour
         }
     }
 
-    private void Awake()
-    {
-        destinationsListCopy = new List<Destination>(destinationHolder.PickupLocations);
-    }
-
-    private void Start()
-    {
-        SpawnNewPassengers(true);
-    }
-
-    private Passenger SpawnSoulessPassenger(Vector3 position, Quaternion rot)
-    {
-        Passenger pass;
-
-        if(passengersUnused.transform.childCount > 0)
-        {
-            pass = passengersUnused.transform.GetChild(0).GetComponent<Passenger>();
-        }
-        else
-        {
-            pass = Instantiate(PassengerPrefab, position, rot);
-        }
-
-        pass.transform.parent = passengersInUse.transform;
-        pass.gameObject.SetActive(true);
-
-        return pass;
-    }
-
     private void SpawnPassengers()
     {
         for (int i = 0; i < Destinations.PickupLocations.Count; i++)
         {
             var destination = Destinations.PickupLocations[i];
-            var passenger = SpawnSoulessPassenger(destination.SpawnPoint.position, Quaternion.identity);
+            var passenger = SpawnDatalessPassenger();
+            passenger.transform.position = destination.SpawnPoint.position;
 
             GivePassengerData(destination, passenger);
             SetupIcons(passenger);
@@ -114,33 +125,35 @@ public class PassengerSpawner : MonoBehaviour
         }
     }
 
+    private void SpawnOnTimerStart()
+    {
+        if (gameStateManager.currentGameState == GameState.Timer)
+        {
+            ClearPassengers();
+            SpawnPassengers();
+        }
+        else if (gameStateManager.currentGameState == GameState.Casual)
+        {
+            ClearPassengers();
+            SpawnSavedPassengers();
+        }
+    }
+
     private void OnEnable()
     {
         Passenger.OnCompletedArrival += SpawnPassenger;
-        Passenger.OnEjectStarted += SpawnPassenger;
+        Passenger.OnEjectStarted += SpawnEjectingReplacement;
         Passenger.OnEjectFinished += Unusepassenger;
+        Passenger.OnBeginEnteringShip += ParentToRocketPool;
         gameStateManager.OnGameStateUpdateLate += SpawnOnTimerStart;
     }
 
     private void OnDisable()
     {
         Passenger.OnCompletedArrival -= SpawnPassenger;
-        Passenger.OnEjectStarted -= SpawnPassenger;
+        Passenger.OnEjectStarted -= SpawnEjectingReplacement;
         Passenger.OnEjectFinished -= Unusepassenger;
         gameStateManager.OnGameStateUpdateLate -= SpawnOnTimerStart;
-    }
-
-    public void ClearPassengers()
-    {
-        for (int i = passengersInUse.transform.childCount - 1; i >= 0; i--)
-        {
-            var passObj = passengersInUse.transform.GetChild(i).gameObject;
-            passObj.transform.parent = passengersUnused.transform;
-            passObj.SetActive(false);
-            passObj.name = $"Passenger {i} cleared";
-        }
-
-        destinationHolder.UnoccupyAll();
     }
 
     private void SaveCurrentPassengers()
@@ -152,13 +165,11 @@ public class PassengerSpawner : MonoBehaviour
         }
     }
 
-    private void SpawnOnTimerStart()
+    private void SpawnEjectingReplacement(Passenger ejectedPassenger)
     {
-        if(gameStateManager.currentGameState == GameState.Timer)
-        {
-            ClearPassengers();
-            SpawnNewPassengers(false);
-        }
+        var replacement = SpawnDatalessPassenger();
+        replacement.gameObject.transform.position = ejectedPassenger.SpawnedLocation.transform.position;
+        replacement.transform.parent = passengersInUse.transform;
     }
 
     private Destination GetTargetDestination(Destination from)
@@ -222,11 +233,6 @@ public class PassengerSpawner : MonoBehaviour
                     SetupIcons(passenger);
                 }
             }
-    }
-
-    private void SpawnPassenger(Passenger passenger)
-    {
-        SpawnPassenger(passenger, null);
     }
 
     private void Unusepassenger(Passenger passenger)

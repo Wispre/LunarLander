@@ -10,6 +10,7 @@ public class Passenger : MonoBehaviour
     public static event Action<Passenger, Destination> OnPassengerEnterShip;
     public static event Action<Passenger> OnEjectStarted;
     public static event Action<Passenger> OnEjectFinished;
+    public static event Action<Passenger> OnBeginEnteringShip;
 
     public PassengerData Info {  get; private set; }
     public float MoveSpeed;
@@ -20,17 +21,22 @@ public class Passenger : MonoBehaviour
     public Image TraitImage;
     public Image DestinationImage;
     public bool CanPickup { get; private set; } = true;
+    public Destination SpawnedLocation { get; private set; }
 
     private Coroutine PickingUpPassengerCO;
-    private Destination spawnedLocation;
-    private PassengerSpawner spawner;
 
     public void AddData(PassengerData data, Destination spawnedLocation, PassengerSpawner spawner)
     {
         this.Info = data;
-        this.spawnedLocation = spawnedLocation;
-        this.spawner = spawner;
+        this.SpawnedLocation = spawnedLocation;
         FareText.text = "$" + Mathf.CeilToInt(Info.Fare).ToString();
+    }
+
+    public void ClearData()
+    {
+        this.Info = null;
+        this.SpawnedLocation = null;
+        this.FareText.text = string.Empty;
     }
 
     public int GetTotalCompensation()
@@ -58,6 +64,7 @@ public class Passenger : MonoBehaviour
 
     public void Eject(Vector3 shipSpawnDoor)
     {
+        this.gameObject.SetActive(true);
         StartCoroutine(StartEjecting(shipSpawnDoor));
     }
 
@@ -65,15 +72,16 @@ public class Passenger : MonoBehaviour
     {
         if (PickingUpPassengerCO != null || !gameObject.activeInHierarchy) return;
 
-        spawnedLocation.Ship.DisableMovement();
+        OnBeginEnteringShip?.Invoke(this);
+        SpawnedLocation.Ship.DisableMovement();
         PickingUpPassengerCO = StartCoroutine(BeginShipEntering(rocket));
-
     }
 
     private IEnumerator StartEjecting(Vector3 shipDoor)
     {
         OnEjectStarted?.Invoke(this);
-        var duration = 5f;
+        Debug.Log("Eject started");
+        var duration = 2f;
         this.gameObject.transform.position = shipDoor;
 
         while (duration > 0)
@@ -96,6 +104,7 @@ public class Passenger : MonoBehaviour
         this.gameObject.transform.localScale = Vector3.one;
         this.gameObject.SetActive(false);
         OnEjectFinished?.Invoke(this);
+        Debug.Log("Eject ended");
     }
 
     private IEnumerator BeginShipEntering(Rocket rocket)
@@ -117,7 +126,7 @@ public class Passenger : MonoBehaviour
 
         gameObject.SetActive(false);
         PickingUpPassengerCO = null;
-        OnPassengerEnterShip?.Invoke(this, spawnedLocation);
+        OnPassengerEnterShip?.Invoke(this, SpawnedLocation);
     }
 
     private IEnumerator MoveInsideDestination(Vector3 destinationSpawnPoint)
