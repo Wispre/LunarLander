@@ -29,7 +29,7 @@ public class Passenger : MonoBehaviour
     {
         this.Info = data;
         this.SpawnedLocation = spawnedLocation;
-        FareText.text = "$" + Mathf.CeilToInt(Info.Fare).ToString();
+        FareText.text = "$" + Mathf.CeilToInt(this.Info.Fare).ToString();
     }
 
     public void ClearData()

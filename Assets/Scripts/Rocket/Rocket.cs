@@ -236,8 +236,11 @@ public class Rocket : MonoBehaviour
 
     private void EjectOnTimerModeStart()
     {
-        CarriedPassenger.Eject(this.transform.position);
-        CarriedPassenger = null;
+        if(CarriedPassenger != null)
+        {
+            CarriedPassenger.Eject(this.transform.position);
+            CarriedPassenger = null;
+        }
     }
 
     private void FireFuelAdjustmentEvent(ValueAdjustment adj)

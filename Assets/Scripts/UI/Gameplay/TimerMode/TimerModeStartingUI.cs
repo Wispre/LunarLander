@@ -16,6 +16,7 @@ public class TimerModeStartingUI : MonoBehaviour
     [Header("Results")]
     [SerializeField] private GameObject resultsUI;
     [SerializeField] private GameObject resultsMainPanelUI;
+    [SerializeField] private GameStateManager gameStateManager;
 
     private float timer;
 
@@ -31,6 +32,7 @@ public class TimerModeStartingUI : MonoBehaviour
     {
         gameObject.SetActive(false);
         Time.timeScale = 1f;
+        gameStateManager.SetGameStateWithEvent(GameState.Casual);
     }
 
     private IEnumerator StartCountdown()
