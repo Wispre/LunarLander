@@ -51,13 +51,6 @@ public class PassengerSpawner : MonoBehaviour
         ITipTrait trait = TipTraitsManager.GetRandomTrait();
         int fare = GenerateFare(Spawn, destination);
 
-/*        if (gameStateManager.currentGameState == GameState.Timer)
-        {
-            Debug.Log($"before: {fare}");
-            fare *= timerModeBonusMultiplier;
-            Debug.Log($"after: {fare}");
-        }*/
-
         return new PassengerData(visual, destination, Spawn, trait, fare);
     }
 
