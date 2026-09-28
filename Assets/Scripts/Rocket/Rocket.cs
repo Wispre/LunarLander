@@ -225,6 +225,7 @@ public class Rocket : MonoBehaviour
         movement.OnFuelAdjusted += FireFuelAdjustmentEvent;
         Passenger.OnCompletedArrival += PassengerDelivered;
         GameStateManager.Instance.OnGameStateUpdate += EjectOnTimerModeStart;
+        GameStateManager.Instance.OnGameStateUpdate += FreeRepairRefuelInstantly;
     }
 
     private void OnDisable()
@@ -232,6 +233,7 @@ public class Rocket : MonoBehaviour
         movement.OnFuelAdjusted -= FireFuelAdjustmentEvent;
         Passenger.OnCompletedArrival -= PassengerDelivered;
         GameStateManager.Instance.OnGameStateUpdate -= EjectOnTimerModeStart;
+        GameStateManager.Instance.OnGameStateUpdate -= FreeRepairRefuelInstantly;
     }
 
     private void EjectOnTimerModeStart()
@@ -241,6 +243,12 @@ public class Rocket : MonoBehaviour
             CarriedPassenger.Eject(this.transform.position);
             CarriedPassenger = null;
         }
+    }
+
+    private void FreeRepairRefuelInstantly()
+    {
+        Repair(MaxHealth, 0);
+        AddFuel(movement.fuelCapacity, 0);
     }
 
     private void FireFuelAdjustmentEvent(ValueAdjustment adj)
