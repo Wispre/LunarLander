@@ -11899,6 +11899,7 @@ MonoBehaviour:
   timerGamePlayTextUI: {fileID: 1792524531}
   resultsUI: {fileID: 484263724}
   resultsMainPanelUI: {fileID: 1271807211}
+  gameStateManager: {fileID: 1557242717805376214}
 --- !u!114 &2103331061 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3430395919620645740, guid: 5a0f16f0b21f770459705e9bbb25d318, type: 3}

@@ -51,10 +51,12 @@ public class PassengerSpawner : MonoBehaviour
         ITipTrait trait = TipTraitsManager.GetRandomTrait();
         int fare = GenerateFare(Spawn, destination);
 
-        if (gameStateManager.currentGameState == GameState.Timer)
+/*        if (gameStateManager.currentGameState == GameState.Timer)
         {
+            Debug.Log($"before: {fare}");
             fare *= timerModeBonusMultiplier;
-        }
+            Debug.Log($"after: {fare}");
+        }*/
 
         return new PassengerData(visual, destination, Spawn, trait, fare);
     }
@@ -98,11 +100,16 @@ public class PassengerSpawner : MonoBehaviour
         for (int i = 0; i < savedPassengers.Count; i++)
         {
             var pass = passengersUnused.transform.GetChild(0).GetComponent<Passenger>();
+            pass.gameObject.name = i.ToString();
+
             pass.AddData(savedPassengers[i], savedPassengers[i].StartingLocation, this);
             pass.gameObject.SetActive(true);
             pass.transform.parent = passengersInUse.transform;
             pass.transform.position = savedPassengers[i].StartingLocation.SpawnPoint.position;
             pass.transform.rotation = Quaternion.identity;
+
+            Destinations.Occupy(pass, savedPassengers[i].StartingLocation);
+            SetupIcons(pass);
         }
     }
 

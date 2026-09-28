@@ -80,7 +80,6 @@ public class Passenger : MonoBehaviour
     private IEnumerator StartEjecting(Vector3 shipDoor)
     {
         OnEjectStarted?.Invoke(this);
-        Debug.Log("Eject started");
         var duration = 2f;
         this.gameObject.transform.position = shipDoor;
 
@@ -104,7 +103,6 @@ public class Passenger : MonoBehaviour
         this.gameObject.transform.localScale = Vector3.one;
         this.gameObject.SetActive(false);
         OnEjectFinished?.Invoke(this);
-        Debug.Log("Eject ended");
     }
 
     private IEnumerator BeginShipEntering(Rocket rocket)
