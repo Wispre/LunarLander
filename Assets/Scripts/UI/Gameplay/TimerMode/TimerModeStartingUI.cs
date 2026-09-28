@@ -21,7 +21,7 @@ public class TimerModeStartingUI : MonoBehaviour
     private float timer;
 
     private Rocket rocket;
-    private float maxTime = 5f;
+    private float maxTime = 60f;
 
     public void InitiateCountdown()
     {
