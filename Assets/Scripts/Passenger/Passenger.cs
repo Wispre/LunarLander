@@ -6,8 +6,11 @@ using UnityEngine.UI;
 
 public class Passenger : MonoBehaviour
 {
-    public static event Action<Destination, Passenger> OnCompletedArrival;
-    public static event Action<Destination, Passenger> OnPassengerEnterShip;
+    public static event Action<Passenger, Destination> OnCompletedArrival;
+    public static event Action<Passenger, Destination> OnPassengerEnterShip;
+    public static event Action<Passenger> OnEjectStarted;
+    public static event Action<Passenger> OnEjectFinished;
+    public static event Action<Passenger> OnBeginEnteringShip;
 
     public PassengerData Info {  get; private set; }
     public float MoveSpeed;
@@ -18,15 +21,22 @@ public class Passenger : MonoBehaviour
     public Image TraitImage;
     public Image DestinationImage;
     public bool CanPickup { get; private set; } = true;
+    public Destination SpawnedLocation { get; private set; }
 
     private Coroutine PickingUpPassengerCO;
-    private Destination spawnedLocation;
 
-    public void AddData(PassengerData data, Destination spawnedLocation)
+    public void AddData(PassengerData data, Destination spawnedLocation, PassengerSpawner spawner)
     {
         this.Info = data;
-        this.spawnedLocation = spawnedLocation;
-        FareText.text = "$" + Mathf.CeilToInt(Info.Fare).ToString();
+        this.SpawnedLocation = spawnedLocation;
+        FareText.text = "$" + Mathf.CeilToInt(this.Info.Fare).ToString();
+    }
+
+    public void ClearData()
+    {
+        this.Info = null;
+        this.SpawnedLocation = null;
+        this.FareText.text = string.Empty;
     }
 
     public int GetTotalCompensation()
@@ -52,13 +62,47 @@ public class Passenger : MonoBehaviour
         StartCoroutine(MoveInsideDestination(destination.SpawnPoint.position));
     }
 
+    public void Eject(Vector3 shipSpawnDoor)
+    {
+        this.gameObject.SetActive(true);
+        StartCoroutine(StartEjecting(shipSpawnDoor));
+    }
+
     public void EnterShip(Rocket rocket)
     {
         if (PickingUpPassengerCO != null || !gameObject.activeInHierarchy) return;
 
-        spawnedLocation.Ship.DisableMovement();
+        OnBeginEnteringShip?.Invoke(this);
+        SpawnedLocation.Ship.DisableMovement();
         PickingUpPassengerCO = StartCoroutine(BeginShipEntering(rocket));
+    }
 
+    private IEnumerator StartEjecting(Vector3 shipDoor)
+    {
+        OnEjectStarted?.Invoke(this);
+        var duration = 2f;
+        this.gameObject.transform.position = shipDoor;
+
+        while (duration > 0)
+        {
+            duration -= Time.deltaTime;
+
+            this.gameObject.transform.position += new Vector3(0f, 1f * Time.deltaTime, 0f);
+
+            var scaleMod = 0.5f * Time.deltaTime;
+
+            this.gameObject.transform.localScale -= new Vector3(scaleMod, scaleMod, scaleMod);
+            if(this.gameObject.transform.localScale.x < 0.001f)
+            {
+                duration = 0f;
+            }
+
+            yield return null;
+        }
+
+        this.gameObject.transform.localScale = Vector3.one;
+        this.gameObject.SetActive(false);
+        OnEjectFinished?.Invoke(this);
     }
 
     private IEnumerator BeginShipEntering(Rocket rocket)
@@ -80,9 +124,7 @@ public class Passenger : MonoBehaviour
 
         gameObject.SetActive(false);
         PickingUpPassengerCO = null;
-        Debug.Log($"PurpleSquare: Take me to {Info.ArriveAt} and I will give you {Info.Fare}. If you want to get a tip. " +
-            $"You have to satisfy my {Info.Trait.GetType()}");
-        OnPassengerEnterShip?.Invoke(spawnedLocation, this);
+        OnPassengerEnterShip?.Invoke(this, SpawnedLocation);
     }
 
     private IEnumerator MoveInsideDestination(Vector3 destinationSpawnPoint)
@@ -92,11 +134,9 @@ public class Passenger : MonoBehaviour
             transform.position = Vector3.MoveTowards(transform.position, destinationSpawnPoint, MoveSpeed * Time.deltaTime);
             yield return null;
         }
-        Debug.Log($"PurpleSquare: Thank you! I will give you ${Info.Fare}. A tip? Lets see what I have. Here " +
-            $"take ${Info.Trait.GetFareBonus()}");
 
         Info.Trait.Reset();
         gameObject.SetActive(false);
-        OnCompletedArrival?.Invoke(Info.ArriveAt, this);
+        OnCompletedArrival?.Invoke(this, Info.ArriveAt);
     }
 }

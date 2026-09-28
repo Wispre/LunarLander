@@ -4,18 +4,6 @@ using UnityEngine;
 
 public class Rocket : MonoBehaviour
 {
-    [Header("Scripts")]
-    [SerializeField] private RocketMovement movement;
-
-    [Header("Particles")]
-    [SerializeField] private GameObject explosionAnimation;
-    [SerializeField] private ParticleSystem explosionParticleSystem;
-
-    [Header("UI")]
-    [SerializeField] private GameObject rocketArt;
-    [SerializeField] private RefuelButton RefuelButtonUI;
-    [SerializeField] private RepairButton RepairButtonUI;
-    
     public Passenger CarriedPassenger { get; private set; }
     public Destination DestinationLandedOn {  get; private set; }
     public float MaxHealth { get; private set; } = 100f;
@@ -29,6 +17,20 @@ public class Rocket : MonoBehaviour
     public event Action<AmountCost> OnFuelAdded;
     public event Action<ValueAdjustment> OnFuelAdjusted;
     public event Action<int> OnGoldAdjusted;
+
+    [Header("Scripts")]
+    [SerializeField] private RocketMovement movement;
+
+    [Header("Particles")]
+    [SerializeField] private GameObject explosionAnimation;
+    [SerializeField] private ParticleSystem explosionParticleSystem;
+
+    [Header("UI")]
+    [SerializeField] private GameObject rocketArt;
+    [SerializeField] private RefuelButton RefuelButtonUI;
+    [SerializeField] private RepairButton RepairButtonUI;
+    [SerializeField] private GameObject TimeModeButtonUI;
+    
 
     private Coroutine shipDestruction;
     private WaitForSeconds explosionDelay = new WaitForSeconds(5f);
@@ -135,6 +137,11 @@ public class Rocket : MonoBehaviour
         this.DestinationLandedOn = null;
     }
 
+    public GameObject GetTimerModeUIButton()
+    {
+        return TimeModeButtonUI;
+    }
+
     public float GetCurrentFuel()
     {
         return movement.Fuel;
@@ -217,19 +224,38 @@ public class Rocket : MonoBehaviour
     {
         movement.OnFuelAdjusted += FireFuelAdjustmentEvent;
         Passenger.OnCompletedArrival += PassengerDelivered;
+        GameStateManager.Instance.OnGameStateUpdate += EjectOnTimerModeStart;
+        GameStateManager.Instance.OnGameStateUpdate += FreeRepairRefuelInstantly;
     }
 
     private void OnDisable()
     {
         movement.OnFuelAdjusted -= FireFuelAdjustmentEvent;
         Passenger.OnCompletedArrival -= PassengerDelivered;
+        GameStateManager.Instance.OnGameStateUpdate -= EjectOnTimerModeStart;
+        GameStateManager.Instance.OnGameStateUpdate -= FreeRepairRefuelInstantly;
+    }
+
+    private void EjectOnTimerModeStart()
+    {
+        if(CarriedPassenger != null)
+        {
+            CarriedPassenger.Eject(this.transform.position);
+            CarriedPassenger = null;
+        }
+    }
+
+    private void FreeRepairRefuelInstantly()
+    {
+        Repair(MaxHealth, 0);
+        AddFuel(movement.fuelCapacity, 0);
     }
 
     private void FireFuelAdjustmentEvent(ValueAdjustment adj)
     {
         OnFuelAdjusted?.Invoke(adj);
     }
-    private void PassengerDelivered(Destination destination, Passenger passenger)
+    private void PassengerDelivered(Passenger passenger, Destination destination)
     {
         var goldEarned = passenger.GetTotalCompensation();
 
@@ -254,6 +280,13 @@ public class Rocket : MonoBehaviour
 
     private IEnumerator StartShipDestruction()
     {
+        if (CarriedPassenger != null)
+        {
+            CarriedPassenger.gameObject.SetActive(true);
+            CarriedPassenger.Eject(this.transform.position);
+            CarriedPassenger = null;
+        }
+        
         ShowShipBeingDestroyed();
         yield return explosionDelay;
         RespawnDestroyedShip();

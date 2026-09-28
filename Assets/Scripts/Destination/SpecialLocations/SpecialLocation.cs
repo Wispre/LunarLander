@@ -1,9 +1,16 @@
 using UnityEngine;
 
+[RequireComponent(typeof(Destination))]
 public abstract class SpecialLocation : MonoBehaviour
 {
-    [SerializeField] protected Destination destination;
     [SerializeField] protected AmountCost amountCost;
+
+    protected Destination destination;
+
+    private void Awake()
+    {
+        destination = GetComponent<Destination>();
+    }
 
     private void OnEnable()
     {

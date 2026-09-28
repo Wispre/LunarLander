@@ -32,23 +32,26 @@ public class LocationPointer : MonoBehaviour
     {
         cam = Camera.main;
         uiCanvasGroupMaxTransparency = locationPointerCanvasGroupUI.alpha;
-
         worldPointerSpriteRenderers = worldPointer.GetComponentsInChildren<SpriteRenderer>(true);
+        worldPointer.SetActive(false);
+        uiPointer.SetActive(false);
     }
 
     private void OnEnable()
     {
         Passenger.OnPassengerEnterShip += ActivatePointer;
         Passenger.OnCompletedArrival += DeactivatePointer;
+        Passenger.OnEjectStarted += DeactivatePointer;
     }
 
     private void OnDisable()
     {
         Passenger.OnPassengerEnterShip -= ActivatePointer;
         Passenger.OnCompletedArrival -= DeactivatePointer;
+        Passenger.OnEjectStarted -= DeactivatePointer;
     }
 
-    private void ActivatePointer(Destination destination, Passenger passenger)
+    private void ActivatePointer(Passenger passenger, Destination destination)
     {
         worldPointer.SetActive(true);
         uiPointer.SetActive(true);
@@ -153,12 +156,17 @@ public class LocationPointer : MonoBehaviour
         }
     }
 
-    private void DeactivatePointer(Destination destination, Passenger passenger)
+    private void DeactivatePointer(Passenger passenger, Destination destination)
     {
         isPointerOn = false;
         currentPassenger = null;
         worldPointer.SetActive(false);
         uiPointer.SetActive(false);
+    }
+
+    private void DeactivatePointer(Passenger passenger)
+    {
+        DeactivatePointer(passenger, null);
     }
 
     private void LateUpdate()

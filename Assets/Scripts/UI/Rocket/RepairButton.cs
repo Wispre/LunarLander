@@ -4,8 +4,8 @@ using UnityEngine.EventSystems;
 
 public class RepairButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
-    private float amountPerTick;
-    private int costPerTick;
+    public float amountPerTick { get; private set; }
+    public int costPerTick { get; private set; }
 
     private Rocket rocket;
     private Coroutine repairingCO;
@@ -17,6 +17,10 @@ public class RepairButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandle
     {
         amountPerTick = cost.Amount;
         costPerTick = cost.Cost;
+    }
+    public AmountCost GetCost()
+    {
+        return new AmountCost(amountPerTick, costPerTick);
     }
 
     public void OnPointerDown(PointerEventData eventData)
@@ -43,11 +47,21 @@ public class RepairButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandle
     {
         while (canRepair)
         {
-            rocket.Repair(amountPerTick, costPerTick);
-
-            if (!rocket.CanRepair(costPerTick))
+            if(GameStateManager.Instance.currentGameState == GameState.Timer)
             {
-                canRepair = false;
+                rocket.Repair(amountPerTick, 0);
+                if (!rocket.CanRepair(0))
+                {
+                    canRepair = false;
+                }
+            }
+            else
+            {
+                rocket.Repair(amountPerTick, costPerTick);
+                if (!rocket.CanRepair(costPerTick))
+                {
+                    canRepair = false;
+                }
             }
 
             yield return delay;

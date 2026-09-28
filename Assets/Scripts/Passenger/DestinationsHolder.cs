@@ -36,7 +36,7 @@ public class DestinationsHolder : MonoBehaviour
         }
     }
 
-    public void Occupy(Destination destination, Passenger passenger)
+    public void Occupy(Passenger passenger, Destination destination)
     {
         if (Vacant.Contains(destination))
         {
@@ -46,7 +46,7 @@ public class DestinationsHolder : MonoBehaviour
         }
     }
 
-    public void Unoccupy(Destination destination, Passenger passenger)
+    public void Unoccupy(Passenger passenger, Destination destination)
     {
         if (Occupied.Contains(destination))
         {
@@ -54,5 +54,16 @@ public class DestinationsHolder : MonoBehaviour
             Occupied.Remove(destination);
             destination.RemoveWaitingPassenger();
         }
+    }
+
+    public void UnoccupyAll()
+    {
+        foreach(Destination destination in Occupied)
+        {
+            destination.WaitingPassenger.gameObject.SetActive(false);
+            destination.RemoveWaitingPassenger();
+            Vacant.Add(destination);
+        }
+        Occupied.Clear();
     }
 }

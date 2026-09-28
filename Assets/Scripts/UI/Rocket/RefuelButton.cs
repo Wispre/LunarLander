@@ -4,8 +4,8 @@ using UnityEngine.EventSystems;
 
 public class RefuelButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
-    private float amountPerTick;
-    private int costPerTick;
+    public float amountPerTick { get; private set; }
+    public int costPerTick { get; private set; }
 
     private Rocket rocket;
     private Coroutine refuelingCO;
@@ -43,11 +43,23 @@ public class RefuelButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandle
     {
         while (canFuel)
         {
-            rocket.AddFuel(amountPerTick, costPerTick);
-
-            if (!rocket.CanFuel(costPerTick))
+            if(GameStateManager.Instance.currentGameState == GameState.Timer)
             {
-                canFuel = false;
+                rocket.AddFuel(amountPerTick, 0);
+
+                if (!rocket.CanFuel(0))
+                {
+                    canFuel = false;
+                }
+            }
+            else
+            {
+                rocket.AddFuel(amountPerTick, costPerTick);
+
+                if (!rocket.CanFuel(costPerTick))
+                {
+                    canFuel = false;
+                }
             }
 
             yield return delay;
