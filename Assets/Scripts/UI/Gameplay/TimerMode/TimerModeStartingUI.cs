@@ -21,7 +21,7 @@ public class TimerModeStartingUI : MonoBehaviour
     private float timer;
 
     private Rocket rocket;
-    private float maxTime = 10f;
+    private float maxTime = 5f;
 
     public void InitiateCountdown()
     {
@@ -30,9 +30,10 @@ public class TimerModeStartingUI : MonoBehaviour
 
     public void CloseTimerResults()
     {
-        gameObject.SetActive(false);
         Time.timeScale = 1f;
         gameStateManager.SetGameStateWithEvent(GameState.Casual);
+        gameObject.SetActive(false);
+        rocket.AllowMovement();
     }
 
     private IEnumerator StartCountdown()
@@ -94,9 +95,26 @@ public class TimerModeStartingUI : MonoBehaviour
         OnTimerFinished?.Invoke(TimerEndReason.Finished);
     }
 
+    private void EarlyEndTimerMode()
+    {
+        StopAllCoroutines();
+        resultsMainPanelUI.SetActive(true);
+        OnTimerFinished?.Invoke(TimerEndReason.CanceledEarly);
+    }
+
     private void Awake()
     {
         rocket = GameObject.FindGameObjectWithTag("Player").GetComponent<Rocket>();
+    }
+
+    private void OnEnable()
+    {
+        TimeModeButton.OnTimerModeButtonPressed += EarlyEndTimerMode;
+    }
+
+    private void OnDisable()
+    {
+        TimeModeButton.OnTimerModeButtonPressed -= EarlyEndTimerMode;
     }
 }
 

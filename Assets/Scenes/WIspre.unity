@@ -10779,6 +10779,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TimeModeButton
   timerModeCanvas: {fileID: 2096748393}
+  buttonText: {fileID: 1239399199}
 --- !u!1 &1792524529
 GameObject:
   m_ObjectHideFlags: 0

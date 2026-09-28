@@ -31,5 +31,8 @@ public class TimeModeResultsTracker : MonoBehaviour
     private void Setup()
     {
         completedTripsCount = 0;
+        faresCount = 0;
+        tipsCount = 0;
+        totalGoldGeneratedCount = 0;
     }
 }
