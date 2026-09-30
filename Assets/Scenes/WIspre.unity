@@ -6010,7 +6010,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 0}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -8138,6 +8138,7 @@ GameObject:
   - component: {fileID: 768811632}
   - component: {fileID: 768811634}
   - component: {fileID: 768811633}
+  - component: {fileID: 768811635}
   m_Layer: 5
   m_Name: GamePlay Panel
   m_TagString: Untagged
@@ -8203,6 +8204,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 768811631}
   m_CullTransparentMesh: 1
+--- !u!225 &768811635
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 768811631}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &774552352
 GameObject:
   m_ObjectHideFlags: 0
@@ -9549,6 +9562,7 @@ GameObject:
   - component: {fileID: 1271807213}
   - component: {fileID: 1271807215}
   - component: {fileID: 1271807214}
+  - component: {fileID: 1271807216}
   m_Layer: 5
   m_Name: Panel Main
   m_TagString: Untagged
@@ -9616,9 +9630,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 0.09803922}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
+  m_Maskable: 0
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
@@ -9632,6 +9646,18 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!225 &1271807216
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1271807211}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!114 &1288835648 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5336902228357333274, guid: 45b7db31f3a04fc4b874fab6c57ee26c, type: 3}
@@ -11734,6 +11760,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2103331062}
     m_Modifications:
+    - target: {fileID: 52582806696859071, guid: 9717b187706873c49a179da037413560, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2088983305023782420, guid: 9717b187706873c49a179da037413560, type: 3}
       propertyPath: m_Color.a
       value: 0.09803922
