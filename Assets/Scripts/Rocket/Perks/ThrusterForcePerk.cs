@@ -1,16 +1,16 @@
 using UnityEngine;
 
-public class ThrusterForcePerk : MonoBehaviour
+public class ThrusterForcePerk : MonoBehaviour, RocketPerk
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private float force;
+
+    public void Equipt(Rocket rocket)
     {
-        
+        rocket.AdjustThrusterForce(force);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void Unequip(Rocket rocket)
     {
-        
+        rocket.AdjustThrusterForce(-force);
     }
 }
