@@ -54,6 +54,14 @@ public class Rocket : MonoBehaviour
             OnHealthAdjusted?.Invoke(new ValueAdjustment(CurrentHealth, MaxHealth));
         }
     }
+    public void AdjustFuelCapacity(float amount)
+    {
+        movement.AdjustFuelCapacity(amount);
+    }
+    public void AdjustThrusterForce(float amount)
+    {
+        movement.AdjustThrusterForce(amount);
+    }
 
     public void OpenGarage()
     {

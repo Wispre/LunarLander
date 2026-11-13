@@ -24,7 +24,7 @@ public class RocketMovement: MonoBehaviour
     public event Action OnEmptyGasTank;
     public event Action<ValueAdjustment> OnFuelAdjusted;
 
-    public float ThrusterForce = 8f;
+    public float ThrusterForce { get; private set; } = 8f;
     public float Torque = 2f;
     public bool InverseControls;
     public bool RocketCanMove { get; private set; } = false;
@@ -40,7 +40,34 @@ public class RocketMovement: MonoBehaviour
     private bool inputIsHeld;
     private FuelState fuelState = FuelState.Full;
 
+    private const float FUEL_CAPACITY_MIN = 10f;
+    private const float THRUSTER_FORCE_MIN = 1f;
+
 	private Rigidbody2D rb2d;
+
+    public float AdjustFuelCapacity(float amount)
+    {
+        fuelCapacity += amount;
+
+        if(fuelCapacity < FUEL_CAPACITY_MIN)
+        {
+            fuelCapacity = FUEL_CAPACITY_MIN;
+        }
+
+        return fuelCapacity;
+    }
+
+    public float AdjustThrusterForce(float amount)
+    {
+        ThrusterForce += amount;
+
+        if(ThrusterForce < THRUSTER_FORCE_MIN)
+        {
+            ThrusterForce = THRUSTER_FORCE_MIN;
+        }
+
+        return ThrusterForce;
+    }
 
     private void Awake()
     {
