@@ -4,7 +4,6 @@ using UnityEngine;
 public class CanvasManager : MonoBehaviour
 {
     [Header("Canvases")]
-    public GameObject MenuOptions;
     public GameObject Garage;
     public GameObject RebindKeyboard;
     public GameObject Settings;
@@ -27,7 +26,6 @@ public class CanvasManager : MonoBehaviour
 
     private void Awake()
     {
-        canvases.Add(MenuOptions);
         canvases.Add(Garage);
         canvases.Add(RebindKeyboard);
         canvases.Add(Settings);

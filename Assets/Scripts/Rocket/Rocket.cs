@@ -30,6 +30,7 @@ public class Rocket : MonoBehaviour
     [SerializeField] private RefuelButton RefuelButtonUI;
     [SerializeField] private RepairButton RepairButtonUI;
     [SerializeField] private GameObject TimeModeButtonUI;
+    [SerializeField] private GameObject GarageUI;
     
 
     private Coroutine shipDestruction;
@@ -52,6 +53,16 @@ public class Rocket : MonoBehaviour
         {
             OnHealthAdjusted?.Invoke(new ValueAdjustment(CurrentHealth, MaxHealth));
         }
+    }
+
+    public void OpenGarage()
+    {
+        GarageUI.SetActive(true);
+    }
+
+    public void CloseGarage()
+    {
+        GarageUI.SetActive(false);
     }
 
     public bool CanFuel(float cost)
