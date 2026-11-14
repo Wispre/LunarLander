@@ -1,11 +1,15 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class SelectablePerkUI : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
     public static GameObject currentSelectablePerk;
     public static Action OnOtherPerkSelected;
+
+    [SerializeField] private GameObject equipButtonUI;
+    [SerializeField] private LayoutElement layoutElement;
 
     private RectTransform targetUI;
 
@@ -18,6 +22,8 @@ public class SelectablePerkUI : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         {
             targetUI.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, x);
             targetUI.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, y);
+            layoutElement.layoutPriority = 1;
+            equipButtonUI.SetActive(false);
             currentSelectablePerk = null;
             return;
         }
@@ -30,15 +36,12 @@ public class SelectablePerkUI : MonoBehaviour, IPointerDownHandler, IPointerUpHa
 
         EventSystem.current.SetSelectedGameObject(gameObject);
         currentSelectablePerk = gameObject;
+        layoutElement.layoutPriority = 2;
+        equipButtonUI.SetActive(true);
         OnOtherPerkSelected?.Invoke();
-
-        Debug.Log(x);
     }
 
-    public void OnPointerUp(PointerEventData eventData)
-    {
-
-    }
+    public void OnPointerUp(PointerEventData eventData){}
 
     private void ReturnBack()
     {
@@ -46,12 +49,26 @@ public class SelectablePerkUI : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         {
             targetUI.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, x);
             targetUI.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, y);
+            layoutElement.layoutPriority = 1;
+            equipButtonUI.SetActive(false);
         } 
     }
 
     private void Awake()
     {
         targetUI = GetComponent<RectTransform>();
+        equipButtonUI.SetActive(false);
+
+        Image img = GetComponent<Image>();
+
+        float num1 = UnityEngine.Random.Range(0f, 1f);
+        float num2 = UnityEngine.Random.Range(0f, 1f);
+        float num3 = UnityEngine.Random.Range(0f, 1f);
+
+        Color col = new Color(num1, num2, num3);
+
+
+        img.color = col;
     }
 
     private void OnEnable()
@@ -62,5 +79,13 @@ public class SelectablePerkUI : MonoBehaviour, IPointerDownHandler, IPointerUpHa
     private void OnDisable()
     {
         OnOtherPerkSelected += ReturnBack;
+
+        if(currentSelectablePerk == gameObject)
+        {
+            targetUI.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, x);
+            targetUI.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, y);
+            layoutElement.layoutPriority = 1;
+            equipButtonUI.SetActive(false);
+        }
     }
 }

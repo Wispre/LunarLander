@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,12 +7,12 @@ public class CustomGridLayout : MonoBehaviour
 {
     private GridLayoutGroup gridLayout;
 
-    private void Awake()
+/*    private void Awake()
     {
         gridLayout = GetComponent<GridLayoutGroup>();
     }
     private void Start()
     {
         gridLayout.enabled = false;
-    }
+    }*/
 }
