@@ -63,6 +63,18 @@ public class Rocket : MonoBehaviour
         movement.AdjustThrusterForce(amount);
     }
 
+    public void AdjustGold(int amount)
+    {
+        Gold += amount;
+
+        if(Gold < 0)
+        {
+            Gold = 0;
+        }
+
+        OnGoldAdjusted?.Invoke(amount);
+    }
+
     public void OpenGarage()
     {
         GarageUI.SetActive(true);
