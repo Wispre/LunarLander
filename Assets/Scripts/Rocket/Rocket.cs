@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using System.Collections.Generic;
 
 public class Rocket : MonoBehaviour
 {
@@ -36,6 +37,24 @@ public class Rocket : MonoBehaviour
     private Coroutine shipDestruction;
     private WaitForSeconds explosionDelay = new WaitForSeconds(5f);
     private Vector3 startingLocation;
+    private List<RocketPerk> perks = new();
+
+    public void AddPerk(RocketPerk perk)
+    {
+        perks.Add(perk);
+        perk.Equip(this);
+    }
+
+    public void RemovePerk(RocketPerk perk)
+    {
+        perk.Unequip(this);
+        perks.Remove(perk);
+    }
+
+    public bool ContainsPerk(RocketPerk perk)
+    {
+        return perks.Contains(perk);
+    }
 
     public void LoseHealth(float amount)
     {

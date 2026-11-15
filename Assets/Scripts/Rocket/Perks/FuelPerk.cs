@@ -1,16 +1,19 @@
-using UnityEngine;
-
-public class FuelPerk : MonoBehaviour, RocketPerk
+public class FuelPerk : RocketPerk
 {
-    [SerializeField] private float bonus;
+    public float Bonus { get; private set; }
 
-    public void Equipt(Rocket rocket)
+    public FuelPerk(float bonus)
     {
-        rocket.AdjustFuelCapacity(bonus);
+        this.Bonus = bonus;
+    }
+
+    public void Equip(Rocket rocket)
+    {
+        rocket.AdjustFuelCapacity(Bonus);
     }
 
     public void Unequip(Rocket rocket)
     {
-        rocket.AdjustFuelCapacity(-bonus);
+        rocket.AdjustFuelCapacity(-Bonus);
     }
 }

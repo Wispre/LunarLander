@@ -1,16 +1,19 @@
-using UnityEngine;
-
-public class ThrusterForcePerk : MonoBehaviour, RocketPerk
+public class ThrusterForcePerk : RocketPerk
 {
-    [SerializeField] private float force;
+    public float Force {  get; private set; }
 
-    public void Equipt(Rocket rocket)
+    public ThrusterForcePerk(float force)
     {
-        rocket.AdjustThrusterForce(force);
+        this.Force = force;
+    }
+
+    public void Equip(Rocket rocket)
+    {
+        rocket.AdjustThrusterForce(Force);
     }
 
     public void Unequip(Rocket rocket)
     {
-        rocket.AdjustThrusterForce(-force);
+        rocket.AdjustThrusterForce(-Force);
     }
 }

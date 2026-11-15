@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Perks/Demolitionist", fileName = "Demolitionist Perk")]
-public class DemolitionistPerkSO : PerkDataSO
+public class DemolitionistPerkSO : PassengerPerkDataSO
 {
     [Header("Data")]
     [Min(0)]
