@@ -37,21 +37,21 @@ public class Rocket : MonoBehaviour
     private Coroutine shipDestruction;
     private WaitForSeconds explosionDelay = new WaitForSeconds(5f);
     private Vector3 startingLocation;
-    private List<RocketPerk> perks = new();
+    private List<IRocketPerk> perks = new();
 
-    public void AddPerk(RocketPerk perk)
+    public void EquipPerk(IRocketPerk perk)
     {
         perks.Add(perk);
         perk.Equip(this);
     }
 
-    public void RemovePerk(RocketPerk perk)
+    public void UnequipPerk(IRocketPerk perk)
     {
         perk.Unequip(this);
         perks.Remove(perk);
     }
 
-    public bool ContainsPerk(RocketPerk perk)
+    public bool ContainsPerk(IRocketPerk perk)
     {
         return perks.Contains(perk);
     }

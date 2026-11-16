@@ -1,8 +1,8 @@
-public class ThrusterForcePerk : RocketPerk
+public class ThrusterForceMod : IRocketPerk
 {
     public float Force {  get; private set; }
 
-    public ThrusterForcePerk(float force)
+    public ThrusterForceMod(float force)
     {
         this.Force = force;
     }

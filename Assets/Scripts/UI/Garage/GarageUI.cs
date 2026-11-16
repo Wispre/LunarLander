@@ -7,25 +7,37 @@ public class GarageUI : MonoBehaviour
     [SerializeField] private GameObject perkSlotParentUI;
     [Header("To Instantiate")]
     [SerializeField] private SelectablePerkUI selectablePerkUIPrefab;
+    [Header("EquippedSlotUI")]
+    [SerializeField] private List<EquippedSlotUI> equippedSlots = new();
 
     private List<SelectablePerkUI> perkContainerUI = new();
-    private List<RocketPerk> perks;
+    private List<IRocketPerk> perks;
+
 
     private void Awake()
     {
         perks = GeneratePerks();
+        SetupEquippedPerkSlots();
         FillPerkContainer();
     }
 
-    private List<RocketPerk> GeneratePerks()
+    private void SetupEquippedPerkSlots()
     {
-        List<RocketPerk> list = new();
-        RocketPerk perk;
+        foreach(EquippedSlotUI slot in equippedSlots)
+        {
+            slot.PerkHolder = rocket;
+        }
+    }
 
-        perk = new FuelPerk(10f);
+    private List<IRocketPerk> GeneratePerks()
+    {
+        List<IRocketPerk> list = new();
+        IRocketPerk perk;
+
+        perk = new FuelMod(10f);
         list.Add(perk);
 
-        perk = new ThrusterForcePerk(2f);
+        perk = new ThrusterForceMod(2f);
         list.Add(perk);
 
         return list;
@@ -35,7 +47,8 @@ public class GarageUI : MonoBehaviour
     {
         for(int i = 0; i < perks.Count; i++)
         {
-
+            var prefab = Instantiate(selectablePerkUIPrefab);
+            prefab.transform.SetParent(perkSlotParentUI.transform);
         }
     }
 }

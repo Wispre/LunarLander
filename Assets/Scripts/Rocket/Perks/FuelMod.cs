@@ -1,8 +1,8 @@
-public class FuelPerk : RocketPerk
+public class FuelMod : IRocketPerk
 {
     public float Bonus { get; private set; }
 
-    public FuelPerk(float bonus)
+    public FuelMod(float bonus)
     {
         this.Bonus = bonus;
     }
