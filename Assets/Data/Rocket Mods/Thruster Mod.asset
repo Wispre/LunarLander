@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f240e90b44de1984eabb5e196c1d4ff2, type: 3}
   m_Name: Thruster Mod
   m_EditorClassIdentifier: Assembly-CSharp::ThrusterModSO
-  ModName: Cellan's Booster
-  Description: Increase your rocket's booster power by 5
+  ModName: 'Terrin''s Gas '
+  FlavorText: 'Terrin has been eating too many Mexican tacos from the street vendor
+    again. Use those gasses to gain some speed. '
+  TechnicalDescription: Thruster speed force increases by 5
   Icon: {fileID: 7794232699074428248, guid: 1516209916903c244a40d688cf4335e1, type: 3}
   Force: 5
