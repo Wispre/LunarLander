@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Fuel Mod
   m_EditorClassIdentifier: Assembly-CSharp::FuelModSO
   ModName: Terrin's Gas Tank
-  FlavorText: 
+  FlavorText: ...
   TechnicalDescription: Improve fuel capacity by 10 points
   Icon: {fileID: -3054032674737175547, guid: d885c68e376bc794f85596692868fd91, type: 3}
   Bonus: 10
