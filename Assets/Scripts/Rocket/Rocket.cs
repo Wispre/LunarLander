@@ -21,6 +21,7 @@ public class Rocket : MonoBehaviour
 
     [Header("Scripts")]
     [SerializeField] private RocketMovement movement;
+    [SerializeField] private RocketModManager modManager;
 
     [Header("Particles")]
     [SerializeField] private GameObject explosionAnimation;
@@ -37,24 +38,6 @@ public class Rocket : MonoBehaviour
     private Coroutine shipDestruction;
     private WaitForSeconds explosionDelay = new WaitForSeconds(5f);
     private Vector3 startingLocation;
-    private List<IRocketPerk> perks = new();
-
-    public void EquipPerk(IRocketPerk perk)
-    {
-        perks.Add(perk);
-        perk.Equip(this);
-    }
-
-    public void UnequipPerk(IRocketPerk perk)
-    {
-        perk.Unequip(this);
-        perks.Remove(perk);
-    }
-
-    public bool ContainsPerk(IRocketPerk perk)
-    {
-        return perks.Contains(perk);
-    }
 
     public void LoseHealth(float amount)
     {

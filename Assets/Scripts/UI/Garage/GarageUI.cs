@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public class GarageUI : MonoBehaviour
 {
-    [SerializeField] private Rocket rocket;
+    [SerializeField] private RocketModManager modManager;
     [SerializeField] private GameObject perkSlotParentUI;
     [Header("To Instantiate")]
     [SerializeField] private SelectablePerkUI selectablePerkUIPrefab;
@@ -25,7 +25,7 @@ public class GarageUI : MonoBehaviour
     {
         foreach(EquippedSlotUI slot in equippedSlots)
         {
-            slot.PerkHolder = rocket;
+            slot.modManager = modManager;
         }
     }
 
