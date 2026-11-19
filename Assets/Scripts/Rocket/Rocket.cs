@@ -259,6 +259,7 @@ public class Rocket : MonoBehaviour
         Passenger.OnCompletedArrival += PassengerDelivered;
         GameStateManager.Instance.OnGameStateUpdate += EjectOnTimerModeStart;
         GameStateManager.Instance.OnGameStateUpdate += FreeRepairRefuelInstantly;
+        modManager.OnModEquipped += EquipMod;
     }
 
     private void OnDisable()
@@ -267,6 +268,16 @@ public class Rocket : MonoBehaviour
         Passenger.OnCompletedArrival -= PassengerDelivered;
         GameStateManager.Instance.OnGameStateUpdate -= EjectOnTimerModeStart;
         GameStateManager.Instance.OnGameStateUpdate -= FreeRepairRefuelInstantly;
+    }
+
+    private void EquipMod(RocketModSO mod)
+    {
+        
+    }
+
+    private void UnequipMod(RocketModSO mod)
+    {
+        
     }
 
     private void EjectOnTimerModeStart()

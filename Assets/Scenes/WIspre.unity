@@ -16585,6 +16585,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1267192856}
     - target: {fileID: 9181301696412113835, guid: 1ea0d7003c4429d438d5ea45eff7a169, type: 3}
+      propertyPath: modManager
+      value: 
+      objectReference: {fileID: 8454622363649510707}
+    - target: {fileID: 9181301696412113835, guid: 1ea0d7003c4429d438d5ea45eff7a169, type: 3}
       propertyPath: RefuelButtonUI
       value: 
       objectReference: {fileID: 1106665388}

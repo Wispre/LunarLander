@@ -11,12 +11,11 @@ public class GarageUI : MonoBehaviour
     [SerializeField] private List<EquippedSlotUI> equippedSlots = new();
 
     private List<SelectablePerkUI> perkContainerUI = new();
-    private List<IRocketPerk> perks;
+    private List<IRocketMod> perks;
 
 
     private void Awake()
     {
-        perks = GeneratePerks();
         SetupEquippedPerkSlots();
         FillPerkContainer();
     }
@@ -29,18 +28,9 @@ public class GarageUI : MonoBehaviour
         }
     }
 
-    private List<IRocketPerk> GeneratePerks()
+    private List<IRocketMod> GeneratePerks()
     {
-        List<IRocketPerk> list = new();
-        IRocketPerk perk;
-
-        perk = new FuelMod(10f);
-        list.Add(perk);
-
-        perk = new ThrusterForceMod(2f);
-        list.Add(perk);
-
-        return list;
+        return null;
     }
 
     private void FillPerkContainer()

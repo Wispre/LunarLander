@@ -12,12 +12,12 @@ public class SelectablePerkUI : MonoBehaviour, IPointerDownHandler, IPointerUpHa
     [SerializeField] private LayoutElement layoutElement;
 
     private RectTransform targetUI;
-    private IRocketPerk perk;
+    private IRocketMod perk;
 
     private float x;
     private float y;
 
-    public void SetupVisual(IRocketPerk perk)
+    public void SetupVisual(IRocketMod perk)
     {
         this.perk = perk;
 
