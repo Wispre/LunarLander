@@ -6275,7 +6275,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7291a1fa3f6b05d40941c56b6cbf957c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarageUI
-  rocket: {fileID: 4913651571147426564}
+  modManager: {fileID: 0}
   perkSlotParentUI: {fileID: 5440490498654387772}
   selectablePerkUIPrefab: {fileID: 6782957864407567264, guid: 0aed9fdaf314dbf4c912393664ecf4d7, type: 3}
   equippedSlots:
@@ -9197,6 +9197,11 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
+--- !u!1 &2121765300 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6701264273924097713, guid: 1ea0d7003c4429d438d5ea45eff7a169, type: 3}
+  m_PrefabInstance: {fileID: 5522385413963106742}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &85201803026146664
 RectTransform:
   m_ObjectHideFlags: 0
@@ -14242,7 +14247,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 7427358126186461213}
+      - m_Target: {fileID: 1114331176698075617}
         m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
         m_MethodName: SetActive
         m_Mode: 6
@@ -14253,18 +14258,6 @@ MonoBehaviour:
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
         m_CallState: 2
 --- !u!1001 &4050092562058055653
 PrefabInstance:
@@ -15720,7 +15713,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9181301696412113835, guid: 1ea0d7003c4429d438d5ea45eff7a169, type: 3}
   m_PrefabInstance: {fileID: 5522385413963106742}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 2121765300}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ad641b46ade23f643bf93e0e3c1dec16, type: 3}
@@ -16489,7 +16482,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6674694963303924714, guid: 1ea0d7003c4429d438d5ea45eff7a169, type: 3}
       propertyPath: m_DefaultActionMap
-      value: df70fa95-8a34-4494-b137-73ab6b9c7d37
+      value: Player
       objectReference: {fileID: 0}
     - target: {fileID: 6674694963303924714, guid: 1ea0d7003c4429d438d5ea45eff7a169, type: 3}
       propertyPath: m_ActionEvents.Array.data[11].m_PersistentCalls.m_Calls.Array.size
@@ -16625,6 +16618,9 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 398078585}
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 6701264273924097713, guid: 1ea0d7003c4429d438d5ea45eff7a169, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8454622363649510707}
     - targetCorrespondingSourceObject: {fileID: 5264348350420137464, guid: 1ea0d7003c4429d438d5ea45eff7a169, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1966125475}
@@ -19418,6 +19414,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0216c1f6f3cf70488d142aa278d4548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EquippedSlotUI
+  modManager: {fileID: 0}
   perkName: {fileID: 6411131013464415467}
   perkDescription: {fileID: 1669262997}
 --- !u!224 &7658998372246730400
@@ -19613,6 +19610,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0216c1f6f3cf70488d142aa278d4548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EquippedSlotUI
+  modManager: {fileID: 0}
   perkName: {fileID: 6411131013464415467}
   perkDescription: {fileID: 1669262997}
 --- !u!114 &7812293652351983809
@@ -20224,6 +20222,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0216c1f6f3cf70488d142aa278d4548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EquippedSlotUI
+  modManager: {fileID: 0}
   perkName: {fileID: 6411131013464415467}
   perkDescription: {fileID: 1669262997}
 --- !u!224 &8364178725377497993
@@ -20502,12 +20501,27 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4661713960398293468, guid: 1ea0d7003c4429d438d5ea45eff7a169, type: 3}
   m_PrefabInstance: {fileID: 5522385413963106742}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 2121765300}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 612f824266cb284458d8a197f19af643, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RocketMovement
+--- !u!114 &8454622363649510707
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2121765300}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21200ad7b21b1b7468d65a2b004b1cc9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RocketModManager
+  modsInGame:
+  - {fileID: 11400000, guid: 75b59197dcd2d4140aabe8a6fe27f2e1, type: 2}
+  - {fileID: 11400000, guid: 7e00acbf81d0dfd49b4768eb8d1a0db9, type: 2}
 --- !u!1 &8489925301717440074
 GameObject:
   m_ObjectHideFlags: 0
