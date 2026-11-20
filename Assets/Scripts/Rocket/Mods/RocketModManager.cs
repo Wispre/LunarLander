@@ -12,6 +12,11 @@ public class RocketModManager : MonoBehaviour
 
     [SerializeField] private List<RocketModSO> modsInGame = new();
 
+    public List<RocketModSO> GetModList()
+    {
+        return modsInGame;
+    }
+
     public void Equip(RocketModSO mod)
     {
         if (modsUnequipped.Contains(mod))

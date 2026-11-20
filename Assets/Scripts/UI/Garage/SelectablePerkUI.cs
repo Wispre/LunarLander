@@ -10,18 +10,18 @@ public class SelectablePerkUI : MonoBehaviour, IPointerDownHandler, IPointerUpHa
 
     [SerializeField] private GameObject equipButtonUI;
     [SerializeField] private LayoutElement layoutElement;
+    [SerializeField] private Image backgroundIconSprite;
 
     private RectTransform targetUI;
-    private IRocketMod perk;
+    private RocketModSO mod;
 
     private float x;
     private float y;
 
-    public void SetupVisual(IRocketMod perk)
+    public void SetupVisual(RocketModSO mod)
     {
-        this.perk = perk;
-
-
+        this.mod = mod;
+        this.backgroundIconSprite.sprite = mod.Icon;
     }
 
     public void OnPointerDown(PointerEventData eventData)
@@ -66,17 +66,6 @@ public class SelectablePerkUI : MonoBehaviour, IPointerDownHandler, IPointerUpHa
     {
         targetUI = GetComponent<RectTransform>();
         equipButtonUI.SetActive(false);
-
-        Image img = GetComponent<Image>();
-
-        float num1 = UnityEngine.Random.Range(0f, 1f);
-        float num2 = UnityEngine.Random.Range(0f, 1f);
-        float num3 = UnityEngine.Random.Range(0f, 1f);
-
-        Color col = new Color(num1, num2, num3);
-
-
-        img.color = col;
     }
 
     private void OnEnable()

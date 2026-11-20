@@ -7,6 +7,7 @@ public class Rocket : MonoBehaviour
 {
     public Passenger CarriedPassenger { get; private set; }
     public Destination DestinationLandedOn {  get; private set; }
+    public RocketModManager modManager { get; private set; }
     public float MaxHealth { get; private set; } = 100f;
     public float CurrentHealth { get; private set; }
 
@@ -21,7 +22,6 @@ public class Rocket : MonoBehaviour
 
     [Header("Scripts")]
     [SerializeField] private RocketMovement movement;
-    [SerializeField] private RocketModManager modManager;
 
     [Header("Particles")]
     [SerializeField] private GameObject explosionAnimation;
@@ -245,6 +245,7 @@ public class Rocket : MonoBehaviour
     }
     private void Awake()
     {
+        modManager = gameObject.GetComponent<RocketModManager>();
         CurrentHealth = MaxHealth;
         startingLocation = transform.position;
     }
@@ -260,6 +261,7 @@ public class Rocket : MonoBehaviour
         GameStateManager.Instance.OnGameStateUpdate += EjectOnTimerModeStart;
         GameStateManager.Instance.OnGameStateUpdate += FreeRepairRefuelInstantly;
         modManager.OnModEquipped += EquipMod;
+        modManager.OnModUnequipped += UnequipMod;
     }
 
     private void OnDisable()
@@ -268,16 +270,18 @@ public class Rocket : MonoBehaviour
         Passenger.OnCompletedArrival -= PassengerDelivered;
         GameStateManager.Instance.OnGameStateUpdate -= EjectOnTimerModeStart;
         GameStateManager.Instance.OnGameStateUpdate -= FreeRepairRefuelInstantly;
+        modManager.OnModEquipped -= EquipMod;
+        modManager.OnModUnequipped -= UnequipMod;
     }
 
     private void EquipMod(RocketModSO mod)
     {
-        
+        mod.Equip(this);
     }
 
     private void UnequipMod(RocketModSO mod)
     {
-        
+        mod.Unequip(this);
     }
 
     private void EjectOnTimerModeStart()

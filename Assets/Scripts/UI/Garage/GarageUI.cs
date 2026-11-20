@@ -10,35 +10,30 @@ public class GarageUI : MonoBehaviour
     [Header("EquippedSlotUI")]
     [SerializeField] private List<EquippedSlotUI> equippedSlots = new();
 
-    private List<SelectablePerkUI> perkContainerUI = new();
-    private List<IRocketMod> perks;
-
-
-    private void Awake()
+    private void Start()
     {
-        SetupEquippedPerkSlots();
         FillPerkContainer();
+        SetupEquippedPerkSlots();
     }
-
-    private void SetupEquippedPerkSlots()
-    {
-        foreach(EquippedSlotUI slot in equippedSlots)
-        {
-            slot.modManager = modManager;
-        }
-    }
-
-    private List<IRocketMod> GeneratePerks()
-    {
-        return null;
-    }
-
     private void FillPerkContainer()
     {
-        for(int i = 0; i < perks.Count; i++)
+        var modList = modManager.GetModList();
+
+        for(int i = 0; i < modManager.GetModList().Count; i++)
         {
             var prefab = Instantiate(selectablePerkUIPrefab);
             prefab.transform.SetParent(perkSlotParentUI.transform);
+            prefab.SetupVisual(modList[i]);
+        }
+    }
+
+    private void SetupEquippedPerkSlots()
+    {//the ones on the equip slot RIGHT SIDE
+        var perkCount = modManager.GetModList();
+
+        foreach(EquippedSlotUI slot in equippedSlots)
+        {
+            slot.modManager = modManager;
         }
     }
 }
