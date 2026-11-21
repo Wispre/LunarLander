@@ -2,18 +2,22 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class EquipPerkButtonUI : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
+public class EquipModButtonUI : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
     [SerializeField] private TMP_Text text;
     [SerializeField] private GameObject CornerEImage;
     private bool isEquiped = false;
 
-    public void OnPointerDown(PointerEventData eventData)
+    public void OnPointerDown(PointerEventData eventData) { }
+
+    public void OnPointerUp(PointerEventData eventData)
     {
+        if (eventData.IsPointerMoving())
+        {
+            return;
+        }
         UpdateVisual();
     }
-
-    public void OnPointerUp(PointerEventData eventData) { }
     public void UpdateVisual()
     {
         if (isEquiped)
@@ -28,5 +32,11 @@ public class EquipPerkButtonUI : MonoBehaviour, IPointerDownHandler, IPointerUpH
             CornerEImage.SetActive(true);
             text.text = "Unequip";
         }
+    }
+
+    public void UpdateVisualAndState(bool state)
+    {
+        UpdateVisual();
+        isEquiped = state;
     }
 }

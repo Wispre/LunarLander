@@ -15,6 +15,12 @@ public class GarageUI : MonoBehaviour
         FillPerkContainer();
         SetupEquippedPerkSlots();
     }
+
+    private void UpdateVisuals(RocketModSO modSo)
+    {
+
+    }
+
     private void FillPerkContainer()
     {
         var modList = modManager.GetModList();
@@ -24,6 +30,7 @@ public class GarageUI : MonoBehaviour
             var prefab = Instantiate(selectablePerkUIPrefab);
             prefab.transform.SetParent(perkSlotParentUI.transform);
             prefab.SetupVisual(modList[i]);
+            
         }
     }
 
