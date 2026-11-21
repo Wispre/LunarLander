@@ -395,7 +395,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b416d749ac5ee3d4984298e5c1464d27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectablePerkUI
-  equipButtonUI: {fileID: 3390893763322800163}
+  equipButtonUI: {fileID: 3749793443693394605}
   layoutElement: {fileID: 1065413397052366867}
   backgroundIconSprite: {fileID: 3457189360030694560}
 --- !u!114 &1065413397052366867
