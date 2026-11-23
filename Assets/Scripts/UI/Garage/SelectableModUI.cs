@@ -35,10 +35,16 @@ public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHan
         }
     }
 
-    public void HightlightUI()
+    public void ShowEquippingStarted()
     {
         state = EquipModButtonState.Held;
         equipButtonUI.UpdateVisualTo(EquipModButtonState.Held);
+    }
+
+    public void ShowEquippingSuccess()
+    {
+        state = EquipModButtonState.Unequip;
+        equipButtonUI.UpdateVisualTo(EquipModButtonState.Unequip);
     }
     public void RemoveHighlight(EquipModButtonState newState)
     {

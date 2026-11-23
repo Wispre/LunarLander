@@ -4,6 +4,8 @@ using TMPro;
 
 public class GarageUI : MonoBehaviour
 {
+    public RocketModSO heldMod {  get; private set; }
+
     [SerializeField] private RocketModManager modManager;
     [SerializeField] private GameObject perkSlotParentUI;
 
@@ -18,37 +20,44 @@ public class GarageUI : MonoBehaviour
     [SerializeField] private List<EquippedSlotUI> equippedSlots = new();
 
     private List<SelectableModUI> selectableMods = new();
-    private RocketModSO heldMod;
     private SelectableModUI selectableModSlotHeld;
+
+    private SelectableModUI selectableModUIHeld;
 
     public void HandleEquipButtonPress(RocketModSO mod, SelectableModUI selectableUI)
     {
 
+        selectableModUIHeld = selectableUI;
+
         switch (selectableUI.state)
         {
             case EquipModButtonState.Equip:
-                StartEquippingProcess();
+                StartEquippingProcess(mod, selectableUI);
                 break;
 
             case EquipModButtonState.Held:
-                CancelEquipping();
+                CancelEquipping(selectableUI);
                 break;
 
             case EquipModButtonState.Unequip:
-                UnequipMod();
+                UnequipMod(mod, selectableUI);
                 break;
 
             default:
                 break;
         }
+    }
 
-        this.heldMod = mod;
-        this.selectableModSlotHeld = selectableUI;
-        this.selectableModSlotHeld.HightlightUI();
+    public void ModGotEquipped()
+    {
         foreach (EquippedSlotUI slot in equippedSlots)
         {
-            slot.HighlightSlot(true);
+            slot.AllowEquippingMod(false);
         }
+
+        heldMod = null;
+        selectableModSlotHeld.ShowEquippingSuccess();
+        selectableModSlotHeld = null;
     }
 
     public void RemoveHighlight(EquipModButtonState state)
@@ -58,7 +67,7 @@ public class GarageUI : MonoBehaviour
         selectableModSlotHeld = null;
         foreach (EquippedSlotUI slot in equippedSlots)
         {
-            slot.HighlightSlot(false);
+            slot.AllowEquippingMod(false);
         }
     }
 
@@ -68,17 +77,29 @@ public class GarageUI : MonoBehaviour
         modDescription.text = mod.TechnicalDescription;
     }
 
-    private void StartEquippingProcess()
+    public void EquipMod()
     {
 
     }
 
-    private void CancelEquipping()
+    private void StartEquippingProcess(RocketModSO mod, SelectableModUI selectableUI)
+    {
+        this.heldMod = mod;
+        this.selectableModSlotHeld = selectableUI;
+        this.selectableModSlotHeld.ShowEquippingStarted();
+
+        foreach (EquippedSlotUI slot in equippedSlots)
+        {
+            slot.AllowEquippingMod(true);
+        }
+    }
+
+    private void CancelEquipping(SelectableModUI selectableUI)
     {
 
     }
 
-    private void UnequipMod()
+    private void UnequipMod(RocketModSO mod, SelectableModUI selectableUI)
     {
 
     }
