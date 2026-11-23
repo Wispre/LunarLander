@@ -6278,6 +6278,8 @@ MonoBehaviour:
   modManager: {fileID: 8454622363649510707}
   perkSlotParentUI: {fileID: 5440490498654387772}
   selectablePerkUIPrefab: {fileID: 6782957864407567264, guid: 0aed9fdaf314dbf4c912393664ecf4d7, type: 3}
+  modName: {fileID: 6411131013464415467}
+  modDescription: {fileID: 1669262997}
   equippedSlots:
   - {fileID: 7640679999905689676}
   - {fileID: 8361681406044348609}

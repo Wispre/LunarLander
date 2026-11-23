@@ -1,17 +1,23 @@
 using UnityEngine;
 using System.Collections.Generic;
+using TMPro;
 
 public class GarageUI : MonoBehaviour
 {
     [SerializeField] private RocketModManager modManager;
     [SerializeField] private GameObject perkSlotParentUI;
-    [Header("To Instantiate")]
+
+    [Header("Prefab")]
     [SerializeField] private SelectableModUI selectablePerkUIPrefab;
+
+    [Header("Mod Info")]
+    [SerializeField] private TMP_Text modName;
+    [SerializeField] private TMP_Text modDescription;
+
     [Header("EquippedSlotUI")]
     [SerializeField] private List<EquippedSlotUI> equippedSlots = new();
 
     private List<SelectableModUI> selectableMods = new();
-
     private RocketModSO heldMod;
     private SelectableModUI selectableModSlotHeld;
 
@@ -54,6 +60,12 @@ public class GarageUI : MonoBehaviour
         {
             slot.HighlightSlot(false);
         }
+    }
+
+    public void ShowModDescription(RocketModSO mod)
+    {
+        modName.text = mod.ModName;
+        modDescription.text = mod.TechnicalDescription;
     }
 
     private void StartEquippingProcess()

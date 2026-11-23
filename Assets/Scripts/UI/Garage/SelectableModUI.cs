@@ -65,6 +65,7 @@ public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHan
         CurrentSelectablePerk = gameObject;
         layoutElement.layoutPriority = 2;
         equipButtonUI.gameObject.SetActive(true);
+        garageUI.ShowModDescription(mod);
         OnOtherPerkSelected?.Invoke();
     }
 
