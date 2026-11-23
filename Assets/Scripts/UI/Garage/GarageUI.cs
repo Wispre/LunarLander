@@ -6,9 +6,70 @@ public class GarageUI : MonoBehaviour
     [SerializeField] private RocketModManager modManager;
     [SerializeField] private GameObject perkSlotParentUI;
     [Header("To Instantiate")]
-    [SerializeField] private SelectablePerkUI selectablePerkUIPrefab;
+    [SerializeField] private SelectableModUI selectablePerkUIPrefab;
     [Header("EquippedSlotUI")]
     [SerializeField] private List<EquippedSlotUI> equippedSlots = new();
+
+    private List<SelectableModUI> selectableMods = new();
+
+    private RocketModSO heldMod;
+    private SelectableModUI selectableModSlotHeld;
+
+    public void HandleEquipButtonPress(RocketModSO mod, SelectableModUI selectableUI)
+    {
+
+        switch (selectableUI.state)
+        {
+            case EquipModButtonState.Equip:
+                StartEquippingProcess();
+                break;
+
+            case EquipModButtonState.Held:
+                CancelEquipping();
+                break;
+
+            case EquipModButtonState.Unequip:
+                UnequipMod();
+                break;
+
+            default:
+                break;
+        }
+
+        this.heldMod = mod;
+        this.selectableModSlotHeld = selectableUI;
+        this.selectableModSlotHeld.HightlightUI();
+        foreach (EquippedSlotUI slot in equippedSlots)
+        {
+            slot.HighlightSlot(true);
+        }
+    }
+
+    public void RemoveHighlight(EquipModButtonState state)
+    {
+        this.heldMod = null;
+        selectableModSlotHeld.RemoveHighlight(state);
+        selectableModSlotHeld = null;
+        foreach (EquippedSlotUI slot in equippedSlots)
+        {
+            slot.HighlightSlot(false);
+        }
+    }
+
+    private void StartEquippingProcess()
+    {
+
+    }
+
+    private void CancelEquipping()
+    {
+
+    }
+
+    private void UnequipMod()
+    {
+
+    }
 
     private void Start()
     {
@@ -16,9 +77,20 @@ public class GarageUI : MonoBehaviour
         SetupEquippedPerkSlots();
     }
 
-    private void UpdateVisuals(RocketModSO modSo)
+    private void ModGotEquipped(RocketModSO mod)
     {
+        foreach(SelectableModUI modUI in selectableMods)
+        {
+            modUI.UpdateVisuals(true, mod);
+        }
+    }
 
+    private void ModGotUnequipped(RocketModSO mod)
+    {
+        foreach (SelectableModUI modUI in selectableMods)
+        {
+            modUI.UpdateVisuals(false, mod);
+        }
     }
 
     private void FillPerkContainer()
@@ -30,8 +102,21 @@ public class GarageUI : MonoBehaviour
             var prefab = Instantiate(selectablePerkUIPrefab);
             prefab.transform.SetParent(perkSlotParentUI.transform);
             prefab.SetupVisual(modList[i]);
-            
+            prefab.garageUI = this;
+            selectableMods.Add(prefab);
         }
+    }
+
+    private void OnEnable()
+    {
+        modManager.OnModEquipped += ModGotEquipped;
+        modManager.OnModUnequipped += ModGotUnequipped;
+    }
+
+    private void OnDisable()
+    {
+        modManager.OnModEquipped -= ModGotEquipped;
+        modManager.OnModUnequipped -= ModGotUnequipped;
     }
 
     private void SetupEquippedPerkSlots()

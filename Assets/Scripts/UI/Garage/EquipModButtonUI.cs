@@ -1,12 +1,14 @@
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
 public class EquipModButtonUI : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
+    public event Action OnButtonPressed;
+
     [SerializeField] private TMP_Text text;
     [SerializeField] private GameObject CornerEImage;
-    private bool isEquiped = false;
 
     public void OnPointerDown(PointerEventData eventData) { }
 
@@ -16,27 +18,32 @@ public class EquipModButtonUI : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         {
             return;
         }
-        UpdateVisual();
+
+        OnButtonPressed?.Invoke();
     }
-    public void UpdateVisual()
+
+    public void UpdateVisualTo(EquipModButtonState state)
     {
-        if (isEquiped)
+        if (state == EquipModButtonState.Equip)
         {
-            isEquiped = false;
             CornerEImage.SetActive(false);
             text.text = "Equip";
         }
-        else
+        else if(state == EquipModButtonState.Held)
         {
-            isEquiped = true;
+            text.text = "Equipping";
+        }
+        else if(state == EquipModButtonState.Unequip)
+        {
             CornerEImage.SetActive(true);
             text.text = "Unequip";
         }
     }
+}
 
-    public void UpdateVisualAndState(bool state)
-    {
-        UpdateVisual();
-        isEquiped = state;
-    }
+public enum EquipModButtonState
+{
+    Equip,
+    Held,
+    Unequip
 }

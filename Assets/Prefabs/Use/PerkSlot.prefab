@@ -228,6 +228,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EquipPerkButtonUI
   text: {fileID: 383442750251292794}
   CornerEImage: {fileID: 5811555115513822333}
+  slot: {fileID: 3457189360030694560}
 --- !u!1 &5811555115513822333
 GameObject:
   m_ObjectHideFlags: 0
@@ -395,6 +396,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b416d749ac5ee3d4984298e5c1464d27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SelectablePerkUI
+  garageUI: {fileID: 0}
   equipButtonUI: {fileID: 3749793443693394605}
   layoutElement: {fileID: 1065413397052366867}
   backgroundIconSprite: {fileID: 3457189360030694560}

@@ -19421,6 +19421,7 @@ MonoBehaviour:
   modManager: {fileID: 0}
   perkName: {fileID: 6411131013464415467}
   perkDescription: {fileID: 1669262997}
+  icon: {fileID: 172459612244878316}
 --- !u!224 &7658998372246730400
 RectTransform:
   m_ObjectHideFlags: 0
@@ -19617,6 +19618,7 @@ MonoBehaviour:
   modManager: {fileID: 0}
   perkName: {fileID: 6411131013464415467}
   perkDescription: {fileID: 1669262997}
+  icon: {fileID: 7795387923038670205}
 --- !u!114 &7812293652351983809
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20229,6 +20231,7 @@ MonoBehaviour:
   modManager: {fileID: 0}
   perkName: {fileID: 6411131013464415467}
   perkDescription: {fileID: 1669262997}
+  icon: {fileID: 1229489477721321132}
 --- !u!224 &8364178725377497993
 RectTransform:
   m_ObjectHideFlags: 0
