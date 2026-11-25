@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
-    public static GameObject CurrentSelectablePerk;
+    public static SelectableModUI CurrentSelectableMod;
     public static Action OnOtherPerkSelected;
 
     public GarageUI garageUI;
@@ -13,26 +13,31 @@ public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHan
     [SerializeField] private LayoutElement layoutElement;
     [SerializeField] private Image backgroundIconSprite;
 
-    private RocketModSO mod;
-    private bool isEquipped;
-
-    private Action OnEquipMod;
-    private Action OnUnequipMod;
+    public RocketModSO Mod {  get; private set; }
 
     public EquipModButtonState state = EquipModButtonState.Equip;
 
     public void SetupVisual(RocketModSO mod)
     {
-        this.mod = mod;
+        this.Mod = mod;
         this.backgroundIconSprite.sprite = mod.Icon;
     }
 
     public void UpdateVisuals(bool equipped, RocketModSO mod)
     {
-        if(this.mod == mod)
+        if(this.Mod == mod)
         {
-            
+            if (!equipped)
+            {
+                ShowAbleToEquip();
+            }
         }
+    }
+
+    public void ShowAbleToEquip()
+    {
+        state = EquipModButtonState.Equip;
+        equipButtonUI.UpdateVisualTo(EquipModButtonState.Equip);
     }
 
     public void ShowEquippingStarted()
@@ -41,11 +46,12 @@ public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHan
         equipButtonUI.UpdateVisualTo(EquipModButtonState.Held);
     }
 
-    public void ShowEquippingSuccess()
+    public void ShowUnequip()
     {
         state = EquipModButtonState.Unequip;
         equipButtonUI.UpdateVisualTo(EquipModButtonState.Unequip);
     }
+
     public void RemoveHighlight(EquipModButtonState newState)
     {
         state = newState;
@@ -58,26 +64,42 @@ public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHan
     {
         if (eventData.IsPointerMoving()) return;
 
-        if (CurrentSelectablePerk == gameObject)
+        if (CurrentSelectableMod == this)
         {
-            layoutElement.layoutPriority = 1;
-            equipButtonUI.gameObject.SetActive(false);
-            CurrentSelectablePerk = null;
-            garageUI.RemoveHighlight(EquipModButtonState.Equip);
+            PointerUpDeselectUI();
             return;
         }
 
+        PointerUpSelectUI();
+
+        if(CurrentSelectableMod != this)
+        {
+            ShowAbleToEquip();
+            garageUI.RemoveHighlight(EquipModButtonState.Equip);
+        }
+    }
+
+    private void PointerUpDeselectUI()
+    {
+        layoutElement.layoutPriority = 1;
+        equipButtonUI.gameObject.SetActive(false);
+        CurrentSelectableMod = null;
+        garageUI.RemoveHighlight(EquipModButtonState.Equip);
+    }
+
+    private void PointerUpSelectUI()
+    {
         EventSystem.current.SetSelectedGameObject(gameObject);
-        CurrentSelectablePerk = gameObject;
+        CurrentSelectableMod = this;
         layoutElement.layoutPriority = 2;
         equipButtonUI.gameObject.SetActive(true);
-        garageUI.ShowModDescription(mod);
+        garageUI.ShowModDescription(Mod);
         OnOtherPerkSelected?.Invoke();
     }
 
     private void ReturnBack()
     {
-        if (CurrentSelectablePerk != gameObject)
+        if (CurrentSelectableMod != gameObject)
         {
             layoutElement.layoutPriority = 1;
             equipButtonUI.gameObject.SetActive(false);
@@ -92,6 +114,16 @@ public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHan
     private void OnEnable()
     {
         OnOtherPerkSelected += ReturnBack;
+    }
+    private void OnDisable()
+    {
+        OnOtherPerkSelected -= ReturnBack;
+
+        if (CurrentSelectableMod == gameObject)
+        {
+            layoutElement.layoutPriority = 1;
+            equipButtonUI.gameObject.SetActive(false);
+        }
     }
 
     private void Start()
@@ -109,17 +141,6 @@ public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHan
 
     private void HandleEquipButtonPressed()
     {
-        garageUI.HandleEquipButtonPress(mod, this);
-    }
-
-    private void OnDisable()
-    {
-        OnOtherPerkSelected += ReturnBack;
-
-        if(CurrentSelectablePerk == gameObject)
-        {
-            layoutElement.layoutPriority = 1;
-            equipButtonUI.gameObject.SetActive(false);
-        }
+        garageUI.HandleEquipButtonPress(Mod, this);
     }
 }

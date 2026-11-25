@@ -22,13 +22,8 @@ public class GarageUI : MonoBehaviour
     private List<SelectableModUI> selectableMods = new();
     private SelectableModUI selectableModSlotHeld;
 
-    private SelectableModUI selectableModUIHeld;
-
     public void HandleEquipButtonPress(RocketModSO mod, SelectableModUI selectableUI)
     {
-
-        selectableModUIHeld = selectableUI;
-
         switch (selectableUI.state)
         {
             case EquipModButtonState.Equip:
@@ -55,16 +50,29 @@ public class GarageUI : MonoBehaviour
             slot.AllowEquippingMod(false);
         }
 
+        modManager.Equip(heldMod);
         heldMod = null;
-        selectableModSlotHeld.ShowEquippingSuccess();
-        selectableModSlotHeld = null;
+        selectableModSlotHeld.ShowUnequip();
+    }
+
+    public void ModGotUnequipped(RocketModSO mod)
+    {
+        modManager.Unequip(heldMod);
+
+        for(int i = 0; i < selectableMods.Count; i++)
+        {
+            if (selectableMods[i].Mod == mod)
+            {
+                selectableMods[i].UpdateVisuals(false, mod);
+                modManager.Unequip(mod);
+                break;
+            }
+        }
     }
 
     public void RemoveHighlight(EquipModButtonState state)
     {
         this.heldMod = null;
-        selectableModSlotHeld.RemoveHighlight(state);
-        selectableModSlotHeld = null;
         foreach (EquippedSlotUI slot in equippedSlots)
         {
             slot.AllowEquippingMod(false);
@@ -75,11 +83,6 @@ public class GarageUI : MonoBehaviour
     {
         modName.text = mod.ModName;
         modDescription.text = mod.TechnicalDescription;
-    }
-
-    public void EquipMod()
-    {
-
     }
 
     private void StartEquippingProcess(RocketModSO mod, SelectableModUI selectableUI)
@@ -107,7 +110,6 @@ public class GarageUI : MonoBehaviour
     private void Start()
     {
         FillPerkContainer();
-        SetupEquippedPerkSlots();
     }
 
     private void ModGotEquipped(RocketModSO mod)
@@ -115,14 +117,6 @@ public class GarageUI : MonoBehaviour
         foreach(SelectableModUI modUI in selectableMods)
         {
             modUI.UpdateVisuals(true, mod);
-        }
-    }
-
-    private void ModGotUnequipped(RocketModSO mod)
-    {
-        foreach (SelectableModUI modUI in selectableMods)
-        {
-            modUI.UpdateVisuals(false, mod);
         }
     }
 
@@ -150,15 +144,5 @@ public class GarageUI : MonoBehaviour
     {
         modManager.OnModEquipped -= ModGotEquipped;
         modManager.OnModUnequipped -= ModGotUnequipped;
-    }
-
-    private void SetupEquippedPerkSlots()
-    {//the ones on the equip slot RIGHT SIDE
-        var perkCount = modManager.GetModList();
-
-        foreach(EquippedSlotUI slot in equippedSlots)
-        {
-            slot.modManager = modManager;
-        }
     }
 }

@@ -5,10 +5,10 @@ using UnityEngine.UI;
 
 public class EquippedSlotUI : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
-    public RocketModManager modManager;
     public RocketModSO mod { get; private set; }
-    [SerializeField] private Image iconSlot;
     [SerializeField] private GarageUI garageUI;
+    [SerializeField] private Image iconSlot;
+    [SerializeField] private UnequipXButton UnequipButton;
 
     private bool isInEquippingMode = false;
 
@@ -55,6 +55,7 @@ public class EquippedSlotUI : MonoBehaviour, IPointerDownHandler, IPointerUpHand
         {
             EquipSelectedMod();
             garageUI.ModGotEquipped();
+            UnequipButton.gameObject.SetActive(true);
         }
     }
 
@@ -62,5 +63,23 @@ public class EquippedSlotUI : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     {
         mod = garageUI.heldMod;
         Equip(mod);
+    }
+
+    private void UnequipSelectedMod()
+    {
+        garageUI.ModGotUnequipped(mod);
+        mod = null;
+        iconSlot.sprite = null;
+        UnequipButton.gameObject.SetActive(false);
+    }
+
+    private void OnEnable()
+    {
+        UnequipButton.OnButtonPerformed += UnequipSelectedMod;
+    }
+
+    private void OnDisable()
+    {
+        UnequipButton.OnButtonPerformed -= UnequipSelectedMod;
     }
 }
