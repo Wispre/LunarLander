@@ -5,57 +5,51 @@ using UnityEngine.UI;
 
 public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
-    public static SelectableModUI CurrentSelectableMod;
-    public static Action OnOtherPerkSelected;
+    public static Action<SelectableModUI> OnSelectableModUISelected;
 
-    public GarageUI garageUI;
+    public event Action<RocketModSO, SelectableModUI> OnEquipModRequest;
+    public event Action<RocketModSO, SelectableModUI> OnUnequipModRequest;
+    public event Action<RocketModSO, SelectableModUI> OnCancelEquippingRequest;
+    public event Action<SelectableModUI> OnDeselected;
+    public RocketModSO Mod { get; private set; }
+
+    [Header("UI")]
     [SerializeField] private EquipModButtonUI equipButtonUI;
     [SerializeField] private LayoutElement layoutElement;
     [SerializeField] private Image backgroundIconSprite;
 
-    public RocketModSO Mod {  get; private set; }
+    private bool isSelected = false;
+    public bool isEquipped = false;
 
-    public EquipModButtonState state = EquipModButtonState.Equip;
-
-    public void SetupVisual(RocketModSO mod)
+    public void Setup(RocketModSO mod)
     {
         this.Mod = mod;
         this.backgroundIconSprite.sprite = mod.Icon;
+        this.equipButtonUI.UpdateVisualTo(EquipModButtonVisual.Hide);
     }
 
-    public void UpdateVisuals(bool equipped, RocketModSO mod)
+    public void UpdateVisuals(EquipModButtonVisual state)
     {
-        if(this.Mod == mod)
+        switch (state)
         {
-            if (!equipped)
-            {
+            case EquipModButtonVisual.Equip:
                 ShowAbleToEquip();
-            }
+                break;
+
+            case EquipModButtonVisual.Held:
+                ShowEquippingStarted();
+                break;
+
+            case EquipModButtonVisual.Unequip:
+                ShowAbleToUnequip();
+                break;
+            case EquipModButtonVisual.Hide:
+                HideEquipButton();
+                break;
+
+            default:
+                break;
         }
-    }
-
-    public void ShowAbleToEquip()
-    {
-        state = EquipModButtonState.Equip;
-        equipButtonUI.UpdateVisualTo(EquipModButtonState.Equip);
-    }
-
-    public void ShowEquippingStarted()
-    {
-        state = EquipModButtonState.Held;
-        equipButtonUI.UpdateVisualTo(EquipModButtonState.Held);
-    }
-
-    public void ShowUnequip()
-    {
-        state = EquipModButtonState.Unequip;
-        equipButtonUI.UpdateVisualTo(EquipModButtonState.Unequip);
-    }
-
-    public void RemoveHighlight(EquipModButtonState newState)
-    {
-        state = newState;
-        equipButtonUI.UpdateVisualTo(newState);
     }
 
     public void OnPointerDown(PointerEventData eventData) { }
@@ -64,83 +58,99 @@ public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHan
     {
         if (eventData.IsPointerMoving()) return;
 
-        if (CurrentSelectableMod == this)
+        if (isSelected)
         {
-            PointerUpDeselectUI();
-            return;
+            DeselectUI();
         }
-
-        PointerUpSelectUI();
-
-        if(CurrentSelectableMod != this)
+        else
         {
-            ShowAbleToEquip();
-            garageUI.RemoveHighlight(EquipModButtonState.Equip);
+            SelectUI();
         }
     }
-
-    private void PointerUpDeselectUI()
+    private void SelectUI()
     {
-        layoutElement.layoutPriority = 1;
-        equipButtonUI.gameObject.SetActive(false);
-        CurrentSelectableMod = null;
-        garageUI.RemoveHighlight(EquipModButtonState.Equip);
-    }
+        if (isEquipped)
+        {
+            UpdateVisuals(EquipModButtonVisual.Unequip);
+        }
+        else
+        {
+            UpdateVisuals(EquipModButtonVisual.Equip);
+        }
 
-    private void PointerUpSelectUI()
-    {
-        EventSystem.current.SetSelectedGameObject(gameObject);
-        CurrentSelectableMod = this;
+        isSelected = true;
         layoutElement.layoutPriority = 2;
-        equipButtonUI.gameObject.SetActive(true);
-        garageUI.ShowModDescription(Mod);
-        OnOtherPerkSelected?.Invoke();
+        OnSelectableModUISelected?.Invoke(this);
     }
 
-    private void ReturnBack()
+    private void DeselectUI()
     {
-        if (CurrentSelectableMod != gameObject)
+        UpdateVisuals(EquipModButtonVisual.Hide);
+        isSelected = false;
+        layoutElement.layoutPriority = 1;
+        OnDeselected?.Invoke(this);
+    }
+
+
+    private void ReturnBackIfNotSelected(SelectableModUI ui)
+    {
+        if (ui != this)
         {
             layoutElement.layoutPriority = 1;
+            isSelected = false;
             equipButtonUI.gameObject.SetActive(false);
+            UpdateVisuals(EquipModButtonVisual.Hide);
         }
     }
 
-    private void Awake()
+    public void ShowAbleToEquip()
     {
+        equipButtonUI.UpdateVisualTo(EquipModButtonVisual.Equip);
+        equipButtonUI.gameObject.SetActive(true);
+    }
+
+    public void ShowEquippingStarted()
+    {
+        equipButtonUI.UpdateVisualTo(EquipModButtonVisual.Held);
+    }
+
+    public void ShowAbleToUnequip()
+    {
+        equipButtonUI.UpdateVisualTo(EquipModButtonVisual.Unequip);
+        equipButtonUI.gameObject.SetActive(true);
+    }
+
+    public void HideEquipButton()
+    {
+        equipButtonUI.UpdateVisualTo(EquipModButtonVisual.Hide);
         equipButtonUI.gameObject.SetActive(false);
     }
 
     private void OnEnable()
     {
-        OnOtherPerkSelected += ReturnBack;
+        OnSelectableModUISelected += ReturnBackIfNotSelected;
+        equipButtonUI.OnButtonPressed += EquipModButtonPressed;
     }
+
     private void OnDisable()
     {
-        OnOtherPerkSelected -= ReturnBack;
+        OnSelectableModUISelected -= ReturnBackIfNotSelected;
+        equipButtonUI.OnButtonPressed -= EquipModButtonPressed;
+    }
 
-        if (CurrentSelectableMod == gameObject)
+    private void EquipModButtonPressed()
+    {
+        if(equipButtonUI.visual == EquipModButtonVisual.Equip)
         {
-            layoutElement.layoutPriority = 1;
-            equipButtonUI.gameObject.SetActive(false);
+            OnEquipModRequest?.Invoke(Mod, this);
         }
-    }
-
-    private void Start()
-    {
-        equipButtonUI.OnButtonPressed += HandleEquipButtonPressed;
-    }
-
-    private void OnDestroy()
-    {
-        if(equipButtonUI != null)
+        else if(equipButtonUI.visual == EquipModButtonVisual.Held)
         {
-            equipButtonUI.OnButtonPressed -= HandleEquipButtonPressed;
+            OnCancelEquippingRequest?.Invoke(Mod, this);
         }
-    }
-
-    private void HandleEquipButtonPressed()
-    {
-        garageUI.HandleEquipButtonPress(Mod, this);
+        else if (equipButtonUI.visual == EquipModButtonVisual.Unequip)
+        {
+            OnUnequipModRequest?.Invoke(Mod, this);
+        }
     }
 }

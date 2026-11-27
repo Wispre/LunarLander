@@ -6364,7 +6364,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GarageUI
   modManager: {fileID: 8454622363649510707}
-  perkSlotParentUI: {fileID: 5440490498654387772}
+  modSlotParentUI: {fileID: 5440490498654387772}
   selectablePerkUIPrefab: {fileID: 6782957864407567264, guid: 0aed9fdaf314dbf4c912393664ecf4d7, type: 3}
   modName: {fileID: 6411131013464415467}
   modDescription: {fileID: 1669262997}
@@ -19687,8 +19687,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0216c1f6f3cf70488d142aa278d4548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EquippedSlotUI
-  modManager: {fileID: 8454622363649510707}
-  garageUI: {fileID: 486852917}
   iconSlot: {fileID: 172459612244878316}
   UnequipButton: {fileID: 617428699}
 --- !u!224 &7658998372246730400
@@ -19884,8 +19882,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0216c1f6f3cf70488d142aa278d4548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EquippedSlotUI
-  modManager: {fileID: 8454622363649510707}
-  garageUI: {fileID: 486852917}
   iconSlot: {fileID: 7795387923038670205}
   UnequipButton: {fileID: 850869013}
 --- !u!114 &7812293652351983809
@@ -20497,8 +20493,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0216c1f6f3cf70488d142aa278d4548, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EquippedSlotUI
-  modManager: {fileID: 8454622363649510707}
-  garageUI: {fileID: 486852917}
   iconSlot: {fileID: 1229489477721321132}
   UnequipButton: {fileID: 225644079}
 --- !u!224 &8364178725377497993

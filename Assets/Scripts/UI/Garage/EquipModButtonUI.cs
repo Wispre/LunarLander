@@ -7,6 +7,8 @@ public class EquipModButtonUI : MonoBehaviour, IPointerDownHandler, IPointerUpHa
 {
     public event Action OnButtonPressed;
 
+    public EquipModButtonVisual visual = EquipModButtonVisual.Hide;
+
     [SerializeField] private TMP_Text text;
     [SerializeField] private GameObject CornerEImage;
 
@@ -22,28 +24,47 @@ public class EquipModButtonUI : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         OnButtonPressed?.Invoke();
     }
 
-    public void UpdateVisualTo(EquipModButtonState state)
+    private void HandleHideState()
     {
-        if (state == EquipModButtonState.Equip)
+        if(this.visual == EquipModButtonVisual.Held)
         {
-            CornerEImage.SetActive(false);
-            text.text = "Equip";
+            this.visual = EquipModButtonVisual.Equip;
+            this.text.text = "Equip";
         }
-        else if(state == EquipModButtonState.Held)
+    }
+
+    public void UpdateVisualTo(EquipModButtonVisual state)
+    {
+        switch (state)
         {
-            text.text = "Equipping";
-        }
-        else if(state == EquipModButtonState.Unequip)
-        {
-            CornerEImage.SetActive(true);
-            text.text = "Unequip";
+            case EquipModButtonVisual.Equip:
+                this.CornerEImage.SetActive(false);
+                this.text.text = "Equip";
+                this.visual = state;
+                break;
+
+            case EquipModButtonVisual.Held:
+                this.text.text = "Equipping";
+                this.visual = state;
+                break;
+
+            case EquipModButtonVisual.Unequip:
+                this.CornerEImage.SetActive(true);
+                this.text.text = "Unequip";
+                this.visual = state;
+                break;
+
+            default:
+                HandleHideState();
+                break;
         }
     }
 }
 
-public enum EquipModButtonState
+public enum EquipModButtonVisual
 {
     Equip,
     Held,
-    Unequip
+    Unequip,
+    Hide
 }
