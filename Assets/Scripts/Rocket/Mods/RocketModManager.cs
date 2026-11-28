@@ -17,24 +17,30 @@ public class RocketModManager : MonoBehaviour
         return modsInGame;
     }
 
-    public void Equip(RocketModSO mod)
+    public bool Equip(RocketModSO mod)
     {
         if (modsUnequipped.Contains(mod))
         {
             modsEquipped.Add(mod);
             modsUnequipped.Remove(mod);
             OnModEquipped?.Invoke(mod);
+            return true;
         }
+
+        return false;
     }
 
-    public void Unequip(RocketModSO mod)
+    public bool Unequip(RocketModSO mod)
     {
         if (modsEquipped.Contains(mod))
         {
             modsUnequipped.Add(mod);
             modsEquipped.Remove(mod);
             OnModUnequipped?.Invoke(mod);
+            return true;
         }
+
+        return false;
     }
 
     private void Awake()

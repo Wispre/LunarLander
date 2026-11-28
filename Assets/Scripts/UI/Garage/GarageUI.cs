@@ -20,6 +20,7 @@ public class GarageUI : MonoBehaviour
 
     private List<SelectableModUI> selectableModUIs = new();
     private RocketModSO heldMod;
+    private SelectableModUI heldSelectableModUI;
 
     private void Start()
     {
@@ -36,6 +37,17 @@ public class GarageUI : MonoBehaviour
         SelectableModUI.OnSelectableModUISelected -= CancelEquipping;
     }
 
+    private void EquipModRequest(EquippedSlotUI ui)
+    {
+        Debug.Log(heldSelectableModUI.gameObject.name);
+        if (this.modManager.Equip(heldMod))
+        {
+            ui.Equip(heldMod);
+            AllowEquipping(false);
+            this.heldSelectableModUI.ShowModEquipped();
+        }
+    }
+
     private void FillModContainer()
     {
         var modList = modManager.GetModList();
@@ -50,17 +62,26 @@ public class GarageUI : MonoBehaviour
             prefab.OnEquipModRequest += ShowEquipSlotsAvailableVisual;
             prefab.OnUnequipModRequest += RemoveEquipSlotsAvailableVisual;
             prefab.OnCancelEquippingRequest += CancelEquippingVisual;
+            prefab.OnSelected += SaveSelectedModUI;
             prefab.OnDeselected += CancelEquipping;
             prefab.OnRequestShowModDestails += ShowModDetails;
+            prefab.name = "Selectable " + i;
         }
+    }
+
+    private void SaveSelectedModUI(SelectableModUI ui)
+    {
+        this.heldSelectableModUI = ui;
+        Debug.Log(this.heldSelectableModUI.gameObject.name);
     }
 
     private void AllowEquipping(bool allow)
     {
         foreach (EquippedSlotUI slot in equippedSlots)
         {
-            slot.AllowEquippingMod(allow);
+            slot.Highlight(allow);
             slot.OnRequestShowModDetails += ShowModDetails;
+            slot.OnRequestEquip += EquipModRequest;
         }
     }
 
@@ -71,6 +92,7 @@ public class GarageUI : MonoBehaviour
             ui.OnEquipModRequest -= ShowEquipSlotsAvailableVisual;
             ui.OnUnequipModRequest -= RemoveEquipSlotsAvailableVisual;
             ui.OnCancelEquippingRequest -= CancelEquippingVisual;
+            ui.OnSelected -= SaveSelectedModUI;
             ui.OnDeselected -= CancelEquipping;
             ui.OnRequestShowModDestails -= ShowModDetails;
         }

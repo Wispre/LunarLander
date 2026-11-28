@@ -1,4 +1,3 @@
-using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -12,11 +11,11 @@ public class EquippedSlotUI : MonoBehaviour, IPointerDownHandler, IPointerUpHand
 
     public RocketModSO mod { get; private set; }
     [SerializeField] private Image iconSlot;
-    [SerializeField] private BasicButton UnequipButton;
+    [SerializeField] private BasicButton unequipButton;
 
     private bool isInEquippingMode = false;
 
-    public void AllowEquippingMod(bool shouldHighlight)
+    public void Highlight(bool shouldHighlight)
     {
         isInEquippingMode = shouldHighlight;
 
@@ -30,13 +29,24 @@ public class EquippedSlotUI : MonoBehaviour, IPointerDownHandler, IPointerUpHand
         }
     }
 
+    public void Equip(RocketModSO mod)
+    {
+        this.iconSlot.sprite = mod.Icon;
+        this.unequipButton.gameObject.SetActive(true);
+    }
+
+    public void Unequip(RocketModSO mod)
+    {
+        this.iconSlot.sprite = null;
+        this.unequipButton.gameObject.SetActive(false);
+    }
+
     public void OnPointerDown(PointerEventData eventData) { }
 
     public void OnPointerUp(PointerEventData eventData)
     {
         if (isInEquippingMode)
         {
-            UnequipButton.gameObject.SetActive(true);
             OnRequestEquip?.Invoke(this);
         }
 
@@ -48,11 +58,16 @@ public class EquippedSlotUI : MonoBehaviour, IPointerDownHandler, IPointerUpHand
 
     private void OnEnable()
     {
-        
+        unequipButton.OnButtonPerformed += RequestUnequip;
     }
 
     private void OnDisable()
     {
-        
+        unequipButton.OnButtonPerformed -= RequestUnequip;
+    }
+
+    private void RequestUnequip()
+    {
+        OnRequestUnequip?.Invoke(mod);
     }
 }

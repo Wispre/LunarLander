@@ -10,8 +10,12 @@ public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHan
     public event Action<RocketModSO, SelectableModUI> OnEquipModRequest;
     public event Action<RocketModSO, SelectableModUI> OnUnequipModRequest;
     public event Action<RocketModSO, SelectableModUI> OnCancelEquippingRequest;
+    public event Action<SelectableModUI> OnSelected;
     public event Action<SelectableModUI> OnDeselected;
     public event Action<RocketModSO> OnRequestShowModDestails;
+
+    public bool isEquipped = false;
+
     public RocketModSO Mod { get; private set; }
 
     [Header("UI")]
@@ -20,13 +24,18 @@ public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHan
     [SerializeField] private Image backgroundIconSprite;
 
     private bool isSelected = false;
-    public bool isEquipped = false;
-
+    
     public void Setup(RocketModSO mod)
     {
         this.Mod = mod;
         this.backgroundIconSprite.sprite = mod.Icon;
         this.equipButtonUI.UpdateVisualTo(EquipModButtonVisual.Hide);
+    }
+
+    public void ShowModEquipped()
+    {
+        isEquipped = true;
+        UpdateVisuals(EquipModButtonVisual.Unequip);
     }
 
     public void UpdateVisuals(EquipModButtonVisual state)
@@ -75,6 +84,8 @@ public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHan
     }
     private void SelectUI()
     {
+        OnSelected?.Invoke(this);
+
         if (isEquipped)
         {
             UpdateVisuals(EquipModButtonVisual.Unequip);
