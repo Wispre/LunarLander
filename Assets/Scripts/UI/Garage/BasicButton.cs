@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-public class UnequipXButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
+public class BasicButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
     public event Action OnButtonPerformed;
 

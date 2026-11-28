@@ -46,10 +46,21 @@ public class GarageUI : MonoBehaviour
             prefab.transform.SetParent(modSlotParentUI.transform);
             prefab.Setup(modList[i]);
             selectableModUIs.Add(prefab);
+
             prefab.OnEquipModRequest += ShowEquipSlotsAvailableVisual;
             prefab.OnUnequipModRequest += RemoveEquipSlotsAvailableVisual;
             prefab.OnCancelEquippingRequest += CancelEquippingVisual;
             prefab.OnDeselected += CancelEquipping;
+            prefab.OnRequestShowModDestails += ShowModDetails;
+        }
+    }
+
+    private void AllowEquipping(bool allow)
+    {
+        foreach (EquippedSlotUI slot in equippedSlots)
+        {
+            slot.AllowEquippingMod(allow);
+            slot.OnRequestShowModDetails += ShowModDetails;
         }
     }
 
@@ -61,7 +72,19 @@ public class GarageUI : MonoBehaviour
             ui.OnUnequipModRequest -= RemoveEquipSlotsAvailableVisual;
             ui.OnCancelEquippingRequest -= CancelEquippingVisual;
             ui.OnDeselected -= CancelEquipping;
+            ui.OnRequestShowModDestails -= ShowModDetails;
         }
+
+        foreach (EquippedSlotUI slot in equippedSlots)
+        {
+            slot.OnRequestShowModDetails -= ShowModDetails;
+        }
+    }
+
+    private void ShowModDetails(RocketModSO mod)
+    {
+        this.modName.text = mod.ModName;
+        this.modDescription.text = mod.TechnicalDescription;
     }
 
     private void CancelEquipping(SelectableModUI ui)
@@ -88,13 +111,5 @@ public class GarageUI : MonoBehaviour
         this.heldMod = null;
         ui.UpdateVisuals(EquipModButtonVisual.Equip);
         AllowEquipping(false);
-    }
-
-    private void AllowEquipping(bool allow)
-    {
-        foreach (EquippedSlotUI slot in equippedSlots)
-        {
-            slot.AllowEquippingMod(allow);
-        }
     }
 }

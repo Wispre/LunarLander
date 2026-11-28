@@ -11,6 +11,7 @@ public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHan
     public event Action<RocketModSO, SelectableModUI> OnUnequipModRequest;
     public event Action<RocketModSO, SelectableModUI> OnCancelEquippingRequest;
     public event Action<SelectableModUI> OnDeselected;
+    public event Action<RocketModSO> OnRequestShowModDestails;
     public RocketModSO Mod { get; private set; }
 
     [Header("UI")]
@@ -65,6 +66,11 @@ public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHan
         else
         {
             SelectUI();
+        }
+
+        if(Mod != null)
+        {
+            OnRequestShowModDestails?.Invoke(Mod);
         }
     }
     private void SelectUI()

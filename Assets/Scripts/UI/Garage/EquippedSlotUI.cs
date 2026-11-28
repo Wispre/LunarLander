@@ -2,30 +2,19 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using System;
 
 public class EquippedSlotUI : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
+    public event Action<EquippedSlotUI> OnRequestEquip;
+    public event Action<RocketModSO> OnRequestUnequip;
+    public event Action<RocketModSO> OnRequestShowModDetails;
+
     public RocketModSO mod { get; private set; }
     [SerializeField] private Image iconSlot;
-    [SerializeField] private UnequipXButton UnequipButton;
+    [SerializeField] private BasicButton UnequipButton;
 
     private bool isInEquippingMode = false;
-
-    public RocketModSO Equip(RocketModSO mod)
-    {
-        var previousMod = this.mod;
-        this.mod = mod;
-        iconSlot.sprite = mod.Icon;
-        return previousMod;
-    }
-
-    public RocketModSO Unequip()
-    {
-        var previousMod = this.mod;
-        this.mod = null;
-        iconSlot.sprite = null;
-        return previousMod;
-    }
 
     public void AllowEquippingMod(bool shouldHighlight)
     {
@@ -45,33 +34,25 @@ public class EquippedSlotUI : MonoBehaviour, IPointerDownHandler, IPointerUpHand
 
     public void OnPointerUp(PointerEventData eventData)
     {
-
         if (isInEquippingMode)
         {
-            EquipSelectedMod();
             UnequipButton.gameObject.SetActive(true);
+            OnRequestEquip?.Invoke(this);
         }
-    }
 
-    private void EquipSelectedMod()
-    {
-        Equip(mod);
-    }
-
-    private void UnequipSelectedMod()
-    {
-        mod = null;
-        iconSlot.sprite = null;
-        UnequipButton.gameObject.SetActive(false);
+        if(mod != null)
+        {
+            OnRequestShowModDetails?.Invoke(mod);
+        }
     }
 
     private void OnEnable()
     {
-        UnequipButton.OnButtonPerformed += UnequipSelectedMod;
+        
     }
 
     private void OnDisable()
     {
-        UnequipButton.OnButtonPerformed -= UnequipSelectedMod;
+        
     }
 }
