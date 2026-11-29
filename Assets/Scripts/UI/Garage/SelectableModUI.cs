@@ -142,7 +142,7 @@ public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHan
     {
         equipButtonUI.UpdateVisualTo(EquipModButtonVisual.Unequip);
         equipButtonUI.gameObject.SetActive(true);
-        isEquipped = false;
+        isEquipped = true;
     }
 
     public void HideEquipButton()

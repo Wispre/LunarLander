@@ -1,11 +1,9 @@
 using System.Collections.Generic;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class GarageUI : MonoBehaviour
 {
-
     [SerializeField] private RocketModManager modManager;
     [SerializeField] private GameObject modSlotParentUI;
 
@@ -43,12 +41,18 @@ public class GarageUI : MonoBehaviour
 
     private void EquipModRequest(EquippedSlotUI ui)
     {
+        if (ui.mod != null)
+        {
+            var selectableUI = modDictionary[ui.mod];
+            UnequipModRequest(ui);
+            selectableUI.UpdateVisuals(EquipModButtonVisual.Hide);
+        }
+
         if (this.modManager.Equip(heldMod))
         {
             ui.Equip(heldMod);
             HighlightEquipSlots(false);
             this.heldSelectableModUI.UpdateVisuals(EquipModButtonVisual.Unequip);
-            //this.heldSelectableModUI.ShowModIsEquipped();
         }
     }
 
@@ -69,29 +73,6 @@ public class GarageUI : MonoBehaviour
         }
     }
 
-    private void FillModContainer()
-    {
-        var modList = modManager.GetModList();
-        modDictionary.Clear();
-
-        for (int i = 0; i < modManager.GetModList().Count; i++)
-        {
-            var prefab = Instantiate(selectablePerkUIPrefab);
-            prefab.transform.SetParent(modSlotParentUI.transform);
-            prefab.Setup(modList[i]);
-            selectableModUIs.Add(prefab);
-            modDictionary.Add(prefab.Mod, prefab);
-
-            prefab.OnEquipModRequest += ShowEquipSlotsAvailableVisual;
-            prefab.OnUnequipModRequest += RemoveEquipSlotsAvailableVisual;
-            prefab.OnCancelEquippingRequest += CancelEquippingVisual;
-            prefab.OnSelected += SaveSelectedModUI;
-            prefab.OnDeselected += CancelEquipping;
-            prefab.OnRequestShowModDestails += ShowModDetails;
-            prefab.name = "Selectable " + i;
-        }
-    }
-
     private void SaveSelectedModUI(SelectableModUI ui)
     {
         this.heldSelectableModUI = ui;
@@ -102,6 +83,53 @@ public class GarageUI : MonoBehaviour
         foreach (EquippedSlotUI slot in equippedSlots)
         {
             slot.Highlight(allow);
+        }
+    }
+
+    private void ShowModDetails(RocketModSO mod)
+    {
+        this.modName.text = mod.ModName;
+        this.modDescription.text = mod.TechnicalDescription;
+    }
+
+    private void CancelEquipping(SelectableModUI ui)
+    {
+        HighlightEquipSlots(false);
+    }
+
+    private void FillModContainer()
+    {
+        var modList = modManager.GetModList();
+        modDictionary.Clear();
+
+        for (int i = 0; i < modManager.GetModList().Count; i++)
+        {
+            var prefab = Instantiate(selectablePerkUIPrefab);
+
+            prefab.transform.SetParent(modSlotParentUI.transform);
+            prefab.Setup(modList[i]);
+            this.selectableModUIs.Add(prefab);
+            this.modDictionary.Add(prefab.Mod, prefab);
+            prefab.OnEquipModRequest += ShowEquipSlotsAvailableVisual;
+            prefab.OnUnequipModRequest += RemoveEquipSlotsAvailableVisual;
+            prefab.OnCancelEquippingRequest += CancelEquippingVisual;
+            prefab.OnSelected += SaveSelectedModUI;
+            prefab.OnDeselected += CancelEquipping;
+            prefab.OnRequestShowModDestails += ShowModDetails;
+            prefab.name = "Selectable " + i;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        foreach (SelectableModUI ui in selectableModUIs)
+        {
+            ui.OnEquipModRequest -= ShowEquipSlotsAvailableVisual;
+            ui.OnUnequipModRequest -= RemoveEquipSlotsAvailableVisual;
+            ui.OnCancelEquippingRequest -= CancelEquippingVisual;
+            ui.OnSelected -= SaveSelectedModUI;
+            ui.OnDeselected -= CancelEquipping;
+            ui.OnRequestShowModDestails -= ShowModDetails;
         }
     }
 
@@ -123,30 +151,6 @@ public class GarageUI : MonoBehaviour
             slot.OnRequestEquip -= EquipModRequest;
             slot.OnRequestUnequip -= UnequipModRequest;
         }
-    }
-
-    private void OnDestroy()
-    {
-        foreach(SelectableModUI ui in selectableModUIs)
-        {
-            ui.OnEquipModRequest -= ShowEquipSlotsAvailableVisual;
-            ui.OnUnequipModRequest -= RemoveEquipSlotsAvailableVisual;
-            ui.OnCancelEquippingRequest -= CancelEquippingVisual;
-            ui.OnSelected -= SaveSelectedModUI;
-            ui.OnDeselected -= CancelEquipping;
-            ui.OnRequestShowModDestails -= ShowModDetails;
-        }
-    }
-
-    private void ShowModDetails(RocketModSO mod)
-    {
-        this.modName.text = mod.ModName;
-        this.modDescription.text = mod.TechnicalDescription;
-    }
-
-    private void CancelEquipping(SelectableModUI ui)
-    {
-        HighlightEquipSlots(false);
     }
 
     private void ShowEquipSlotsAvailableVisual(RocketModSO mod, SelectableModUI ui)
