@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public abstract class PerkDataSO : ScriptableObject
+public abstract class PassengerPerkDataSO : ScriptableObject
 {
     [Header("Visuals")]
     public Sprite Icon;

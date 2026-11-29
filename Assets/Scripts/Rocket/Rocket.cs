@@ -1,11 +1,13 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using System.Collections.Generic;
 
 public class Rocket : MonoBehaviour
 {
     public Passenger CarriedPassenger { get; private set; }
     public Destination DestinationLandedOn {  get; private set; }
+    public RocketModManager modManager { get; private set; }
     public float MaxHealth { get; private set; } = 100f;
     public float CurrentHealth { get; private set; }
 
@@ -30,6 +32,7 @@ public class Rocket : MonoBehaviour
     [SerializeField] private RefuelButton RefuelButtonUI;
     [SerializeField] private RepairButton RepairButtonUI;
     [SerializeField] private GameObject TimeModeButtonUI;
+    [SerializeField] private GameObject GarageUI;
     
 
     private Coroutine shipDestruction;
@@ -52,6 +55,36 @@ public class Rocket : MonoBehaviour
         {
             OnHealthAdjusted?.Invoke(new ValueAdjustment(CurrentHealth, MaxHealth));
         }
+    }
+    public void AdjustFuelCapacity(float amount)
+    {
+        movement.AdjustFuelCapacity(amount);
+    }
+    public void AdjustThrusterForce(float amount)
+    {
+        movement.AdjustThrusterForce(amount);
+    }
+
+    public void AdjustGold(int amount)
+    {
+        Gold += amount;
+
+        if(Gold < 0)
+        {
+            Gold = 0;
+        }
+
+        OnGoldAdjusted?.Invoke(amount);
+    }
+
+    public void OpenGarage()
+    {
+        GarageUI.SetActive(true);
+    }
+
+    public void CloseGarage()
+    {
+        GarageUI.SetActive(false);
     }
 
     public bool CanFuel(float cost)
@@ -212,6 +245,7 @@ public class Rocket : MonoBehaviour
     }
     private void Awake()
     {
+        modManager = gameObject.GetComponent<RocketModManager>();
         CurrentHealth = MaxHealth;
         startingLocation = transform.position;
     }
@@ -226,6 +260,8 @@ public class Rocket : MonoBehaviour
         Passenger.OnCompletedArrival += PassengerDelivered;
         GameStateManager.Instance.OnGameStateUpdate += EjectOnTimerModeStart;
         GameStateManager.Instance.OnGameStateUpdate += FreeRepairRefuelInstantly;
+        modManager.OnModEquipped += EquipMod;
+        modManager.OnModUnequipped += UnequipMod;
     }
 
     private void OnDisable()
@@ -234,6 +270,18 @@ public class Rocket : MonoBehaviour
         Passenger.OnCompletedArrival -= PassengerDelivered;
         GameStateManager.Instance.OnGameStateUpdate -= EjectOnTimerModeStart;
         GameStateManager.Instance.OnGameStateUpdate -= FreeRepairRefuelInstantly;
+        modManager.OnModEquipped -= EquipMod;
+        modManager.OnModUnequipped -= UnequipMod;
+    }
+
+    private void EquipMod(RocketModSO mod)
+    {
+        mod.Equip(this);
+    }
+
+    private void UnequipMod(RocketModSO mod)
+    {
+        mod.Unequip(this);
     }
 
     private void EjectOnTimerModeStart()
