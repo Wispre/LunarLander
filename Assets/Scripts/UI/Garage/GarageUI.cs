@@ -18,7 +18,7 @@ public class GarageUI : MonoBehaviour
     [SerializeField] private List<EquippedSlotUI> equippedSlots = new();
 
     private List<SelectableModUI> selectableModUIs = new();
-    private Dictionary<RocketModSO, SelectableModUI> modDictionary = new();
+    private Dictionary<RocketModSO, SelectableModUI> selectableModDictionary = new();
     private RocketModSO heldMod;
     private SelectableModUI heldSelectableModUI;
 
@@ -43,7 +43,7 @@ public class GarageUI : MonoBehaviour
     {
         if (ui.mod != null)
         {
-            var selectableUI = modDictionary[ui.mod];
+            var selectableUI = selectableModDictionary[ui.mod];
             UnequipModRequest(ui);
             selectableUI.UpdateVisuals(EquipModButtonVisual.Hide);
         }
@@ -62,15 +62,44 @@ public class GarageUI : MonoBehaviour
 
         if (this.modManager.Unequip(ui.mod))
         {
-            if (this.modDictionary.ContainsKey(ui.mod))
+            if (this.selectableModDictionary.ContainsKey(ui.mod))
             {
-                modSelectable = this.modDictionary[ui.mod];
+                modSelectable = this.selectableModDictionary[ui.mod];
                 modSelectable.ShowAbleToEquip();
                 modSelectable.UpdateVisuals(EquipModButtonVisual.Equip);
                 HighlightEquipSlots(false);
                 ui.Unequip(ui.mod);
             }
         }
+    }
+    private void UnequipModRequest(RocketModSO mod, SelectableModUI ui)
+    {
+        if (this.modManager.Unequip(mod))
+        {
+            ui.ShowAbleToEquip();
+            ui.UpdateVisuals(EquipModButtonVisual.Equip);
+            HighlightEquipSlots(false);
+            this.heldMod = null;
+
+            EquippedSlotUI slot = GetSlotWithMod(mod);
+            if (slot != null)
+            {
+                slot.Unequip(mod);
+            }
+        }
+    }
+
+    private EquippedSlotUI GetSlotWithMod(RocketModSO mod)
+    {
+        for (int i = 0; i < equippedSlots.Count; i++)
+        {
+            if (equippedSlots[i].mod == mod)
+            {
+                return equippedSlots[i];
+            }
+        }
+
+        return null;
     }
 
     private void SaveSelectedModUI(SelectableModUI ui)
@@ -100,7 +129,7 @@ public class GarageUI : MonoBehaviour
     private void FillModContainer()
     {
         var modList = modManager.GetModList();
-        modDictionary.Clear();
+        selectableModDictionary.Clear();
 
         for (int i = 0; i < modManager.GetModList().Count; i++)
         {
@@ -109,9 +138,9 @@ public class GarageUI : MonoBehaviour
             prefab.transform.SetParent(modSlotParentUI.transform);
             prefab.Setup(modList[i]);
             this.selectableModUIs.Add(prefab);
-            this.modDictionary.Add(prefab.Mod, prefab);
+            this.selectableModDictionary.Add(prefab.Mod, prefab);
             prefab.OnEquipModRequest += ShowEquipSlotsAvailableVisual;
-            prefab.OnUnequipModRequest += RemoveEquipSlotsAvailableVisual;
+            prefab.OnUnequipModRequest += UnequipModRequest;
             prefab.OnCancelEquippingRequest += CancelEquippingVisual;
             prefab.OnSelected += SaveSelectedModUI;
             prefab.OnDeselected += CancelEquipping;
@@ -125,7 +154,7 @@ public class GarageUI : MonoBehaviour
         foreach (SelectableModUI ui in selectableModUIs)
         {
             ui.OnEquipModRequest -= ShowEquipSlotsAvailableVisual;
-            ui.OnUnequipModRequest -= RemoveEquipSlotsAvailableVisual;
+            ui.OnUnequipModRequest -= UnequipModRequest;
             ui.OnCancelEquippingRequest -= CancelEquippingVisual;
             ui.OnSelected -= SaveSelectedModUI;
             ui.OnDeselected -= CancelEquipping;
@@ -158,13 +187,6 @@ public class GarageUI : MonoBehaviour
         this.heldMod = mod;
         ui.UpdateVisuals(EquipModButtonVisual.Held);
         HighlightEquipSlots(true);
-    }
-
-    private void RemoveEquipSlotsAvailableVisual(RocketModSO mod, SelectableModUI ui)
-    {
-        this.heldMod = null;
-        ui.UpdateVisuals(EquipModButtonVisual.Unequip);
-        HighlightEquipSlots(false);
     }
 
     private void CancelEquippingVisual(RocketModSO mod, SelectableModUI ui)
