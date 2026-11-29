@@ -32,10 +32,16 @@ public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHan
         this.equipButtonUI.UpdateVisualTo(EquipModButtonVisual.Hide);
     }
 
-    public void ShowModEquipped()
+    public void ShowModIsEquipped()
     {
         isEquipped = true;
         UpdateVisuals(EquipModButtonVisual.Unequip);
+    }
+
+    public void ShowModIsUnEquipped()
+    {
+        isEquipped = false;
+        UpdateVisuals(EquipModButtonVisual.Equip);
     }
 
     public void UpdateVisuals(EquipModButtonVisual state)
@@ -124,6 +130,7 @@ public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHan
     {
         equipButtonUI.UpdateVisualTo(EquipModButtonVisual.Equip);
         equipButtonUI.gameObject.SetActive(true);
+        isEquipped = false;
     }
 
     public void ShowEquippingStarted()
@@ -135,6 +142,7 @@ public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHan
     {
         equipButtonUI.UpdateVisualTo(EquipModButtonVisual.Unequip);
         equipButtonUI.gameObject.SetActive(true);
+        isEquipped = false;
     }
 
     public void HideEquipButton()

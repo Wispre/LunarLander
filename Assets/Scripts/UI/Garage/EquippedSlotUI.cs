@@ -6,7 +6,7 @@ using System;
 public class EquippedSlotUI : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
     public event Action<EquippedSlotUI> OnRequestEquip;
-    public event Action<RocketModSO> OnRequestUnequip;
+    public event Action<EquippedSlotUI> OnRequestUnequip;
     public event Action<RocketModSO> OnRequestShowModDetails;
 
     public RocketModSO mod { get; private set; }
@@ -31,12 +31,14 @@ public class EquippedSlotUI : MonoBehaviour, IPointerDownHandler, IPointerUpHand
 
     public void Equip(RocketModSO mod)
     {
+        this.mod = mod;
         this.iconSlot.sprite = mod.Icon;
         this.unequipButton.gameObject.SetActive(true);
     }
 
     public void Unequip(RocketModSO mod)
     {
+        this.mod = null;
         this.iconSlot.sprite = null;
         this.unequipButton.gameObject.SetActive(false);
     }
@@ -68,6 +70,6 @@ public class EquippedSlotUI : MonoBehaviour, IPointerDownHandler, IPointerUpHand
 
     private void RequestUnequip()
     {
-        OnRequestUnequip?.Invoke(mod);
+        OnRequestUnequip?.Invoke(this);
     }
 }

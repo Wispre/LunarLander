@@ -19688,7 +19688,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EquippedSlotUI
   iconSlot: {fileID: 172459612244878316}
-  UnequipButton: {fileID: 617428699}
+  unequipButton: {fileID: 617428699}
 --- !u!224 &7658998372246730400
 RectTransform:
   m_ObjectHideFlags: 0
@@ -19883,7 +19883,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EquippedSlotUI
   iconSlot: {fileID: 7795387923038670205}
-  UnequipButton: {fileID: 850869013}
+  unequipButton: {fileID: 850869013}
 --- !u!114 &7812293652351983809
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20494,7 +20494,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EquippedSlotUI
   iconSlot: {fileID: 1229489477721321132}
-  UnequipButton: {fileID: 225644079}
+  unequipButton: {fileID: 225644079}
 --- !u!224 &8364178725377497993
 RectTransform:
   m_ObjectHideFlags: 0
