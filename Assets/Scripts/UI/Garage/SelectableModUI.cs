@@ -88,6 +88,15 @@ public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHan
             OnRequestShowModDestails?.Invoke(Mod);
         }
     }
+
+    public void DeselectUI()
+    {
+        UpdateVisuals(EquipModButtonVisual.Hide);
+        isSelected = false;
+        layoutElement.layoutPriority = 1;
+        OnDeselected?.Invoke(this);
+    }
+
     private void SelectUI()
     {
         OnSelected?.Invoke(this);
@@ -105,15 +114,6 @@ public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHan
         layoutElement.layoutPriority = 2;
         OnSelectableModUISelected?.Invoke(this);
     }
-
-    private void DeselectUI()
-    {
-        UpdateVisuals(EquipModButtonVisual.Hide);
-        isSelected = false;
-        layoutElement.layoutPriority = 1;
-        OnDeselected?.Invoke(this);
-    }
-
 
     private void ReturnBackIfNotSelected(SelectableModUI ui)
     {

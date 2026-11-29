@@ -22,6 +22,20 @@ public class GarageUI : MonoBehaviour
     private RocketModSO heldMod;
     private SelectableModUI heldSelectableModUI;
 
+    public void HideUI()
+    {
+        HighlightEquipSlots(false);
+
+        foreach (SelectableModUI selectable in selectableModUIs)
+        {
+            selectable.HideEquipButton();
+        }
+
+        heldMod = null;
+        heldSelectableModUI.DeselectUI();
+        heldSelectableModUI = null;
+    }
+
     private void Start()
     {
         FillModContainer();
@@ -67,6 +81,7 @@ public class GarageUI : MonoBehaviour
                 modSelectable = this.selectableModDictionary[ui.mod];
                 modSelectable.ShowAbleToEquip();
                 modSelectable.UpdateVisuals(EquipModButtonVisual.Equip);
+                modSelectable.UpdateVisuals(EquipModButtonVisual.Hide);
                 HighlightEquipSlots(false);
                 ui.Unequip(ui.mod);
             }
@@ -77,6 +92,7 @@ public class GarageUI : MonoBehaviour
         if (this.modManager.Unequip(mod))
         {
             ui.ShowAbleToEquip();
+            ui.UpdateVisuals(EquipModButtonVisual.Equip);
             ui.UpdateVisuals(EquipModButtonVisual.Equip);
             HighlightEquipSlots(false);
             this.heldMod = null;

@@ -3,11 +3,11 @@ using UnityEngine.EventSystems;
 
 public class GarageButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
-    [SerializeField] private GameObject garageUI;
+    [SerializeField] private GameObject garagePanelUI;
 
     public void OnPointerDown(PointerEventData eventData)
     {
-        garageUI.SetActive(true);
+        garagePanelUI.gameObject.SetActive(true);
     }
 
     public void OnPointerUp(PointerEventData eventData){}
