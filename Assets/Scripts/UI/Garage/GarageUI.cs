@@ -149,9 +149,8 @@ public class GarageUI : MonoBehaviour
 
         for (int i = 0; i < modManager.GetModList().Count; i++)
         {
-            var prefab = Instantiate(selectablePerkUIPrefab);
+            var prefab = Instantiate(selectablePerkUIPrefab, modSlotParentUI.transform);
 
-            prefab.transform.SetParent(modSlotParentUI.transform);
             prefab.Setup(modList[i]);
             this.selectableModUIs.Add(prefab);
             this.selectableModDictionary.Add(prefab.Mod, prefab);
