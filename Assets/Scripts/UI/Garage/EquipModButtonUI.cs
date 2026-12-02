@@ -2,12 +2,17 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization;
 
 public class EquipModButtonUI : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
     public event Action OnButtonPressed;
 
     public EquipModButtonVisual visual = EquipModButtonVisual.Hide;
+
+    public LocalizedString EquipLS;
+    public LocalizedString UnequipLS;
+    public LocalizedString EquippingLS;
 
     [SerializeField] private TMP_Text text;
     [SerializeField] private GameObject CornerEImage;
@@ -29,7 +34,7 @@ public class EquipModButtonUI : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         if(this.visual == EquipModButtonVisual.Held)
         {
             this.visual = EquipModButtonVisual.Equip;
-            this.text.text = "Equip";
+            this.text.text = EquipLS.GetLocalizedString();//"Equip";
         }
     }
 
@@ -39,18 +44,18 @@ public class EquipModButtonUI : MonoBehaviour, IPointerDownHandler, IPointerUpHa
         {
             case EquipModButtonVisual.Equip:
                 this.CornerEImage.SetActive(false);
-                this.text.text = "Equip";
+                this.text.text = EquipLS.GetLocalizedString();//"Equip";
                 this.visual = state;
                 break;
 
             case EquipModButtonVisual.Held:
-                this.text.text = "Equipping";
+                this.text.text = EquippingLS.GetLocalizedString();//"Equipping";
                 this.visual = state;
                 break;
 
             case EquipModButtonVisual.Unequip:
                 this.CornerEImage.SetActive(true);
-                this.text.text = "Unequip";
+                this.text.text = UnequipLS.GetLocalizedString();//"Unequip";
                 this.visual = state;
                 break;
 
