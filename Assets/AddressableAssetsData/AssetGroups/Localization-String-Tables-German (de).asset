@@ -14,8 +14,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
   m_GroupName: Localization-String-Tables-German (de)
   m_GUID: 7fe914c2936a80844baaf8ce1597f032
-  m_SerializeEntries: []
+  m_SerializeEntries:
+  - m_GUID: 30da4faf1cbf2324ca1a7e007d03b58f
+    m_Address: LocalsTableCollection_de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    - Preload
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: fb634ac7fa2c7574ab0418ee8dcba174
+    m_Address: Rocket Mods_de
+    m_ReadOnly: 1
+    m_SerializedLabels:
+    - Locale-de
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: cc834cce54a95644a8edc6451af651b7, type: 2}
   m_SchemaSet:
-    m_Schemas: []
+    m_Schemas:
+    - {fileID: 11400000, guid: ee7b8ffea6546ba4f828484f787eed3b, type: 2}
+    - {fileID: 11400000, guid: afc2b8dd8cf626b4f9ddefaa0bd17af2, type: 2}
+    - {fileID: 11400000, guid: 3bd8ed1bbc63e744b9521f362213725c, type: 2}

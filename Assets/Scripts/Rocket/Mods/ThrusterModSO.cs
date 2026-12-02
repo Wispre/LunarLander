@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Localization;
 
 [CreateAssetMenu(menuName = "Rocket/Mods/Thruster Force")]
 public class ThrusterModSO : RocketModSO
@@ -14,5 +15,12 @@ public class ThrusterModSO : RocketModSO
     public override void Unequip(Rocket rocket)
     {
         rocket.AdjustThrusterForce(-Force);
+    }
+
+    public override LocalizedString GetTechnicalDescription()
+    {
+        TechnicalDescription.Arguments = new object[] { new { value = Force} };
+        TechnicalDescription.RefreshString();
+        return TechnicalDescription;
     }
 }

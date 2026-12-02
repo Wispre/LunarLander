@@ -12,8 +12,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0143a4195cf78a24986708713895389b, type: 3}
   m_Name: Fuel Mod
   m_EditorClassIdentifier: Assembly-CSharp::FuelModSO
-  ModName: Terrin's Gas Tank
-  FlavorText: ...
-  TechnicalDescription: Improve fuel capacity by 10 points
+  ModName:
+    m_TableReference:
+      m_TableCollectionName: GUID:799f3367d95a0054f9e63e8f80ec871c
+    m_TableEntryReference:
+      m_KeyId: 2357845622784
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  FlavorText:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  TechnicalDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:799f3367d95a0054f9e63e8f80ec871c
+    m_TableEntryReference:
+      m_KeyId: 945963204608
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   Icon: {fileID: -3054032674737175547, guid: d885c68e376bc794f85596692868fd91, type: 3}
   Bonus: 10
+  references:
+    version: 2
+    RefIds: []

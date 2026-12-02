@@ -13,8 +13,24 @@ MonoBehaviour:
   m_Name: LocalsTableCollection Shared Data
   m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
   m_TableCollectionName: LocalsTableCollection
-  m_TableCollectionNameGuidString: 00000000000000000000000000000000
-  m_Entries: []
+  m_TableCollectionNameGuidString: 591114cdbcf942e4988ce6a80c1c5499
+  m_Entries:
+  - m_Id: 244377780224
+    m_Key: UI.Garage.Equip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 520505589760
+    m_Key: UI.Garage.Unequip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269725724672
+    m_Key: UI.Garage.Equipping
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17468710780928
+    m_Key: UI.Garage.Title
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

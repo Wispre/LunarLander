@@ -133,8 +133,8 @@ public class GarageUI : MonoBehaviour
 
     private void ShowModDetails(RocketModSO mod)
     {
-        this.modName.text = mod.ModName;
-        this.modDescription.text = mod.TechnicalDescription;
+        this.modName.text = mod.ModName.GetLocalizedString();
+        this.modDescription.text = mod.GetTechnicalDescription().GetLocalizedString();
     }
 
     private void CancelEquipping(SelectableModUI ui)

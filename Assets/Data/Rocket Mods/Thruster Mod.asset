@@ -12,9 +12,35 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f240e90b44de1984eabb5e196c1d4ff2, type: 3}
   m_Name: Thruster Mod
   m_EditorClassIdentifier: Assembly-CSharp::ThrusterModSO
-  ModName: 'Terrin''s Gas '
-  FlavorText: 'Terrin has been eating too many Mexican tacos from the street vendor
-    again. Use those gasses to gain some speed. '
-  TechnicalDescription: Thruster speed force increases by 5
+  ModName:
+    m_TableReference:
+      m_TableCollectionName: GUID:799f3367d95a0054f9e63e8f80ec871c
+    m_TableEntryReference:
+      m_KeyId: 2226572296192
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  FlavorText:
+    m_TableReference:
+      m_TableCollectionName: 
+    m_TableEntryReference:
+      m_KeyId: 0
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  TechnicalDescription:
+    m_TableReference:
+      m_TableCollectionName: GUID:799f3367d95a0054f9e63e8f80ec871c
+    m_TableEntryReference:
+      m_KeyId: 124127084544
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   Icon: {fileID: 7794232699074428248, guid: 1516209916903c244a40d688cf4335e1, type: 3}
   Force: 5
+  references:
+    version: 2
+    RefIds: []

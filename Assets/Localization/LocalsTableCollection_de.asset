@@ -17,7 +17,19 @@ MonoBehaviour:
   m_SharedData: {fileID: 11400000, guid: 591114cdbcf942e4988ce6a80c1c5499, type: 2}
   m_Metadata:
     m_Items: []
-  m_TableData: []
+  m_TableData:
+  - m_Id: 244377780224
+    m_Localized: "Ausr\xFCsten"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 520505589760
+    m_Localized: Abnehmen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269725724672
+    m_Localized: "Ausr\xFCstung"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

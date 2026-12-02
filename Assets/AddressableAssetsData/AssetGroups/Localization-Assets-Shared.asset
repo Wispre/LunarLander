@@ -14,8 +14,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
   m_GroupName: Localization-Assets-Shared
   m_GUID: 27c098b2618a80a468447144d0d17d68
-  m_SerializeEntries: []
+  m_SerializeEntries:
+  - m_GUID: 591114cdbcf942e4988ce6a80c1c5499
+    m_Address: Assets/Localization/LocalsTableCollection Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 799f3367d95a0054f9e63e8f80ec871c
+    m_Address: Assets/Localization/Languages/Rocket Mods Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: cc834cce54a95644a8edc6451af651b7, type: 2}
   m_SchemaSet:
-    m_Schemas: []
+    m_Schemas:
+    - {fileID: 11400000, guid: b517f5354d080ce4593da91c64f9b2b2, type: 2}
+    - {fileID: 11400000, guid: 73c579a0259f74744a306d0d736754cd, type: 2}
+    - {fileID: 11400000, guid: 763b9c40fb0cda04c84e9dfc733dc710, type: 2}
