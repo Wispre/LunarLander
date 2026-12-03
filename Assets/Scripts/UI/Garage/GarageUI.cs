@@ -82,7 +82,7 @@ public class GarageUI : MonoBehaviour
                 modSelectable.ShowAbleToEquip();
                 modSelectable.UpdateVisuals(EquipModButtonVisual.Equip);
                 modSelectable.UpdateVisuals(EquipModButtonVisual.Hide);
-                HighlightEquipSlots(false);
+                //HighlightEquipSlots(false);
                 ui.Unequip(ui.mod);
             }
         }
@@ -92,7 +92,6 @@ public class GarageUI : MonoBehaviour
         if (this.modManager.Unequip(mod))
         {
             ui.ShowAbleToEquip();
-            ui.UpdateVisuals(EquipModButtonVisual.Equip);
             ui.UpdateVisuals(EquipModButtonVisual.Equip);
             HighlightEquipSlots(false);
             this.heldMod = null;
