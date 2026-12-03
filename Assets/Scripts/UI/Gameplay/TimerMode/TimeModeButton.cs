@@ -2,10 +2,14 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Localization;
 
 public class TimeModeButton : MonoBehaviour, IPointerDownHandler, IPointerUpHandler
 {
     public static event Action OnTimerModeButtonPressed;
+
+    public LocalizedString StartTimerModeLS;
+    public LocalizedString EndTimerModeLS;
 
     [SerializeField] private TimerModeStartingUI timerModeCanvas;
     [SerializeField] private TMP_Text buttonText;
@@ -49,11 +53,11 @@ public class TimeModeButton : MonoBehaviour, IPointerDownHandler, IPointerUpHand
     {
         if (GameStateManager.Instance.currentGameState == GameState.Timer)
         {
-            buttonText.text = "Exit Timer Mode";
+            buttonText.text = EndTimerModeLS.GetLocalizedString();
         }
         else
         {
-            buttonText.text = "Start Timer Mode";
+            buttonText.text = StartTimerModeLS.GetLocalizedString();
         }
     }
 }
