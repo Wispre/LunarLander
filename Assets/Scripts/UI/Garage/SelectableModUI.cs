@@ -95,6 +95,7 @@ public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHan
         isSelected = false;
         layoutElement.layoutPriority = 1;
         OnDeselected?.Invoke(this);
+        Debug.Log("Deselected");
     }
 
     private void SelectUI()

@@ -31,6 +31,30 @@ MonoBehaviour:
     m_Key: UI.Garage.Title
     m_Metadata:
       m_Items: []
+  - m_Id: 371618082521088
+    m_Key: UI.Rocket.RefuelButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 371777709342720
+    m_Key: UI.Rocket.RepairButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 371830704373760
+    m_Key: UI.Rocket.OpenGarageButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 371981913227264
+    m_Key: UI.Rocket.TimeModeButton.Start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 372114423873536
+    m_Key: UI.Rocket.TimeModeButton.End
+    m_Metadata:
+      m_Items: []
+  - m_Id: 376103425081344
+    m_Key: UI.Garage.ModDetail.TempText
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

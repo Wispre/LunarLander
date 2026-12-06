@@ -34,6 +34,30 @@ MonoBehaviour:
     m_Localized: Garage
     m_Metadata:
       m_Items: []
+  - m_Id: 371618082521088
+    m_Localized: Refuel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 371777709342720
+    m_Localized: Repair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 371830704373760
+    m_Localized: Garage
+    m_Metadata:
+      m_Items: []
+  - m_Id: 371981913227264
+    m_Localized: Start Time Mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 372114423873536
+    m_Localized: End Time Mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 376103425081344
+    m_Localized: Select a mod
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

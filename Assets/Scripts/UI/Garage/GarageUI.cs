@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
 
 public class GarageUI : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class GarageUI : MonoBehaviour
     [Header("Mod Info")]
     [SerializeField] private TMP_Text modName;
     [SerializeField] private TMP_Text modDescription;
+    [SerializeField] private LocalizedString tempModText;
 
     [Header("EquippedSlotUI")]
     [SerializeField] private List<EquippedSlotUI> equippedSlots = new();
@@ -82,8 +84,12 @@ public class GarageUI : MonoBehaviour
                 modSelectable.ShowAbleToEquip();
                 modSelectable.UpdateVisuals(EquipModButtonVisual.Equip);
                 modSelectable.UpdateVisuals(EquipModButtonVisual.Hide);
-                //HighlightEquipSlots(false);
                 ui.Unequip(ui.mod);
+            }
+
+            if(heldMod == null)
+            {
+                ShowTempModDetailText();
             }
         }
     }
@@ -101,6 +107,8 @@ public class GarageUI : MonoBehaviour
             {
                 slot.Unequip(mod);
             }
+
+            ShowTempModDetailText();
         }
     }
 
@@ -136,9 +144,18 @@ public class GarageUI : MonoBehaviour
         this.modDescription.text = mod.GetTechnicalDescription().GetLocalizedString();
     }
 
+    private void ShowTempModDetailText()
+    {
+        this.modName.text = tempModText.GetLocalizedString();
+        this.modDescription.text = "";
+    }
+
     private void CancelEquipping(SelectableModUI ui)
     {
         HighlightEquipSlots(false);
+
+        Debug.Log($"canceling equipping   {ui.gameObject.name}");
+        ShowTempModDetailText();
     }
 
     private void FillModContainer()
@@ -156,8 +173,8 @@ public class GarageUI : MonoBehaviour
             prefab.OnEquipModRequest += ShowEquipSlotsAvailableVisual;
             prefab.OnUnequipModRequest += UnequipModRequest;
             prefab.OnCancelEquippingRequest += CancelEquippingVisual;
-            prefab.OnSelected += SaveSelectedModUI;
             prefab.OnDeselected += CancelEquipping;
+            prefab.OnSelected += SaveSelectedModUI;
             prefab.OnRequestShowModDestails += ShowModDetails;
             prefab.name = "Selectable " + i;
         }
@@ -170,8 +187,8 @@ public class GarageUI : MonoBehaviour
             ui.OnEquipModRequest -= ShowEquipSlotsAvailableVisual;
             ui.OnUnequipModRequest -= UnequipModRequest;
             ui.OnCancelEquippingRequest -= CancelEquippingVisual;
-            ui.OnSelected -= SaveSelectedModUI;
             ui.OnDeselected -= CancelEquipping;
+            ui.OnSelected -= SaveSelectedModUI;
             ui.OnRequestShowModDestails -= ShowModDetails;
         }
     }
@@ -208,5 +225,6 @@ public class GarageUI : MonoBehaviour
         this.heldMod = null;
         ui.UpdateVisuals(EquipModButtonVisual.Equip);
         HighlightEquipSlots(false);
+        ShowTempModDetailText();
     }
 }
