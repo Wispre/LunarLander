@@ -9,5 +9,7 @@ EditorBuildSettings:
     path: Assets/Scenes/WIspre.unity
     guid: 23ae5f2ff62fe5645a0eb5b2f5d42a7e
   m_configObjects:
+    com.unity.addressableassets: {fileID: 11400000, guid: f03689276e0d93843854c5ba8d1c7e7c, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+    com.unity.localization.settings: {fileID: 11400000, guid: 144abd89d2a1abc488b9811267c459c1, type: 2}
   m_UseUCBPForAssetBundles: 0

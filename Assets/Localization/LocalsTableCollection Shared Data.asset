@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: LocalsTableCollection Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: LocalsTableCollection
+  m_TableCollectionNameGuidString: 591114cdbcf942e4988ce6a80c1c5499
+  m_Entries:
+  - m_Id: 244377780224
+    m_Key: UI.Garage.Equip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 520505589760
+    m_Key: UI.Garage.Unequip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1269725724672
+    m_Key: UI.Garage.Equipping
+    m_Metadata:
+      m_Items: []
+  - m_Id: 17468710780928
+    m_Key: UI.Garage.Title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 371618082521088
+    m_Key: UI.Rocket.RefuelButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 371777709342720
+    m_Key: UI.Rocket.RepairButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 371830704373760
+    m_Key: UI.Rocket.OpenGarageButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 371981913227264
+    m_Key: UI.Rocket.TimeModeButton.Start
+    m_Metadata:
+      m_Items: []
+  - m_Id: 372114423873536
+    m_Key: UI.Rocket.TimeModeButton.End
+    m_Metadata:
+      m_Items: []
+  - m_Id: 376103425081344
+    m_Key: UI.Garage.ModDetail.TempText
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 4634461350184354006
+  references:
+    version: 2
+    RefIds:
+    - rid: 4634461350184354006
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796180093646

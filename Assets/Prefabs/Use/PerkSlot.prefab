@@ -227,8 +227,38 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EquipPerkButtonUI
   visual: 3
+  EquipLS:
+    m_TableReference:
+      m_TableCollectionName: GUID:591114cdbcf942e4988ce6a80c1c5499
+    m_TableEntryReference:
+      m_KeyId: 244377780224
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  UnequipLS:
+    m_TableReference:
+      m_TableCollectionName: GUID:591114cdbcf942e4988ce6a80c1c5499
+    m_TableEntryReference:
+      m_KeyId: 520505589760
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  EquippingLS:
+    m_TableReference:
+      m_TableCollectionName: GUID:591114cdbcf942e4988ce6a80c1c5499
+    m_TableEntryReference:
+      m_KeyId: 1269725724672
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   text: {fileID: 383442750251292794}
   CornerEImage: {fileID: 5811555115513822333}
+  references:
+    version: 2
+    RefIds: []
 --- !u!1 &5811555115513822333
 GameObject:
   m_ObjectHideFlags: 0

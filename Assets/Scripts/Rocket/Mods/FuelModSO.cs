@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Localization;
 
 [CreateAssetMenu(menuName = "Rocket/Mods/Fuel Capacity")]
 public class FuelModSO : RocketModSO
@@ -14,5 +15,11 @@ public class FuelModSO : RocketModSO
     public override void Unequip(Rocket rocket)
     {
         rocket.AdjustFuelCapacity(-Bonus);
+    }
+
+    public override LocalizedString GetTechnicalDescription()
+    {
+        TechnicalDescription.Arguments = new object[] { new { value = Bonus} };
+        return TechnicalDescription;
     }
 }
