@@ -81,11 +81,10 @@ public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHan
         else
         {
             SelectUI();
-        }
-
-        if(Mod != null)
-        {
-            OnRequestShowModDestails?.Invoke(Mod);
+            if (Mod != null)
+            {
+                OnRequestShowModDestails?.Invoke(Mod);
+            }
         }
     }
 
@@ -95,7 +94,6 @@ public class SelectableModUI : MonoBehaviour, IPointerDownHandler, IPointerUpHan
         isSelected = false;
         layoutElement.layoutPriority = 1;
         OnDeselected?.Invoke(this);
-        Debug.Log("Deselected");
     }
 
     private void SelectUI()

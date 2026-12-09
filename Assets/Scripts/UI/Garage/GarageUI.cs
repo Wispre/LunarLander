@@ -45,13 +45,11 @@ public class GarageUI : MonoBehaviour
 
     private void OnEnable()
     {
-        SelectableModUI.OnSelectableModUISelected += CancelEquipping;
-        SubScribeToSlotEvents();
+        SubscribeToSlotEvents();
     }
 
     private void OnDisable()
     {
-        SelectableModUI.OnSelectableModUISelected -= CancelEquipping;
         UnsubscribeToSlotEvents();
     }
 
@@ -153,8 +151,6 @@ public class GarageUI : MonoBehaviour
     private void CancelEquipping(SelectableModUI ui)
     {
         HighlightEquipSlots(false);
-
-        Debug.Log($"canceling equipping   {ui.gameObject.name}");
         ShowTempModDetailText();
     }
 
@@ -193,7 +189,7 @@ public class GarageUI : MonoBehaviour
         }
     }
 
-    private void SubScribeToSlotEvents()
+    private void SubscribeToSlotEvents()
     {
         foreach (EquippedSlotUI slot in equippedSlots)
         {
