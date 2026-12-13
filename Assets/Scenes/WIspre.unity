@@ -6892,7 +6892,8 @@ Transform:
   m_LocalPosition: {x: -4.6999207, y: 4.7883196, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 588348124}
   m_Father: {fileID: 561870696}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &519420033
@@ -7140,7 +7141,6 @@ GameObject:
   m_Component:
   - component: {fileID: 588348124}
   - component: {fileID: 588348123}
-  - component: {fileID: 588348125}
   m_Layer: 0
   m_Name: bg_sky1_0
   m_TagString: Untagged
@@ -7216,28 +7216,15 @@ Transform:
   m_GameObject: {fileID: 588348122}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -10.961, y: 4.3379993, z: -2.5}
+  m_LocalPosition: {x: 0, y: 0, z: 7.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 950575475}
   - {fileID: 309293382}
   - {fileID: 1824035426}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 519420032}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &588348125
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 588348122}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a0cf69555730454ebe7cca5c0c497ec, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Parallax
-  strength: 0
 --- !u!1 &600310232
 GameObject:
   m_ObjectHideFlags: 0
@@ -7986,7 +7973,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a0cf69555730454ebe7cca5c0c497ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Parallax
-  strength: 0.1
+  strength: 0.6
 --- !u!1 &1064070004
 GameObject:
   m_ObjectHideFlags: 0
@@ -9839,7 +9826,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a0cf69555730454ebe7cca5c0c497ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Parallax
-  strength: 0.5
+  strength: 0
 --- !u!1001 &1888631510
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22643,5 +22630,4 @@ SceneRoots:
   - {fileID: 937045652}
   - {fileID: 554829860}
   - {fileID: 5522385413963106742}
-  - {fileID: 588348124}
   - {fileID: 1185286779}
