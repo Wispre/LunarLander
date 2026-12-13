@@ -34,8 +34,14 @@ public class GarageUI : MonoBehaviour
         }
 
         heldMod = null;
-        heldSelectableModUI.DeselectUI();
-        heldSelectableModUI = null;
+
+        if (heldSelectableModUI != null)
+        {
+            heldSelectableModUI.DeselectUI();
+            heldSelectableModUI = null;
+        }
+
+
     }
 
     private void Start()
