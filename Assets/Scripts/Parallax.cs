@@ -3,7 +3,7 @@ using UnityEngine;
 public class Parallax : MonoBehaviour
 {
     [Range(0.0f,1.0f)]
-    public float strength;
+    public float Strength;
 
     private float startingX;
     private float startingY;
@@ -12,18 +12,17 @@ public class Parallax : MonoBehaviour
 
     private void Awake()
     {
-        cam = Camera.main;
+        this.cam = Camera.main;
 
-        startingX = transform.localPosition.x;
-        startingY = transform.localPosition.y;
+        this.startingX = this.transform.localPosition.x;
+        this.startingY = this.transform.localPosition.y;
     }
-
 
     private void LateUpdate()
     {
-        float distanceX = (cam.transform.position.x + startingX) * (strengthOffset + strength * 0.1f);
-        float distanceY = (cam.transform.position.y + startingY) * (strengthOffset + strength * 0.1f);
+        float distanceX = (this.cam.transform.position.x + this.startingX) * (this.strengthOffset + this.Strength * 0.1f);
+        float distanceY = (this.cam.transform.position.y + this.startingY) * (this.strengthOffset + this.Strength * 0.1f);
 
-        transform.position = new Vector2(distanceX, distanceY);
+        this.transform.position = new Vector2(distanceX, distanceY);
     }
 }
