@@ -46,7 +46,6 @@ public class Destination : MonoBehaviour
         {
             if (WaitingPassenger != null)
             {
-                WaitingPassenger.AllowPickup(true);
                 Ship.Pickup();
             }
         }
@@ -67,11 +66,6 @@ public class Destination : MonoBehaviour
 
         if (Ship != null)
         {
-            if(WaitingPassenger != null)
-            {
-                WaitingPassenger.AllowPickup(false);
-            }
-
             Ship.RemoveLandedOnLocation();
             OnLeftLocal?.Invoke(Ship);
             Ship = null;

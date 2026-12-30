@@ -28,7 +28,7 @@ public class PassengerSpawner : MonoBehaviour
 
     private List<PassengerData> savedPassengers = new();
 
-    public void ParentToRocketPool(Passenger passenger)
+    public void MoveToInRocket(Passenger passenger)
     {
         passenger.transform.parent = passengerInRocket.transform;
     }
@@ -143,8 +143,8 @@ public class PassengerSpawner : MonoBehaviour
     {
         Passenger.OnCompletedArrival += SpawnPassenger;
         Passenger.OnEjectStarted += SpawnEjectingReplacement;
-        Passenger.OnEjectFinished += Unusepassenger;
-        Passenger.OnBeginEnteringShip += ParentToRocketPool;
+        Passenger.OnEjectFinished += UnusePassenger;
+        Passenger.OnBeginEnteringShip += MoveToInRocket;
         gameStateManager.OnGameStateUpdateLate += SpawnOnTimerStart;
     }
 
@@ -152,7 +152,7 @@ public class PassengerSpawner : MonoBehaviour
     {
         Passenger.OnCompletedArrival -= SpawnPassenger;
         Passenger.OnEjectStarted -= SpawnEjectingReplacement;
-        Passenger.OnEjectFinished -= Unusepassenger;
+        Passenger.OnEjectFinished -= UnusePassenger;
         gameStateManager.OnGameStateUpdateLate -= SpawnOnTimerStart;
     }
 
@@ -235,7 +235,7 @@ public class PassengerSpawner : MonoBehaviour
             }
     }
 
-    private void Unusepassenger(Passenger passenger)
+    private void UnusePassenger(Passenger passenger)
     {
         passenger.transform.parent = passengersUnused.transform;
     }

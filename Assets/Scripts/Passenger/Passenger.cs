@@ -20,7 +20,6 @@ public class Passenger : MonoBehaviour
     public TMP_Text FareText;
     public Image TraitImage;
     public Image DestinationImage;
-    public bool CanPickup { get; private set; } = true;
     public Destination SpawnedLocation { get; private set; }
 
     private Coroutine PickingUpPassengerCO;
@@ -49,11 +48,6 @@ public class Passenger : MonoBehaviour
         {
             return Info.Fare;
         }
-    }
-
-    public void AllowPickup(bool allow)
-    {
-        CanPickup = allow;
     }
 
     public void Arrive(Destination destination, Vector3 shipSpawnDoor)
