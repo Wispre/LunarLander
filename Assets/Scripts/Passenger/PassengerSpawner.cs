@@ -40,8 +40,61 @@ public class PassengerSpawner : MonoBehaviour
 
     private void Start()
     {
-        SpawnPassengers();
+        SpawnPassengersEverywhere();
         SaveCurrentPassengers();
+    }
+
+    private void OnEnable()
+    {
+        Passenger.OnCompletedArrival += SpawnPassengerOffScreen;
+        Passenger.OnEjectStarted += SpawnEjectingReplacement;
+        Passenger.OnEjectFinished += UnusePassenger;
+        Passenger.OnBeginEnteringShip += MoveToInRocket;
+        gameStateManager.OnGameStateUpdateLate += SpawnOnTimerStart;
+    }
+
+    private void OnDisable()
+    {
+        Passenger.OnCompletedArrival -= SpawnPassengerOffScreen;
+        Passenger.OnEjectStarted -= SpawnEjectingReplacement;
+        Passenger.OnEjectFinished -= UnusePassenger;
+        gameStateManager.OnGameStateUpdateLate -= SpawnOnTimerStart;
+    }
+
+    private void SpawnPassengerOffScreen(Passenger passenger, Destination destination = null)
+    {
+        Destination SpawnSpot = null;
+        List<Destination> shrinkingList = new List<Destination>(Destinations.PickupLocations);
+
+        while (SpawnSpot == null && shrinkingList.Count > 0)
+        {
+            var spot = Random.Range(0, shrinkingList.Count);
+            var testSpot = shrinkingList[spot];
+            var passengerPos = passenger.gameObject.transform.position;
+            var testSpawnPos = testSpot.transform.position;
+            var isDestinationFarEnough = (Vector3.Distance(passengerPos, testSpawnPos) >= MinSpawnDistance);
+
+            if (isDestinationFarEnough && testSpot.WaitingPassenger == null)
+            {
+                if(SpawnInVacantLocation(testSpot, passenger))
+                {
+                    SpawnSpot = testSpot;
+                    passengers.Add(passenger);
+                }
+            }
+            else
+            {
+                shrinkingList.RemoveAt(spot);
+            }
+        }
+    }
+
+    private void SpawnPassengersEverywhere()
+    {
+        for(int i = 0; i < Destinations.PickupLocations.Count; i++)
+        {
+            SpawnPassengerOffScreen(SpawnDatalessPassenger());
+        }
     }
 
     private PassengerData GenerateData(Destination Spawn)
@@ -95,33 +148,13 @@ public class PassengerSpawner : MonoBehaviour
             var pass = passengersUnused.transform.GetChild(0).GetComponent<Passenger>();
             pass.gameObject.name = i.ToString();
 
-            pass.AddData(savedPassengers[i], savedPassengers[i].StartingLocation, this);
+            pass.AddData(savedPassengers[i]);
             pass.gameObject.SetActive(true);
             pass.transform.parent = passengersInUse.transform;
             pass.transform.position = savedPassengers[i].StartingLocation.SpawnPoint.position;
             pass.transform.rotation = Quaternion.identity;
 
             Destinations.Occupy(pass, savedPassengers[i].StartingLocation);
-            SetupIcons(pass);
-        }
-    }
-
-    private void SpawnPassengers()
-    {
-        for (int i = 0; i < Destinations.PickupLocations.Count; i++)
-        {
-            var destination = Destinations.PickupLocations[i];
-            var passenger = SpawnDatalessPassenger();
-            passenger.transform.position = destination.SpawnPoint.position;
-
-            GivePassengerData(destination, passenger);
-            SetupIcons(passenger);
-
-            passengers.Add(passenger);
-            if (Destinations.DestinationIsVacant(destination))
-            {
-                Destinations.Occupy(passenger, destination);
-            }
         }
     }
 
@@ -130,30 +163,13 @@ public class PassengerSpawner : MonoBehaviour
         if (gameStateManager.currentGameState == GameState.Timer)
         {
             ClearPassengers();
-            SpawnPassengers();
+            SpawnPassengersEverywhere();
         }
         else if (gameStateManager.currentGameState == GameState.Casual)
         {
             ClearPassengers();
             SpawnSavedPassengers();
         }
-    }
-
-    private void OnEnable()
-    {
-        Passenger.OnCompletedArrival += SpawnPassenger;
-        Passenger.OnEjectStarted += SpawnEjectingReplacement;
-        Passenger.OnEjectFinished += UnusePassenger;
-        Passenger.OnBeginEnteringShip += MoveToInRocket;
-        gameStateManager.OnGameStateUpdateLate += SpawnOnTimerStart;
-    }
-
-    private void OnDisable()
-    {
-        Passenger.OnCompletedArrival -= SpawnPassenger;
-        Passenger.OnEjectStarted -= SpawnEjectingReplacement;
-        Passenger.OnEjectFinished -= UnusePassenger;
-        gameStateManager.OnGameStateUpdateLate -= SpawnOnTimerStart;
     }
 
     private void SaveCurrentPassengers()
@@ -168,7 +184,7 @@ public class PassengerSpawner : MonoBehaviour
     private void SpawnEjectingReplacement(Passenger ejectedPassenger)
     {
         var replacement = SpawnDatalessPassenger();
-        replacement.gameObject.transform.position = ejectedPassenger.SpawnedLocation.transform.position;
+        replacement.gameObject.transform.position = ejectedPassenger.Info.StartingLocation.transform.position;
         replacement.transform.parent = passengersInUse.transform;
     }
 
@@ -204,61 +220,27 @@ public class PassengerSpawner : MonoBehaviour
         return fare;
     }
 
-    private void SpawnPassenger(Passenger passenger,  Destination destination)
-    {
-        Destination targetSpawn = null;
-        List<Destination> shrinkingList = new List<Destination>(Destinations.PickupLocations);
-
-        if (destination == null)
-        {
-            shrinkingList.Remove(passenger.Info.ArriveAt);
-        }
-        else
-        {
-            shrinkingList.Remove(destination);
-        }
-
-            while (targetSpawn == null && shrinkingList.Count > 0)
-            {
-                var testSpawnSpot = shrinkingList.GetRandomObjectAndShorterList(out shrinkingList);
-                var passengerPos = passenger.gameObject.transform.position;
-                var testSpawnPos = testSpawnSpot.transform.position;
-
-                if (Vector3.Distance(passengerPos, testSpawnPos) >= MinSpawnDistance && testSpawnSpot.WaitingPassenger == null)
-                {
-                    SpawnInFarVacantLocation(testSpawnSpot, targetSpawn, passenger);
-                    targetSpawn = testSpawnSpot;
-
-                    GivePassengerData(targetSpawn, passenger);
-                    SetupIcons(passenger);
-                }
-            }
-    }
-
     private void UnusePassenger(Passenger passenger)
     {
         passenger.transform.parent = passengersUnused.transform;
     }
 
-    private void SetupIcons(Passenger passenger)
+    private bool SpawnInVacantLocation(Destination testSpawnSpot, Passenger passenger)
     {
-        passenger.TraitImage.sprite = passenger.Info.Trait.GetIcon();
-        passenger.DestinationImage.sprite = passenger.Info.ArriveAt.GetIcon();
-    }
+        if (!Destinations.DestinationIsVacant(testSpawnSpot)) return false;
 
-    private void SpawnInFarVacantLocation(Destination testSpawnSpot, Destination targetSpawn, Passenger passenger)
-    {
-        targetSpawn = testSpawnSpot;
         passenger.gameObject.SetActive(true);
-        passenger.transform.position = targetSpawn.SpawnPoint.position;
-        if (Destinations.DestinationIsVacant(targetSpawn))
-        {
-            Destinations.Occupy(passenger, targetSpawn);
-        }
+        passenger.transform.position = testSpawnSpot.SpawnPoint.position;
+        GivePassengerData(testSpawnSpot, passenger);
+
+        Destinations.Occupy(passenger, testSpawnSpot);
+        testSpawnSpot.AddWaitingPassenger(passenger);
+        return true;
+
     }
     private void GivePassengerData(Destination current, Passenger passenger)
     {
         var passData = GenerateData(current);
-        passenger.AddData(passData, current, this);
+        passenger.AddData(passData);
     }
 }
