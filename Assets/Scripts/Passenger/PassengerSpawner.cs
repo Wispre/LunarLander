@@ -1,30 +1,28 @@
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PassengerSpawner : MonoBehaviour
 {
-    public DestinationsHolder Destinations;
+    [Header("Passenger")]
     [Space(5)]
     public Passenger PassengerPrefab;
     [Min(0)]
-    public float MinSpawnDistance;
-
-    public List<PassengerVisuals> Visuals = new();
+    public float MinDistanceApart;
     public TraitManager TipTraitsManager;
-    [Header("Landing Spots")]
-    public DestinationsHolder destinationHolder;
-    [Space(10)]
     public FareCalculator Calculator;
+    public List<PassengerVisuals> Visuals = new();
 
+    public DestinationsHolder LandingSpotsHolder;
+
+    [Space(10)]
     [SerializeField] private GameStateManager gameStateManager;
     [SerializeField] private int timerModeBonusMultiplier;
-    [Header("Passengers")]
+
+    [Header("Passenger Pool")]
     [SerializeField] private GameObject passengersInUse;
     [SerializeField] private GameObject passengersUnused;
     [SerializeField] private GameObject passengerInRocket;
-
-    private List<Destination> destinationsListCopy;
-    private List<Passenger> passengers = new();
 
     private List<PassengerData> savedPassengers = new();
 
@@ -32,10 +30,13 @@ public class PassengerSpawner : MonoBehaviour
     {
         passenger.transform.parent = passengerInRocket.transform;
     }
-
-    private void Awake()
+    public void MoveToUnusePassenger(Passenger passenger)
     {
-        destinationsListCopy = new List<Destination>(destinationHolder.PickupLocations);
+        passenger.transform.parent = passengersUnused.transform;
+    }
+    public void MoveToUsePassenger(Passenger passenger)
+    {
+        passenger.transform.parent = passengersInUse.transform;
     }
 
     private void Start()
@@ -61,10 +62,21 @@ public class PassengerSpawner : MonoBehaviour
         gameStateManager.OnGameStateUpdateLate -= SpawnOnTimerStart;
     }
 
+    private void SpawnPassengersEverywhere()
+    {
+        for (int i = 0; i < LandingSpotsHolder.PickupLocations.Count; i++)
+        {
+            Passenger pass = SpawnDatalessPassenger();
+            pass.AddData(GenerateData(LandingSpotsHolder.PickupLocations[i]));
+            LandingSpotsHolder.Occupy(pass, pass.Info.StartingLocation);
+            pass.transform.position = pass.Info.StartingLocation.SpawnPoint.position;
+        }
+    }
+
     private void SpawnPassengerOffScreen(Passenger passenger, Destination destination = null)
     {
         Destination SpawnSpot = null;
-        List<Destination> shrinkingList = new List<Destination>(Destinations.PickupLocations);
+        List<Destination> shrinkingList = new List<Destination>(LandingSpotsHolder.Vacant);
 
         while (SpawnSpot == null && shrinkingList.Count > 0)
         {
@@ -72,14 +84,14 @@ public class PassengerSpawner : MonoBehaviour
             var testSpot = shrinkingList[spot];
             var passengerPos = passenger.gameObject.transform.position;
             var testSpawnPos = testSpot.transform.position;
-            var isDestinationFarEnough = (Vector3.Distance(passengerPos, testSpawnPos) >= MinSpawnDistance);
+            var isDestinationFarEnough = (Vector3.Distance(passengerPos, testSpawnPos) >= MinDistanceApart);
 
             if (isDestinationFarEnough && testSpot.WaitingPassenger == null)
             {
                 if(SpawnInVacantLocation(testSpot, passenger))
                 {
                     SpawnSpot = testSpot;
-                    passengers.Add(passenger);
+                    MoveToUsePassenger(passenger);
                 }
             }
             else
@@ -87,31 +99,19 @@ public class PassengerSpawner : MonoBehaviour
                 shrinkingList.RemoveAt(spot);
             }
         }
-    }
 
-    private void SpawnPassengersEverywhere()
-    {
-        for(int i = 0; i < Destinations.PickupLocations.Count; i++)
+        if(SpawnSpot == null)
         {
-            SpawnPassengerOffScreen(SpawnDatalessPassenger());
+            SpawnInVacantLocation(passenger.Info.StartingLocation, passenger);
+            MoveToUsePassenger(passenger);
         }
-    }
-
-    private PassengerData GenerateData(Destination Spawn)
-    {
-        PassengerVisuals visual = Visuals.GetRandom();
-        Destination destination = GetTargetDestination(Spawn);
-        ITipTrait trait = TipTraitsManager.GetRandomTrait();
-        int fare = GenerateFare(Spawn, destination);
-
-        return new PassengerData(visual, destination, Spawn, trait, fare);
     }
 
     private Passenger SpawnDatalessPassenger()
     {
         Passenger pass;
 
-        if(passengersUnused.transform.childCount > 0)
+        if (passengersUnused.transform.childCount > 0)
         {
             pass = passengersUnused.transform.GetChild(0).GetComponent<Passenger>();
         }
@@ -127,6 +127,44 @@ public class PassengerSpawner : MonoBehaviour
         return pass;
     }
 
+    private PassengerData GenerateData(Destination Spawn)
+    {
+        PassengerVisuals visual = Visuals.GetRandom();
+        Destination destination = GetFarTargetDestination(Spawn);
+        ITipTrait trait = TipTraitsManager.GetRandomTrait();
+        int fare = GenerateFare(Spawn, destination);
+
+        return new PassengerData(visual, destination, Spawn, trait, fare);
+    }
+
+    private Destination GetFarTargetDestination(Destination from)
+    {
+        Destination arriveSpot = null;
+        List<Destination> shrinkingList = new List<Destination>(LandingSpotsHolder.PickupLocations);
+        shrinkingList.Remove(from);
+
+        while (arriveSpot == null && shrinkingList.Count > 0)
+        {
+            var spot = Random.Range(0, shrinkingList.Count);
+            var testSpot = shrinkingList[spot];
+            var startingDestination = from.gameObject.transform.position;
+            var finalDestination = testSpot.transform.position;
+            var isFarEnoughOnX = startingDestination.x + MinDistanceApart >= finalDestination.x || startingDestination.x - MinDistanceApart <= finalDestination.x;
+            var isFarEnoughOnY = startingDestination.y + MinDistanceApart / 2 >= finalDestination.y || startingDestination.y - MinDistanceApart / 2 <= finalDestination.y;
+
+            if (isFarEnoughOnX && isFarEnoughOnY)
+            {
+                return testSpot;
+            }
+            else
+            {
+                shrinkingList.RemoveAt(spot);
+            }
+        }
+
+        return null;
+    }
+
     private void ClearPassengers()
     {
         for (int i = passengersInUse.transform.childCount - 1; i >= 0; i--)
@@ -136,7 +174,7 @@ public class PassengerSpawner : MonoBehaviour
             passObj.SetActive(false);
         }
 
-        destinationHolder.UnoccupyAll();
+        LandingSpotsHolder.UnoccupyAll();
     }
 
     private void SpawnSavedPassengers()
@@ -154,7 +192,7 @@ public class PassengerSpawner : MonoBehaviour
             pass.transform.position = savedPassengers[i].StartingLocation.SpawnPoint.position;
             pass.transform.rotation = Quaternion.identity;
 
-            Destinations.Occupy(pass, savedPassengers[i].StartingLocation);
+            LandingSpotsHolder.Occupy(pass, savedPassengers[i].StartingLocation);
         }
     }
 
@@ -188,26 +226,6 @@ public class PassengerSpawner : MonoBehaviour
         replacement.transform.parent = passengersInUse.transform;
     }
 
-    private Destination GetTargetDestination(Destination from)
-    {
-        if (destinationsListCopy.Count == 0 || from == null) return null;
-
-        Destination goTo;
-
-        if (destinationsListCopy.Contains(from))
-        {
-            destinationsListCopy.Remove(from);
-            goTo = destinationsListCopy.GetRandom();
-            destinationsListCopy.Add(from);
-        }
-        else
-        {
-            goTo = destinationsListCopy.GetRandom();
-        }
-
-        return goTo;
-    }
-
     private int GenerateFare(Destination Start, Destination End)
     {
         var fare = (int)Calculator.GenerateFare(Start.GetCoordinates(), End.GetCoordinates());
@@ -227,13 +245,13 @@ public class PassengerSpawner : MonoBehaviour
 
     private bool SpawnInVacantLocation(Destination testSpawnSpot, Passenger passenger)
     {
-        if (!Destinations.DestinationIsVacant(testSpawnSpot)) return false;
+        if (!LandingSpotsHolder.DestinationIsVacant(testSpawnSpot)) return false;
 
         passenger.gameObject.SetActive(true);
         passenger.transform.position = testSpawnSpot.SpawnPoint.position;
         GivePassengerData(testSpawnSpot, passenger);
 
-        Destinations.Occupy(passenger, testSpawnSpot);
+        LandingSpotsHolder.Occupy(passenger, testSpawnSpot);
         testSpawnSpot.AddWaitingPassenger(passenger);
         return true;
 
