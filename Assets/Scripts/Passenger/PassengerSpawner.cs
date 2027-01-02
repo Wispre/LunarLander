@@ -76,10 +76,11 @@ public class PassengerSpawner : MonoBehaviour
         }
     }
 
-    private void SpawnPassengerOffScreen(Passenger passenger, Destination destination = null)
+    private void SpawnPassengerOffScreen(Passenger passenger, Destination arrivingAt = null)
     {
         Destination SpawnSpot = null;
         List<Destination> shrinkingList = new List<Destination>(LandingSpotsHolder.Vacant);
+        arrivingAt = passenger.Info.ArriveAt;
 
         while (SpawnSpot == null && shrinkingList.Count > 0)
         {
@@ -108,10 +109,31 @@ public class PassengerSpawner : MonoBehaviour
             SpawnInVacantLocation(passenger.Info.StartingLocation, passenger);
             MoveToUsePassenger(passenger);
         }
+
+        FillPassengerHoles(arrivingAt);
+    }
+
+    private void FillPassengerHoles(Destination lastDestination)
+    {
+        if (LandingSpotsHolder.Vacant.Count <= 1) return;
+
+        var spots = new List<Destination>(LandingSpotsHolder.Vacant);
+
+        if (spots.Contains(lastDestination)) spots.Remove(lastDestination);
+
+        for (int i = 0; i < spots.Count; i++)
+        {
+            Passenger pass = SpawnDatalessPassenger();
+            pass.AddData(GenerateData(spots[i]));
+            LandingSpotsHolder.Occupy(pass, pass.Info.StartingLocation);
+            pass.transform.position = pass.Info.StartingLocation.SpawnPoint.position;
+        }
     }
 
     private void RemovePassengerFromTargetLocation(Passenger passenger, Destination destination)
     {
+        FillPassengerHoles(destination);
+
         var inRocketPassenger = passengerInRocket.transform.GetChild(0).GetComponent<Passenger>();
 
         var passengerAtDestination = inRocketPassenger.Info.ArriveAt.WaitingPassenger;
@@ -122,6 +144,7 @@ public class PassengerSpawner : MonoBehaviour
             MoveToUnusePassenger(passengerAtDestination);
             passengerAtDestination.gameObject.SetActive(false);
         }
+
     }
 
     private Passenger SpawnDatalessPassenger()
