@@ -51,6 +51,7 @@ public class PassengerSpawner : MonoBehaviour
         Passenger.OnEjectStarted += SpawnEjectingReplacement;
         Passenger.OnEjectFinished += UnusePassenger;
         Passenger.OnBeginEnteringShip += MoveToInRocket;
+        Passenger.OnPassengerEnterShip += RemovePassengerFromTargetLocation;
         gameStateManager.OnGameStateUpdateLate += SpawnOnTimerStart;
     }
 
@@ -59,6 +60,8 @@ public class PassengerSpawner : MonoBehaviour
         Passenger.OnCompletedArrival -= SpawnPassengerOffScreen;
         Passenger.OnEjectStarted -= SpawnEjectingReplacement;
         Passenger.OnEjectFinished -= UnusePassenger;
+        Passenger.OnBeginEnteringShip -= MoveToInRocket;
+        Passenger.OnPassengerEnterShip -= RemovePassengerFromTargetLocation;
         gameStateManager.OnGameStateUpdateLate -= SpawnOnTimerStart;
     }
 
@@ -104,6 +107,20 @@ public class PassengerSpawner : MonoBehaviour
         {
             SpawnInVacantLocation(passenger.Info.StartingLocation, passenger);
             MoveToUsePassenger(passenger);
+        }
+    }
+
+    private void RemovePassengerFromTargetLocation(Passenger passenger, Destination destination)
+    {
+        var inRocketPassenger = passengerInRocket.transform.GetChild(0).GetComponent<Passenger>();
+
+        var passengerAtDestination = inRocketPassenger.Info.ArriveAt.WaitingPassenger;
+
+        if(passengerAtDestination != null)
+        {
+            LandingSpotsHolder.Unoccupy(passengerAtDestination, passengerAtDestination.Info.StartingLocation);
+            MoveToUnusePassenger(passengerAtDestination);
+            passengerAtDestination.gameObject.SetActive(false);
         }
     }
 
