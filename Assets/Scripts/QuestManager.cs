@@ -1,9 +1,10 @@
-using System.Collections;
 using UnityEngine;
 
 public class QuestManager : MonoBehaviour
 {
-    private int questThreshold = 3;
+    [SerializeField] private DialogueManager dialogueManager;
+
+    private int questThreshold = 1;
     private int passengerCount = 0;
 
     private int questChance = 50;
@@ -37,7 +38,13 @@ public class QuestManager : MonoBehaviour
         if (Random.Range(0, 101) < questChance)
         {
             isQuestStarted = true;
-            Debug.Log("Quest In Progress");
+            dialogueManager.EnableUI();
+
+            var dialogueData = new DialogueData(null, "Boss: Want to take this quest?");
+            dialogueData.ShowAcceptButton = true;
+            dialogueData.ShowRejectButton = true;
+
+            dialogueManager.DisplayDialogue(dialogueData);
         }
     }
 
@@ -62,7 +69,7 @@ public class QuestManager : MonoBehaviour
             timer += Time.deltaTime;
             Debug.Log(timer);
 
-            if (timer >= questCheckIntervalSeconds * 60f)
+            if (timer >= questCheckIntervalSeconds * 1f)
             {
                 timer = 0f;
                 RollForQuest();
